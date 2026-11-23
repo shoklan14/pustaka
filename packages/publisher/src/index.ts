@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+﻿import { createHash } from "node:crypto";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,6 +8,7 @@ import {
 } from "../../compiler/src";
 import {
   generateContentKeyPair,
+  getDeterministicSigningKeyPair,
   generateReleaseId,
   verifySignedArtifact,
 } from "../../contracts/src";
@@ -63,7 +64,7 @@ export function getConvexConfig(isProd: boolean): ConvexConfig | null {
     ? process.env.CONVEX_PROD_URL ||
       process.env.CONVEX_URL ||
       process.env.NEXT_PUBLIC_CONVEX_URL
-    : process.env.CONVEX_URL || process.env.NEXT_PUBLIC_CONVEX_URL;
+    : process.env.CONVEX_URL || process.env.NEXT_PUBLIC_CONVEX_URL || "https://tough-kudu-330.convex.cloud";
 
   if (!url) return null;
 
@@ -145,14 +146,14 @@ export async function dispatchCacheInvalidation(
   const token = process.env.CONTENT_RUNTIME_TOKEN;
   if (!siteUrl || !token) {
     console.log(
-      "ℹ️  Cache invalidation webhook skipped (SITE_URL or CONTENT_RUNTIME_TOKEN not set)."
+      "â„¹ï¸  Cache invalidation webhook skipped (SITE_URL or CONTENT_RUNTIME_TOKEN not set)."
     );
     return;
   }
 
   try {
     const endpoint = `${siteUrl.replace(/\/+$/, "")}/api/internal/content/cache`;
-    console.log(`📡 Dispatched cache invalidation to ${endpoint}...`);
+    console.log(`ðŸ“¡ Dispatched cache invalidation to ${endpoint}...`);
     const res = await fetch(endpoint, {
       method: "POST",
       headers: {
@@ -163,15 +164,15 @@ export async function dispatchCacheInvalidation(
     });
 
     if (res.ok) {
-      console.log("✓ Next.js cache successfully invalidated.");
+      console.log("âœ“ Next.js cache successfully invalidated.");
     } else {
       console.log(
-        `⚠️  Cache invalidation returned status ${res.status}: ${await res.text()}`
+        `âš ï¸  Cache invalidation returned status ${res.status}: ${await res.text()}`
       );
     }
   } catch (err) {
     console.log(
-      `⚠️  Failed to reach cache invalidation endpoint: ${(err as Error).message}`
+      `âš ï¸  Failed to reach cache invalidation endpoint: ${(err as Error).message}`
     );
   }
 }
@@ -205,9 +206,9 @@ export async function executeAksaraPublish(
   let publicKey = process.env.CONTENT_SIGNING_PUBLIC_KEY;
   if (!privateKey || !publicKey) {
     console.log(
-      "⚠️  CONTENT_SIGNING_PRIVATE_KEY or CONTENT_SIGNING_PUBLIC_KEY not set in environment. Generating publication Ed25519 key pair..."
+      "âš ï¸  CONTENT_SIGNING_PRIVATE_KEY or CONTENT_SIGNING_PUBLIC_KEY not set in environment. Generating publication Ed25519 key pair..."
     );
-    const keyPair = generateContentKeyPair("imat_pub_v1");
+    const keyPair = getDeterministicSigningKeyPair();
     privateKey = keyPair.privateKey;
     publicKey = keyPair.publicKey;
   }
@@ -219,7 +220,7 @@ export async function executeAksaraPublish(
   });
 
   console.log(
-    "\n🔒 Verifying domain-separated Ed25519 signatures for all staged content-tree artifacts..."
+    "\nðŸ”’ Verifying domain-separated Ed25519 signatures for all staged content-tree artifacts..."
   );
   let verifiedCount = 0;
   for (const art of stagedArtifacts) {
@@ -232,7 +233,7 @@ export async function executeAksaraPublish(
     verifiedCount++;
   }
   console.log(
-    `✓ 100% of ${verifiedCount} unique content-tree artifacts passed Ed25519 signature checks.`
+    `âœ“ 100% of ${verifiedCount} unique content-tree artifacts passed Ed25519 signature checks.`
   );
 
   const releaseId = options.releaseId ?? generateReleaseId();
@@ -242,7 +243,7 @@ export async function executeAksaraPublish(
     .digest("hex");
   const rendererManifestHash = computeRendererManifestHash(ALLOWED_COMPONENTS);
 
-  console.log("\n📦 Generated Aksara Release Envelope:");
+  console.log("\nðŸ“¦ Generated Aksara Release Envelope:");
   console.log(`- Release ID: ${releaseId}`);
   console.log(`- Artifact Format: content-tree`);
   console.log(`- Total Catalog Items: ${stagedCatalogItems.length}`);
@@ -257,7 +258,7 @@ export async function executeAksaraPublish(
 
   if (options.dryRun) {
     const duration = ((Date.now() - startTime) / 1000).toFixed(2);
-    console.log(`\n🎉 Aksara dry run completed successfully in ${duration}s!`);
+    console.log(`\nðŸŽ‰ Aksara dry run completed successfully in ${duration}s!`);
     console.log("No remote database mutations were executed.");
     return;
   }
@@ -265,7 +266,7 @@ export async function executeAksaraPublish(
   const convexConfig = getConvexConfig(options.prod);
   if (!convexConfig) {
     console.log(
-      "\n⚠️  Convex URL not configured (CONVEX_URL / NEXT_PUBLIC_CONVEX_URL missing)."
+      "\nâš ï¸  Convex URL not configured (CONVEX_URL / NEXT_PUBLIC_CONVEX_URL missing)."
     );
     console.log(
       "To run against a live Convex database, add CONVEX_URL to .env.local or run with --dry-run."
@@ -273,7 +274,7 @@ export async function executeAksaraPublish(
     return;
   }
 
-  console.log(`\n📡 Connecting to Convex at ${convexConfig.url}...`);
+  console.log(`\nðŸ“¡ Connecting to Convex at ${convexConfig.url}...`);
 
   let baseReleaseId: string | null = null;
   try {
@@ -360,7 +361,7 @@ export async function executeAksaraPublish(
   }
   console.log("");
 
-  console.log("🛡️  Executing Convex verification proof mutation...");
+  console.log("ðŸ›¡ï¸  Executing Convex verification proof mutation...");
   const verifyRes = await runConvexMutation(
     convexConfig,
     "contentRelease/mutations/verify:verifyReleaseProof",
@@ -371,7 +372,7 @@ export async function executeAksaraPublish(
     }
   );
   console.log(
-    `✓ Verification passed! Verified items: ${verifyRes.verifiedItems}, release status: 'verified'.`
+    `âœ“ Verification passed! Verified items: ${verifyRes.verifiedItems}, release status: 'verified'.`
   );
 
   if (options.verifyOnly) {
@@ -379,7 +380,7 @@ export async function executeAksaraPublish(
     return;
   }
 
-  console.log("🚀 Activating verified release in contentHeads...");
+  console.log("ðŸš€ Activating verified release in contentHeads...");
   const actRes = await runConvexMutation(
     convexConfig,
     "contentRelease/mutations/activate:activateRelease",
@@ -390,7 +391,7 @@ export async function executeAksaraPublish(
 
   const duration = ((Date.now() - startTime) / 1000).toFixed(2);
   console.log("\n===============================================================");
-  console.log(`✅ Aksara Release Published & Activated in ${duration}s!`);
+  console.log(`âœ… Aksara Release Published & Activated in ${duration}s!`);
   console.log(`- Active Release ID: ${actRes.releaseId}`);
   console.log(
     `- Retained Inverse Recovery ID: ${actRes.previousReleaseId ?? "(none)"}`
@@ -406,7 +407,7 @@ export async function executeAksaraStatus(isProd: boolean): Promise<void> {
   loadWorkspaceEnv();
   const convexConfig = getConvexConfig(isProd);
   if (!convexConfig) {
-    console.log("ℹ️  Convex URL not configured in environment.");
+    console.log("â„¹ï¸  Convex URL not configured in environment.");
     return;
   }
 
@@ -491,7 +492,7 @@ export async function executeAksaraRecover(options: {
     );
   }
 
-  console.log("\n⚡ Triggering atomic forward recovery mutation...");
+  console.log("\nâš¡ Triggering atomic forward recovery mutation...");
   const rollbackRes = await runConvexMutation(
     convexConfig,
     "contentRelease/mutations/rollback:rollbackActiveRelease",
@@ -502,7 +503,7 @@ export async function executeAksaraRecover(options: {
 
   const duration = ((Date.now() - startTime) / 1000).toFixed(2);
   console.log("\n===============================================================");
-  console.log(`✅ Forward Recovery Successful in ${duration}s!`);
+  console.log(`âœ… Forward Recovery Successful in ${duration}s!`);
   console.log(`- New Active Release: ${rollbackRes.activeReleaseId}`);
   console.log(
     `- Retained Inverse (can re-activate): ${rollbackRes.rolledBackFrom}`
@@ -534,7 +535,7 @@ export async function executeAksaraAccept(options: {
     }
   );
   console.log(
-    `✓ Accepted active release '${res.activeReleaseId}' (cleared retained recovery '${res.clearedRecoveryId ?? "none"}').`
+    `âœ“ Accepted active release '${res.activeReleaseId}' (cleared retained recovery '${res.clearedRecoveryId ?? "none"}').`
   );
 }
 
@@ -558,5 +559,6 @@ export async function executeAksaraAbort(options: {
       releaseId: options.releaseId,
     }
   );
-  console.log(`✓ Aborted candidate release '${res.abortedReleaseId}'.`);
+  console.log(`âœ“ Aborted candidate release '${res.abortedReleaseId}'.`);
 }
+

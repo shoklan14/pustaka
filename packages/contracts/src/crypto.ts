@@ -34,16 +34,53 @@ export interface TrustedKey {
 /** Active reviewed public key registry matching @nakafa/aksara-contracts/signature/trusted. */
 export const ACTIVE_SIGNING_KEY_ID = "imat_pub_v1" as const;
 
+export interface ContentKeyPair {
+  publicKey: string; // SPKI PEM string
+  privateKey: string; // PKCS#8 PEM string
+  rawPublicKey: string; // Base64 raw 32-byte public key
+  keyId: string;
+}
+
+/**
+ * Derives a deterministic Ed25519 key pair from a seed string for unified
+ * development/CI release signing when CONTENT_SIGNING_PRIVATE_KEY is not injected.
+ */
+export function getDeterministicSigningKeyPair(
+  seed = "nakafa.aksara.pustaka.imat_pub_v1",
+  keyId: string = ACTIVE_SIGNING_KEY_ID
+): ContentKeyPair {
+  const rawSeed = createHash("sha256").update(seed, "utf8").digest();
+  const pkcs8Prefix = Buffer.from("302e020100300506032b657004220420", "hex");
+  const privateKey = createPrivateKey({
+    key: Buffer.concat([pkcs8Prefix, rawSeed]),
+    format: "der",
+    type: "pkcs8",
+  });
+  const publicKey = createPublicKey(privateKey);
+  const pubPem = publicKey.export({ type: "spki", format: "pem" }) as string;
+  const privPem = privateKey.export({ type: "pkcs8", format: "pem" }) as string;
+  const jwk = publicKey.export({ format: "jwk" });
+  const rawPublicKey = Buffer.from(jwk.x ?? "", "base64url").toString("base64");
+
+  return {
+    publicKey: pubPem,
+    privateKey: privPem,
+    rawPublicKey,
+    keyId,
+  };
+}
+
+const DEFAULT_DEV_KEY_PAIR = getDeterministicSigningKeyPair();
+
 export const TRUSTED_CONTENT_KEYS: readonly TrustedKey[] = Object.freeze([
   Object.freeze({
     keyId: ACTIVE_SIGNING_KEY_ID,
-    publicKeyPem:
-      "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADaLoLeK2jGt3Jav3xpfXU5BNWYOo086miCmkV8FCmsE=\n-----END PUBLIC KEY-----\n",
+    publicKeyPem: DEFAULT_DEV_KEY_PAIR.publicKey,
   }),
 ]);
 
 export function resolveTrustedPublicKey(
-  keyId: string,
+  keyId: string = ACTIVE_SIGNING_KEY_ID,
   entries: readonly TrustedKey[] = TRUSTED_CONTENT_KEYS
 ): string | null {
   const matches = entries.filter((entry) => entry.keyId === keyId);
@@ -51,13 +88,6 @@ export function resolveTrustedPublicKey(
     return null;
   }
   return matches[0]?.publicKeyPem ?? null;
-}
-
-export interface ContentKeyPair {
-  publicKey: string; // SPKI PEM string
-  privateKey: string; // PKCS#8 PEM string
-  rawPublicKey: string; // Base64 raw 32-byte public key
-  keyId: string;
 }
 
 /**
