@@ -1,0 +1,23 @@
+export const metadata = { title: "Solution to Question 27", authors: [{ name: "SME Clone" }], date: "03/21/2026" };
+
+
+
+Let's analyze the relationship between surface area and volume as an object, like a cell, grows larger. We can use a simple cube as a model.
+
+Let the side length of the cube be *s*.
+
+*   **Surface Area (SA)** of the cube = <InlineMath math="6 \times s^2" />
+*   **Volume (V)** of the cube = <InlineMath math="s^3" />
+
+The **surface area-to-volume ratio (SA:V)** is calculated as:
+<BlockMath math="\frac{SA}{V} = \frac{6s^2}{s^3} = \frac{6}{s}" />
+
+Now, consider what happens as the cell grows:
+*   As the cell grows, its side length, *s*, increases.
+*   According to the ratio <InlineMath math="6/s" />, as the denominator *s* increases, the overall value of the ratio decreases.
+
+This principle applies to any shape, not just cubes. As an object increases in size while maintaining its shape, its volume increases at a faster rate (proportional to the cube of its linear dimension) than its surface area (proportional to the square of its linear dimension).
+
+This is a fundamental biological constraint. A cell relies on its surface (the cell membrane) for transport of nutrients, waste, and gases. If the volume grows too large relative to the surface area, the membrane can no longer adequately service the metabolic needs of the cell's interior. This is why cells divide instead of growing indefinitely.
+
+Therefore, the surface area-to-volume ratio decreases as the cell grows larger.

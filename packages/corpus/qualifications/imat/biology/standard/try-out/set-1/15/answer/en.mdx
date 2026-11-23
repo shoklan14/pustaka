@@ -1,0 +1,23 @@
+export const metadata = { title: "Solution to Question 24", authors: [{ name: "SME Clone" }], date: "03/21/2026" };
+
+
+
+To solve this, we need to know the total number of possible codons and the number of stop codons.
+
+1.  **Total number of possible codons:** The genetic code is read in triplets of nucleotide bases (codons). There are 4 possible bases in mRNA (A, U, G, C). Therefore, the total number of combinations is:
+    <BlockMath math="4 \times 4 \times 4 = 4^3 = 64" />
+    So, there are 64 possible codons.
+
+2.  **Number of stop codons:** In the standard genetic code, there are three specific codons that signal the termination of translation. These are:
+    *   UAA
+    *   UAG
+    *   UGA
+    So, there are 3 stop codons.
+
+3.  **Calculate the percentage:** The percentage of stop codons is the number of stop codons divided by the total number of codons, multiplied by 100.
+    <BlockMath math="\text{Percentage} = \left(\frac{\text{Number of stop codons}}{\text{Total number of codons}}\right) \times 100" />
+    <BlockMath math="\text{Percentage} = \left(\frac{3}{64}\right) \times 100" />
+    <BlockMath math="\text{Percentage} = 0.046875 \times 100" />
+    <BlockMath math="\text{Percentage} = 4.6875\%" />
+
+Rounding to one decimal place, the percentage is 4.7%.

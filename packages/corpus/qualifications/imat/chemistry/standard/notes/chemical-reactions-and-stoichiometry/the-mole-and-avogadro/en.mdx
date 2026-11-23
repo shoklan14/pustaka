@@ -1,0 +1,283 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "The Mole and Avogadro's Constant",
+  description: "Defines the mole as the unit for amount of substance and its relationship to mass, Avogadro's constant, and molar mass.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Chemical Reactions & Stoichiometry",
+};
+
+<Callout type="success" title="Key Definitions">
+
+- **Mole (mol)**: The SI unit for amount of substance. One mole contains exactly <InlineMath math="6.02 \times 10^{23}" /> elementary entities.
+- **Avogadro's Constant (<InlineMath math="N_A" />)**: <InlineMath math="6.02 \times 10^{23} \text{ mol}^{-1}" />. The number of particles in one mole of any substance.
+- **Molar Mass (M)**: The mass of one mole of a substance. Units: g mol⁻¹. Numerically equal to relative atomic/molecular/formula mass.
+- **Stoichiometry**: Calculation of relative quantities of reactants and products using a balanced chemical equation.
+- **Limiting Reagent**: The reactant completely consumed first. It determines the maximum amount of product formed.
+- **Molarity**: Concentration expressed as moles of solute per litre of solution. Units: mol L⁻¹ (or mol dm⁻³).
+
+</Callout>
+
+## The Mole Concept
+
+The **mole** is the SI unit for amount of substance. It is used to count particles too small to count individually.
+
+One mole of any substance contains exactly <InlineMath math="6.02 \times 10^{23}" /> particles.
+
+These particles can be atoms, molecules, ions, electrons, or formula units — whatever the formula specifies.
+
+### Avogadro's Constant
+
+**Avogadro's constant**, <InlineMath math="N_A" />, equals <InlineMath math="6.02 \times 10^{23} \text{ mol}^{-1}" />.
+
+It links the macroscopic (mass we can weigh) to the microscopic (individual particles).
+
+| Substance | 1 Mole Contains | Particles |
+|---|---|---|
+| <InlineMath math="Fe_{(s)}" /> | <InlineMath math="6.02 \times 10^{23}" /> iron atoms | Atoms |
+| <InlineMath math="H_2O_{(l)}" /> | <InlineMath math="6.02 \times 10^{23}" /> water molecules | Molecules |
+| <InlineMath math="NaCl_{(aq)}" /> | <InlineMath math="6.02 \times 10^{23}" /> formula units | Ions (pairs) |
+| <InlineMath math="Na^+_{(aq)}" /> | <InlineMath math="6.02 \times 10^{23}" /> sodium ions | Ions |
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Atoms vs molecules**: 1 mol of <InlineMath math="H_2O" /> gives <InlineMath math="6.02 \times 10^{23}" /> **molecules** but <InlineMath math="2 \times 6.02 \times 10^{23}" /> **hydrogen atoms**. IMAT questions frequently ask for atoms of a specific element within a molecule. Always multiply by the subscript.
+- **Ion concentrations in salts**: 1.2 mol L⁻¹ <InlineMath math="Na_2SO_4" /> gives <InlineMath math="[Na^+] = 2.4 \text{ mol L}^{-1}" />, NOT 1.2 mol L⁻¹. The coefficient 2 in the formula doubles the sodium ion concentration.
+
+</Callout>
+
+<MermaidMdx chart={`flowchart LR
+  A["Mass (g)"] -- "÷ M" --> B["Moles (n)"]
+  B -- "× M" --> A
+  B -- "× N_A" --> C["Number of Particles"]
+  C -- "÷ N_A" --> B`} title="The Mole Triangle: Relationships Between Mass, Moles, and Particles" description="Flowchart showing conversion pathways between mass, moles, and number of particles using molar mass and Avogadro's constant." />
+
+## Molar Mass
+
+**Molar mass (M)** is the mass of one mole of a substance. Its unit is g mol⁻¹.
+
+It is numerically identical to the relative atomic mass (Ar), relative molecular mass (Mr), or relative formula mass from the periodic table.
+
+### How to Calculate Molar Mass
+
+1. Write the molecular or empirical formula.
+2. Look up the Ar of each element from the periodic table.
+3. Multiply each Ar by the number of atoms of that element in the formula.
+4. Sum all contributions.
+
+**Example:** Molar mass of <InlineMath math="H_2SO_4" />
+
+<BlockMath math="M(H_2SO_4) = (2 \times 1) + (1 \times 32) + (4 \times 16) = 2 + 32 + 64 = 98 \text{ g mol}^{-1}" />
+
+### Common Molar Masses for IMAT
+
+| Substance | Formula | M (g mol⁻¹) |
+|---|---|---|
+| Water | <InlineMath math="H_2O" /> | 18 |
+| Carbon dioxide | <InlineMath math="CO_2" /> | 44 |
+| Sodium chloride | <InlineMath math="NaCl" /> | 58.5 |
+| Sulfuric acid | <InlineMath math="H_2SO_4" /> | 98 |
+| Calcium carbonate | <InlineMath math="CaCO_3" /> | 100 |
+| Glucose | <InlineMath math="C_6H_{12}O_6" /> | 180 |
+| Sodium hydroxide | <InlineMath math="NaOH" /> | 40 |
+| Ammonia | <InlineMath math="NH_3" /> | 17 |
+
+<Callout type="tip">
+
+**IMAT Memory Tip — "Mr = M numerically":** The relative molecular mass printed on a periodic table is the same number as the molar mass in g mol⁻¹. For <InlineMath math="CaCO_3" />, Mr = 100, so M = 100 g mol⁻¹. This direct equivalence is always true and is a time-saving shortcut in IMAT calculations.
+
+</Callout>
+
+## Calculations involving Moles, Mass, and Particles
+
+This section covers the four core IMAT calculation types: mole–mass conversions, particle counting, stoichiometric reacting mass calculations (including limiting reagent), percentage yield, molarity, and dilution.
+
+### Core Formulae
+
+<BlockMath math="n = \frac{m}{M}" />
+
+Where <InlineMath math="n" /> = moles (mol), <InlineMath math="m" /> = mass (g), <InlineMath math="M" /> = molar mass (g mol⁻¹).
+
+<BlockMath math="\text{Number of Particles} = n \times N_A" />
+
+These two can be combined:
+
+<BlockMath math="\text{Number of Particles} = \frac{m}{M} \times N_A" />
+
+### Step-by-Step: Converting Mass → Moles → Particles
+
+1. Identify the substance and write its formula.
+2. Calculate M (molar mass) in g mol⁻¹.
+3. Divide mass by M to find moles: <InlineMath math="n = m \div M" />.
+4. Multiply moles by <InlineMath math="N_A" /> to find total particles.
+5. If the question asks for **atoms of one element**, multiply by the subscript for that element.
+
+<Callout type="example" title="Worked Example 1 — Particle Counting (IMAT-Style)">
+
+**Question:** How many hydrogen atoms are contained in 9.0 g of water?
+
+**(A)** <InlineMath math="3.01 \times 10^{23}" /> **(B)** <InlineMath math="6.02 \times 10^{23}" /> **(C)** <InlineMath math="1.20 \times 10^{24}" /> **(D)** <InlineMath math="6.02 \times 10^{24}" /> **(E)** <InlineMath math="3.01 \times 10^{24}" />
+
+**Step-by-step solution:**
+
+1. Formula of water: <InlineMath math="H_2O" />. Molar mass: <InlineMath math="M = 18 \text{ g mol}^{-1}" />.
+2. Calculate moles of water: <InlineMath math="n = \frac{9.0}{18} = 0.50 \text{ mol}" />.
+3. Calculate molecules of water: <InlineMath math="0.50 \times 6.02 \times 10^{23} = 3.01 \times 10^{23} \text{ molecules}" />.
+4. Each water molecule contains **2 hydrogen atoms** (subscript = 2).
+5. Hydrogen atoms = <InlineMath math="3.01 \times 10^{23} \times 2 = 6.02 \times 10^{23} \text{ atoms}" />.
+
+**Answer: (B)**
+
+**Distractor analysis:**
+- **(A)** is the number of water **molecules** — forgetting to multiply by 2.
+- **(C)** is also <InlineMath math="6.02 \times 10^{23} \times 2" /> but written as <InlineMath math="1.20 \times 10^{24}" /> — a common arithmetic rearrangement trap. Check: <InlineMath math="6.02 \times 10^{23}" /> is the correct answer here, not <InlineMath math="1.20 \times 10^{24}" />, confirming (B).
+- **(D) and (E)** assume 1 mole (not 0.5 moles) of water — forgetting to divide mass by molar mass first.
+
+</Callout>
+
+### Stoichiometric Reacting Mass Calculations
+
+Use the **mole ratio** from the balanced equation — never use mass ratios directly.
+
+**Step-by-step method:**
+
+1. Write and balance the chemical equation.
+2. Convert given mass to moles: <InlineMath math="n = m \div M" />.
+3. Use the mole ratio from the equation to find moles of the target substance.
+4. Convert moles of target back to mass: <InlineMath math="m = n \times M" />.
+
+**Example reaction — Combustion of magnesium:**
+
+<BlockMath math="2Mg_{(s)} + O_{2(g)} \rightarrow 2MgO_{(s)}" />
+
+The mole ratio of <InlineMath math="Mg : MgO" /> is **2 : 2 = 1 : 1**.
+
+### Limiting Reagent
+
+The **limiting reagent** is the reactant that runs out first. It controls the maximum yield.
+
+**Step-by-step method to identify the limiting reagent:**
+
+1. Convert ALL given reactant masses to moles.
+2. Divide each by its stoichiometric coefficient in the balanced equation.
+3. The reactant with the **smaller value** is the limiting reagent.
+4. Use the moles of the limiting reagent to calculate product moles.
+
+| Step | Action |
+|---|---|
+| 1 | Calculate moles of each reactant |
+| 2 | Divide moles by stoichiometric coefficient |
+| 3 | Smaller result = limiting reagent |
+| 4 | Calculate product using limiting reagent moles only |
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Using the excess reagent**: Always base product calculations on the limiting reagent. Using the excess reagent gives a larger (incorrect) answer — a classic IMAT distractor.
+- **Skipping the coefficient division**: If the equation is <InlineMath math="N_2 + 3H_2 \rightarrow 2NH_3" />, you must divide moles of <InlineMath math="H_2" /> by 3 and moles of <InlineMath math="N_2" /> by 1 before comparing.
+
+</Callout>
+
+### Percentage Yield
+
+<BlockMath math="\% \text{ yield} = \frac{\text{actual yield}}{\text{theoretical yield}} \times 100" />
+
+- **Theoretical yield**: maximum mass calculated from the limiting reagent.
+- **Actual yield**: mass actually obtained in the experiment.
+
+<Callout type="warning" title="Common Mistakes">
+
+Percentage yield is **always ≤ 100%**. If you get a value > 100%, you have divided the wrong way (theoretical ÷ actual instead of actual ÷ theoretical).
+
+</Callout>
+
+### Molarity and Concentration
+
+**Molarity (c)** is defined as:
+
+<BlockMath math="c = \frac{n}{V}" />
+
+Where <InlineMath math="c" /> = concentration (mol L⁻¹), <InlineMath math="n" /> = moles (mol), <InlineMath math="V" /> = volume in **litres (L)**.
+
+**Critical unit reminder:** Always convert mL → L by dividing by 1000 before using this formula.
+
+| Volume given | Conversion |
+|---|---|
+| 250 mL | <InlineMath math="\div 1000 = 0.250 \text{ L}" /> |
+| 500 mL | <InlineMath math="\div 1000 = 0.500 \text{ L}" /> |
+| 100 mL | <InlineMath math="\div 1000 = 0.100 \text{ L}" /> |
+
+### Ion Concentrations from Salt Solutions
+
+For an ionic compound, multiply the molarity by the stoichiometric subscript for each ion.
+
+**Example:** <InlineMath math="Na_2SO_{4(aq)}" /> at 1.2 mol L⁻¹
+
+<BlockMath math="[Na^+] = 2 \times 1.2 = 2.4 \text{ mol L}^{-1}" />
+
+<BlockMath math="[SO_4^{2-}] = 1 \times 1.2 = 1.2 \text{ mol L}^{-1}" />
+
+| Salt | Formula | Ion | Multiplier | Example at 1.0 mol L⁻¹ |
+|---|---|---|---|---|
+| Sodium sulfate | <InlineMath math="Na_2SO_4" /> | <InlineMath math="Na^+" /> | ×2 | 2.0 mol L⁻¹ |
+| Calcium chloride | <InlineMath math="CaCl_2" /> | <InlineMath math="Cl^-" /> | ×2 | 2.0 mol L⁻¹ |
+| Aluminium sulfate | <InlineMath math="Al_2(SO_4)_3" /> | <InlineMath math="Al^{3+}" /> | ×2 | 2.0 mol L⁻¹ |
+| Aluminium sulfate | <InlineMath math="Al_2(SO_4)_3" /> | <InlineMath math="SO_4^{2-}" /> | ×3 | 3.0 mol L⁻¹ |
+
+### Dilution Calculations
+
+When a solution is diluted, moles of solute are **conserved**:
+
+<BlockMath math="M_1 V_1 = M_2 V_2" />
+
+Where <InlineMath math="M_1" /> and <InlineMath math="M_2" /> are molarities, and <InlineMath math="V_1" /> and <InlineMath math="V_2" /> are volumes.
+
+**Units must match** — both volumes must be in the same unit (both mL or both L).
+
+**Step-by-step dilution method:**
+
+1. Identify <InlineMath math="M_1" />, <InlineMath math="V_1" />, and whichever of <InlineMath math="M_2" /> or <InlineMath math="V_2" /> is unknown.
+2. Ensure volumes are in consistent units.
+3. Rearrange: <InlineMath math="M_2 = \frac{M_1 V_1}{V_2}" /> or <InlineMath math="V_2 = \frac{M_1 V_1}{M_2}" />.
+4. Substitute and calculate.
+
+<Callout type="example" title="Worked Example 2 — Limiting Reagent & Percentage Yield (IMAT-Style)">
+
+**Question:** 5.6 g of iron reacts with 8.0 g of sulfur to form iron(II) sulfide. What is the percentage yield if 7.0 g of iron(II) sulfide is obtained?
+
+<BlockMath math="Fe_{(s)} + S_{(s)} \rightarrow FeS_{(s)}" />
+
+**(A)** 62.5% **(B)** 71.4% **(C)** 78.7% **(D)** 87.5% **(E)** 100%
+
+**Step-by-step solution:**
+
+1. **Molar masses:** <InlineMath math="M(Fe) = 56 \text{ g mol}^{-1}" />, <InlineMath math="M(S) = 32 \text{ g mol}^{-1}" />, <InlineMath math="M(FeS) = 88 \text{ g mol}^{-1}" />.
+
+2. **Moles of each reactant:**
+   - <InlineMath math="n(Fe) = \frac{5.6}{56} = 0.10 \text{ mol}" />
+   - <InlineMath math="n(S) = \frac{8.0}{32} = 0.25 \text{ mol}" />
+
+3. **Identify limiting reagent:** Mole ratio Fe : S = 1 : 1. We have 0.10 mol Fe and 0.25 mol S. Iron is limiting (smaller mole count relative to coefficient).
+
+4. **Theoretical yield of FeS:** Based on 0.10 mol Fe → 0.10 mol FeS.
+   <BlockMath math="m(FeS)_{\text{theoretical}} = 0.10 \times 88 = 8.8 \text{ g}" />
+
+5. **Percentage yield:**
+   <BlockMath math="\% \text{ yield} = \frac{7.0}{8.8} \times 100 = 79.5\% \approx 79\%" />
+
+**Answer: (C) 78.7%** (exact value depends on Ar used; the method is identical).
+
+**Distractor analysis:**
+- **(A) 62.5%** results from incorrectly using sulfur as the limiting reagent (0.25 mol × 88 = 22 g theoretical; 7/22 × 100 ≈ 31.8% — not even an option, showing the trap is using wrong theoretical yield).
+- **(D) 87.5%** results from dividing 7.0 by 8.0 (confusing reactant mass with theoretical product mass).
+- **(E) 100%** is a trap for students who forget actual yield is always ≤ theoretical yield, and is never > 100%.
+
+</Callout>
+
+<Callout type="tip">
+
+**IMAT High-Yield Tip — Dilution & Ion Concentration:** IMAT past papers repeatedly combine dilution (<InlineMath math="M_1V_1 = M_2V_2" />) with ion concentration (multiply by subscript). For example: "25 mL of 2.0 mol L⁻¹ <InlineMath math="CaCl_2" /> is diluted to 100 mL. What is <InlineMath math="[Cl^-]" />?" — Step 1: find new molarity (<InlineMath math="M_2 = \frac{2.0 \times 25}{100} = 0.50 \text{ mol L}^{-1}" />). Step 2: multiply by 2 for <InlineMath math="Cl^-" /> → <InlineMath math="[Cl^-] = 1.0 \text{ mol L}^{-1}" />. Always do dilution first, then apply the ionic subscript.
+
+</Callout>

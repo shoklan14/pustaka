@@ -1,0 +1,473 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Molecular Genetics",
+  description: "Explores the molecular basis of inheritance, including the structure of DNA, replication, transcription, and translation.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Genetics and Heredity",
+};
+
+<Callout type="success" title="Key Definitions">
+- **Allele**: One of several alternative forms of a gene, found at the same locus on a chromosome.
+- **Genotype**: The set of alleles an organism carries for a particular trait.
+- **Phenotype**: The observable characteristics produced by a genotype and the environment.
+- **Codon**: A sequence of three nucleotides on mRNA that codes for one amino acid or a stop signal.
+- **Anticodon**: A sequence of three nucleotides on tRNA, complementary to a specific mRNA codon.
+- **Transcription**: The synthesis of an RNA molecule using a DNA template.
+- **Translation**: The synthesis of a polypeptide using an mRNA template at a ribosome.
+- **Semiconservative replication**: Each new DNA molecule keeps one original strand and gains one new strand.
+</Callout>
+
+---
+
+## The Structure of DNA
+
+### The Double Helix Model (Watson and Crick)
+
+**DNA** is a double-stranded molecule that carries genetic information. It is shaped like a twisted ladder — the **double helix**.
+
+Watson and Crick proposed this model in 1953. Their key evidence came from X-ray crystallography by Rosalind Franklin.
+
+The DNA molecule has two key components:
+
+1. **Sugar-phosphate backbone**: The two outer "rails" of the ladder. Each unit is a deoxyribose sugar bonded to a phosphate group.
+2. **Nitrogenous bases**: The "rungs" of the ladder. Two bases pair together, held by hydrogen bonds.
+3. **Antiparallel strands**: The two strands run in opposite directions — one 5'→3', the other 3'→5'.
+
+**Eukaryotic DNA** is linear and wrapped around **histone** proteins, forming structures called nucleosomes. **Prokaryotic DNA** is a single, circular chromosome with no histones.
+
+<Callout type="tip">
+The 2024 IMAT paper directly tested the difference between prokaryotic and eukaryotic DNA organisation. Remember: prokaryotes = circular + no histones; eukaryotes = linear + histones.
+</Callout>
+
+### Complementary Base Pairing (A-T, G-C)
+
+There are four nitrogenous bases in DNA. They always pair in a specific way — this is called **complementary base pairing**.
+
+| Base | Type | Pairs With | Number of H-bonds |
+|---|---|---|---|
+| Adenine (A) | Purine | Thymine (T) | 2 |
+| Thymine (T) | Pyrimidine | Adenine (A) | 2 |
+| Guanine (G) | Purine | Cytosine (C) | 3 |
+| Cytosine (C) | Pyrimidine | Guanine (G) | 3 |
+
+Key rule: **purines always pair with pyrimidines**. This keeps the width of the helix constant.
+
+<Callout type="warning">
+G≡C pairs have THREE hydrogen bonds; A=T pairs have only TWO. DNA with a higher G-C content is harder to denature (separate), because more energy is needed to break three bonds instead of two.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style, complementary base pairing)">
+**Question:** A section of a DNA template strand reads: 3'–ATCGTA–5'. What is the sequence of the complementary strand, written 5'→3'?
+
+**Step 1:** Apply complementary base pairing to each base. A pairs with T, T pairs with A, C pairs with G, G pairs with C.
+- A → T
+- T → A
+- C → G
+- G → C
+- T → A
+- A → T
+
+**Step 2:** The complementary strand reads T-A-G-C-A-T. Because strands are antiparallel, write it in the 5'→3' direction.
+
+**Answer:** 5'–TAGCAT–3'
+
+**Why the others are wrong:** A common trap is forgetting to reverse the direction. The complementary strand is antiparallel — if the template is 3'→5', the new strand must be written 5'→3'.
+</Callout>
+
+---
+
+## DNA Replication
+
+### The Semiconservative Model
+
+**DNA replication** is the process of copying the DNA molecule before cell division. It takes place in the **nucleus** of eukaryotes (or the cytoplasm of prokaryotes).
+
+The model is called **semiconservative** because each new double helix keeps one original (parental) strand and gains one newly synthesised strand.
+
+Here are the steps of replication, in order:
+
+1. **Unwinding**: The enzyme **helicase** breaks the hydrogen bonds between base pairs.
+2. **Separation**: The two strands unzip, forming a **replication fork**.
+3. **Priming**: A short RNA **primer** is added to each template strand to give DNA polymerase a starting point.
+4. **Synthesis**: **DNA polymerase** reads each template strand (3'→5') and adds complementary nucleotides in the 5'→3' direction.
+5. **Leading and lagging strands**: One strand (the **leading strand**) is synthesised continuously. The other (the **lagging strand**) is synthesised in short fragments called **Okazaki fragments**.
+6. **Joining**: **DNA ligase** seals the gaps between Okazaki fragments, creating a continuous strand.
+7. **Completion**: Two identical DNA molecules are produced, each with one old and one new strand.
+
+**Net result:**
+- 1 original DNA molecule → 2 identical DNA molecules
+- Each daughter molecule: 1 old strand + 1 new strand
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "DNA Replication",
+  "nodes": [
+    {"id": "n1", "label": "Original DNA (double helix)", "category": "starting_material", "description": "Double-stranded parental DNA"},
+    {"id": "n2", "label": "Helicase unwinds & unzips", "category": "enzyme_action", "description": "Breaks hydrogen bonds between base pairs, forming replication fork"},
+    {"id": "n3", "label": "RNA Primer added", "category": "process_step", "description": "Short RNA sequence gives DNA polymerase a starting point"},
+    {"id": "n4", "label": "DNA Polymerase synthesises new strands", "category": "enzyme_action", "description": "Adds complementary nucleotides 5'→3'; leading strand continuous, lagging strand in Okazaki fragments"},
+    {"id": "n5", "label": "DNA Ligase seals fragments", "category": "enzyme_action", "description": "Joins Okazaki fragments on lagging strand"},
+    {"id": "n6", "label": "2 Identical DNA molecules", "category": "product", "description": "Each has one original strand and one new strand — semiconservative"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "unwound by", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "followed by", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "enables", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "fragments sealed by", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "produces", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "note", "label": "Semiconservative: 1 old + 1 new strand per molecule", "attachedTo": "n6"}
+  ]
+}} />
+
+### Key Enzymes: Helicase, DNA Polymerase, Ligase
+
+| Enzyme | Function |
+|---|---|
+| **Helicase** | Unwinds the double helix and breaks hydrogen bonds |
+| **DNA Polymerase** | Adds new nucleotides; can only work 5'→3' |
+| **DNA Ligase** | Joins Okazaki fragments on the lagging strand |
+| **Primase** | Synthesises the short RNA primer |
+
+<Callout type="warning">
+DNA polymerase can ONLY add nucleotides in the 5'→3' direction. It CANNOT start a new strand from scratch — that is why a primer is needed first.
+</Callout>
+
+<Callout type="tip">
+Questions on DNA replication appeared in the 2023 and 2024 IMAT papers. A favourite trap is asking which enzyme joins Okazaki fragments (ligase, not polymerase) or which model of replication is correct (semiconservative, not conservative or dispersive).
+</Callout>
+
+---
+
+## The Central Dogma: From Gene to Protein
+
+The **central dogma** of molecular biology describes the direction of genetic information flow.
+
+**DNA → RNA → Protein**
+
+This is a one-way flow in normal cells. DNA is transcribed into RNA. RNA is translated into protein.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "The Central Dogma",
+  "nodes": [
+    {"id": "n1", "label": "DNA", "category": "nucleic_acid", "description": "Stores genetic information in the nucleus"},
+    {"id": "n2", "label": "mRNA", "category": "nucleic_acid", "description": "Messenger RNA — carries the genetic message to the ribosome"},
+    {"id": "n3", "label": "Polypeptide (Protein)", "category": "product", "description": "Chain of amino acids assembled at the ribosome"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "Transcription", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "Translation", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "location", "label": "Occurs in nucleus (eukaryotes)", "attachedTo": "n2"},
+    {"type": "location", "label": "Occurs at ribosome in cytoplasm", "attachedTo": "n3"}
+  ]
+}} />
+
+### Transcription: Synthesizing RNA from a DNA Template
+
+**Transcription** produces an mRNA copy of a gene. It occurs in the **nucleus** of eukaryotes.
+
+The steps are:
+
+1. **Initiation**: The enzyme **RNA polymerase** binds to a region of DNA called the **promoter**.
+2. **Unwinding**: RNA polymerase unwinds and separates the two DNA strands.
+3. **Elongation**: RNA polymerase reads the **template strand** (3'→5') and builds a complementary mRNA strand (5'→3').
+4. **Base rules in RNA**: A pairs with U (uracil, not thymine), T pairs with A, C pairs with G.
+5. **Termination**: RNA polymerase reaches a **terminator** sequence. It detaches, releasing the mRNA.
+
+**Key inputs and outputs:**
+- Input: DNA template strand + free ribonucleotides
+- Output: pre-mRNA molecule (in eukaryotes) or mRNA (in prokaryotes)
+
+<Callout type="warning">
+RNA uses **uracil (U)** instead of thymine (T). In transcription, wherever T appears on the DNA template, U appears on the new mRNA strand.
+</Callout>
+
+### RNA Processing in Eukaryotes (Splicing, Capping, Poly-A Tail)
+
+In **eukaryotes**, the mRNA transcript is modified before it leaves the nucleus. This produces a **mature mRNA**.
+
+Three modifications occur:
+
+1. **5' Capping**: A modified guanine nucleotide is added to the 5' end. This protects the mRNA from degradation.
+2. **Poly-A Tail**: A string of adenine nucleotides (~150–250) is added to the 3' end. This also protects the mRNA.
+3. **Splicing**: Non-coding sequences (**introns**) are cut out. Coding sequences (**exons**) are joined together.
+
+**Key terms:**
+- **Introns** = "Intruding" sequences — removed, not translated
+- **Exons** = "Expressed" sequences — kept, translated into protein
+
+<Callout type="tip">
+Prokaryotes do NOT carry out RNA processing (no splicing, no cap, no poly-A tail). Their mRNA is translated immediately after transcription. This distinction has been tested on IMAT multiple times when asking students to identify a correct statement about eukaryotic vs. prokaryotic gene expression.
+</Callout>
+
+### Translation: Synthesizing a Polypeptide from an mRNA Template
+
+**Translation** is the synthesis of a polypeptide from an mRNA sequence. It occurs at the **ribosome** in the **cytoplasm**.
+
+The steps are:
+
+1. **Initiation**: The small ribosomal subunit binds to the 5' end of the mRNA.
+2. **Start codon recognition**: The ribosome scans until it finds the **start codon** (AUG). AUG codes for methionine.
+3. **Large subunit joins**: The large ribosomal subunit attaches, completing the ribosome.
+4. **Elongation**: tRNA molecules bring amino acids to the ribosome. Each tRNA has an **anticodon** that matches an mRNA codon.
+5. **Peptide bond formation**: The ribosome catalyses the formation of a **peptide bond** between adjacent amino acids.
+6. **Translocation**: The ribosome moves one codon along the mRNA in the 5'→3' direction.
+7. **Termination**: The ribosome reaches a **stop codon** (UAA, UAG, or UGA). No tRNA matches a stop codon. A release factor detaches the polypeptide.
+
+**Net result per round of translation:**
+- Input: 1 mRNA molecule + tRNAs carrying amino acids + ATP
+- Output: 1 polypeptide chain
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Translation at the Ribosome",
+  "nodes": [
+    {"id": "n1", "label": "mRNA enters ribosome", "category": "process_step", "description": "Small subunit binds 5' end of mRNA"},
+    {"id": "n2", "label": "AUG start codon recognised", "category": "process_step", "description": "Initiator tRNA (anticodon UAC) brings first methionine to P site"},
+    {"id": "n3", "label": "Large subunit attaches", "category": "process_step", "description": "Full ribosome assembled with A, P, E sites"},
+    {"id": "n4", "label": "Elongation: tRNA brings amino acid to A site", "category": "process_step", "description": "tRNA anticodon matches mRNA codon; amino acid delivered"},
+    {"id": "n5", "label": "Peptide bond forms", "category": "process_step", "description": "Ribosome catalyses bond between amino acids"},
+    {"id": "n6", "label": "Translocation: ribosome moves 3'", "category": "process_step", "description": "tRNA moves from A→P→E site; empty tRNA exits E site"},
+    {"id": "n7", "label": "Stop codon reached (UAA/UAG/UGA)", "category": "process_step", "description": "No matching tRNA; release factor binds"},
+    {"id": "n8", "label": "Polypeptide released", "category": "product", "description": "Completed polypeptide chain detaches from ribosome"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "scans to", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "triggers", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "begins", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "enables", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "followed by", "direction": "forward"},
+    {"from": "n6", "to": "n4", "relationship": "repeats for next codon", "direction": "backward"},
+    {"from": "n6", "to": "n7", "relationship": "until", "direction": "forward"},
+    {"from": "n7", "to": "n8", "relationship": "causes", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "note", "label": "A site = Aminoacyl (incoming tRNA); P site = Peptidyl (growing chain); E site = Exit (empty tRNA)", "attachedTo": "n3"}
+  ]
+}} />
+
+---
+
+## The Genetic Code
+
+### Codons, Start/Stop Codons, and the Reading Frame
+
+A **codon** is a triplet of three consecutive bases on an mRNA molecule.
+
+Key properties of the genetic code:
+
+- **Triplet**: Three bases code for one amino acid.
+- **Redundant (degenerate)**: Most amino acids are coded by more than one codon. For example, leucine has 6 codons.
+- **Non-overlapping**: Each base is read once, as part of one codon.
+- **Nearly universal**: The same codons code for the same amino acids in almost all living organisms.
+- **Unambiguous**: Each codon codes for only ONE amino acid (though one amino acid can have several codons).
+
+**Start and stop codons:**
+
+| Codon | Meaning |
+|---|---|
+| **AUG** | Start codon — codes for methionine |
+| **UAA** | Stop codon — no amino acid |
+| **UAG** | Stop codon — no amino acid |
+| **UGA** | Stop codon — no amino acid |
+
+The **reading frame** is the way in which a ribosome reads codons. It starts at AUG and reads every three bases. A frameshift mutation (inserting or deleting a base) shifts the reading frame and changes all subsequent codons.
+
+<Callout type="warning">
+Stop codons do NOT code for an amino acid. No tRNA has an anticodon matching UAA, UAG, or UGA. A release factor protein binds instead, ending translation.
+</Callout>
+
+### The Role of tRNA and Anticodons
+
+**Transfer RNA (tRNA)** is the adapter molecule in translation. It links an mRNA codon to the correct amino acid.
+
+Each tRNA has two key regions:
+
+1. **Anticodon loop**: A set of three bases complementary to a specific mRNA codon.
+2. **Amino acid attachment site**: The 3' end (CCA) where a specific amino acid is covalently attached.
+
+How it works:
+
+1. A specific amino acid is attached to its matching tRNA by an enzyme called **aminoacyl-tRNA synthetase**.
+2. The tRNA enters the **A site** of the ribosome, carrying its amino acid.
+3. The **anticodon** on the tRNA base-pairs with the matching **codon** on the mRNA.
+4. If the match is correct, the amino acid is added to the growing polypeptide chain.
+
+**Example:** mRNA codon = AUG → tRNA anticodon = UAC → amino acid = Methionine
+
+<Callout type="warning">
+A very common IMAT mistake is confusing mRNA codons with tRNA anticodons. The codon is on the mRNA. The anticodon is on the tRNA. They are complementary — not identical. Also note: anticodons are written 3'→5', antiparallel to the mRNA.
+</Callout>
+
+### Ribosome Structure and Function (A, P, E sites)
+
+A **ribosome** is made of two subunits: a small subunit and a large subunit. It is composed of **ribosomal RNA (rRNA)** and proteins.
+
+The ribosome has three binding sites for tRNA:
+
+| Site | Name | Function |
+|---|---|---|
+| **A site** | Aminoacyl site | Where a new, amino acid-carrying tRNA enters |
+| **P site** | Peptidyl site | Where the tRNA holding the growing polypeptide chain sits |
+| **E site** | Exit site | Where the empty tRNA (after giving up its amino acid) exits |
+
+Each time a new amino acid is added, the ribosome moves one codon in the 3' direction. This is called **translocation**.
+
+<Callout type="tip">
+The A, P, E sites of the ribosome are a guaranteed question target. Use the memory trick: **A**mino acid arrives → **P**eptide chain held → **E**xit for empty tRNA. This direction — A to P to E — also goes in the 3' direction along the mRNA.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style, protein synthesis)">
+**Question:** An mRNA molecule has the sequence 5'–AUG-CGU-UAA–3'. How many amino acids will be in the resulting polypeptide after translation?
+
+**A)** 3 &nbsp; **B)** 2 &nbsp; **C)** 1 &nbsp; **D)** 0 &nbsp; **E)** 4
+
+**Step 1:** Identify the start codon. AUG is the start codon — it codes for methionine. This is the first amino acid.
+
+**Step 2:** Read the next codon. CGU codes for arginine. This is the second amino acid.
+
+**Step 3:** Read the next codon. UAA is a stop codon. Translation ends here. No amino acid is added for UAA.
+
+**Step 4:** Count the amino acids: methionine + arginine = 2.
+
+**Answer: B) 2**
+
+**Why A is wrong:** AUG, CGU, and UAA are three codons — but UAA is a stop codon, not an amino acid codon. Only 2 codons code for amino acids.
+**Why C is wrong:** Only counting AUG (the start codon) and forgetting CGU.
+**Why D is wrong:** The ribosome does translate AUG and CGU before reaching the stop codon.
+</Callout>
+
+---
+
+## Gene Regulation
+
+### Prokaryotic Regulation: Operons (e.g., Lac Operon)
+
+Prokaryotes regulate genes using a system called an **operon**. An **operon** is a cluster of genes controlled by a single promoter.
+
+The **lac operon** (in *E. coli*) controls genes for lactose digestion. It is the classic example.
+
+The lac operon has three key components:
+
+1. **Promoter**: Where RNA polymerase binds to start transcription.
+2. **Operator**: A control region between the promoter and the structural genes. A repressor protein can bind here.
+3. **Structural genes (lacZ, lacY, lacA)**: The genes encoding enzymes needed to digest lactose.
+
+**How it is regulated:**
+
+**When lactose is ABSENT:**
+1. A repressor protein binds to the **operator**.
+2. RNA polymerase cannot pass the operator.
+3. The structural genes are NOT transcribed. Enzymes are not made.
+
+**When lactose is PRESENT:**
+1. Lactose (as allolactose) acts as an **inducer**.
+2. It binds to the repressor protein, changing its shape.
+3. The repressor can no longer bind the operator.
+4. RNA polymerase transcribes the structural genes.
+5. Enzymes are made to digest lactose.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Lac Operon — Lactose Present (Operon ON)",
+  "nodes": [
+    {"id": "n1", "label": "Lactose enters cell", "category": "trigger", "description": "Converted to allolactose (the inducer)"},
+    {"id": "n2", "label": "Allolactose binds repressor protein", "category": "regulation_step", "description": "Repressor changes shape — cannot bind operator"},
+    {"id": "n3", "label": "Operator is free", "category": "regulation_step", "description": "Repressor detaches from operator region"},
+    {"id": "n4", "label": "RNA polymerase binds promoter", "category": "process_step", "description": "Transcription begins"},
+    {"id": "n5", "label": "Structural genes transcribed (lacZ, lacY, lacA)", "category": "process_step", "description": "mRNA for lactose-digesting enzymes produced"},
+    {"id": "n6", "label": "Enzymes produced — lactose digested", "category": "product", "description": "Beta-galactosidase and permease break down lactose"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "activates", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "results in", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "allows", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "drives", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "leads to", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "note", "label": "When lactose is absent: repressor blocks operator → genes OFF", "attachedTo": "n3"}
+  ]
+}} />
+
+<Callout type="tip">
+The lac operon is a classic IMAT question type. The key concept to remember is that it is an **inducible** system — the default is OFF. Lactose switches it ON by removing the repressor. Examiners often ask what happens when the repressor is mutated so it cannot bind allolactose (answer: genes are always ON).
+</Callout>
+
+### Eukaryotic Gene Regulation
+
+Eukaryotic gene regulation is more complex than in prokaryotes. Genes can be controlled at several levels.
+
+**Key mechanisms:**
+
+1. **Transcription factors**: Proteins that bind to specific DNA sequences near a gene's promoter. They activate or suppress RNA polymerase.
+2. **Enhancers and silencers**: DNA sequences that can be far from the gene. Enhancers increase transcription; silencers decrease it.
+3. **Histone modification**: DNA is wrapped around **histones**. When histones are tightly packed (**heterochromatin**), genes are inaccessible and switched OFF. When loosely packed (**euchromatin**), genes are accessible and can be transcribed.
+4. **DNA methylation**: Adding methyl groups to cytosine bases silences gene expression. This is a key mechanism of **epigenetics**.
+5. **Post-transcriptional control**: Alternative splicing of exons allows one gene to produce multiple different proteins.
+6. **mRNA stability**: The rate at which mRNA is degraded affects how much protein is made.
+
+**Eukaryotes vs. Prokaryotes — gene regulation comparison:**
+
+| Feature | Prokaryotes | Eukaryotes |
+|---|---|---|
+| Operon system | Yes (e.g., lac operon) | No |
+| mRNA processing | No | Yes (splicing, cap, poly-A tail) |
+| Histones | No | Yes |
+| Transcription factors | Basic | Extensive and varied |
+| DNA methylation | Present but different | Major regulatory mechanism |
+
+<Callout type="warning" title="Common Mistakes">
+- **Confusing alleles with genes**: A gene is the whole locus; an allele is one specific version of that gene.
+- **Confusing genotype with phenotype**: Genotype is the DNA sequence (e.g., Aa). Phenotype is what you observe (e.g., brown eyes).
+- **Mixing up mRNA, tRNA, and rRNA**: mRNA carries the message; tRNA carries the amino acid; rRNA is part of the ribosome structure.
+- **Confusing transcription with translation**: Transcription makes RNA from DNA (in the nucleus). Translation makes protein from mRNA (at the ribosome).
+- **Forgetting uracil in RNA**: RNA uses U instead of T. Do not write T when writing an mRNA sequence.
+- **Reading frame errors**: The ribosome always reads from the AUG start codon. Every codon is exactly three bases. A frameshift changes all codons downstream.
+- **Stop codons**: UAA, UAG, UGA do NOT code for amino acids. They are not counted when calculating polypeptide length.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style, central dogma + mutation)">
+**Question:** A section of DNA template strand reads 3'–TAC–CGT–ATT–ACT–5'. Which of the following correctly describes what happens during transcription and how many amino acids are coded for?
+
+**A)** mRNA: 5'–AUG–GCA–UAA–UGA–3'; 1 amino acid
+**B)** mRNA: 5'–AUG–GCA–UAA–UGA–3'; 2 amino acids
+**C)** mRNA: 5'–AUG–GCA–UAA–UGA–3'; 3 amino acids
+**D)** mRNA: 5'–UAC–CGU–AUU–ACU–3'; 4 amino acids
+**E)** mRNA: 5'–AUG–GCA–UAA–UGA–3'; 0 amino acids
+
+**Step 1:** Transcribe the DNA template strand (3'→5') to mRNA (5'→3'). Use complementary RNA bases (A→U, T→A, C→G, G→C).
+- TAC → AUG
+- CGT → GCA
+- ATT → UAA
+- ACT → UGA
+
+mRNA: 5'–AUG–GCA–UAA–UGA–3' ✓
+
+**Step 2:** Identify codons.
+- AUG = Start codon → methionine (amino acid 1)
+- GCA = Alanine (amino acid 2)
+- UAA = **Stop codon** → translation ends. No amino acid.
+- UGA = Not reached (already stopped).
+
+**Step 3:** Count amino acids: methionine + alanine = **2 amino acids**.
+
+**Answer: B)**
+
+**Why D is wrong:** Option D shows the same sequence as the DNA template (substituting U for T), not the complementary mRNA. Transcription uses the template strand to build a complementary mRNA — it does NOT copy the template strand directly.
+**Why C is wrong:** UAA is a stop codon. The third codon does not produce an amino acid.
+**Why A is wrong:** Correct mRNA, but only 1 amino acid counted — missing alanine from the GCA codon.
+</Callout>

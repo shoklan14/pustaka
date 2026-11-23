@@ -1,0 +1,426 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Cell Theory and Structure",
+  description: "An overview of the fundamental principles of cell theory, and a detailed comparison of prokaryotic and eukaryotic cell structures, including viruses.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Cell Biology",
+};
+
+## The Cell Theory
+
+### Principles of the Cell Theory
+
+The **cell theory** is the foundational framework of all biology. It consists of three core principles agreed upon by all scientists.
+
+1. All living organisms are composed of one or more cells.
+2. The cell is the **basic unit of life** — the smallest unit that can carry out all life processes.
+3. All new cells arise from **pre-existing cells** (cell division).
+
+These three statements together define what it means to be "alive." Any organism — from a bacterium to a blue whale — is built entirely from cells.
+
+<Callout type="success" title="Key Definitions">
+- **Organelle**: A specialised subunit within a cell that has a specific function.
+- **Selective Permeability**: The property of biological membranes that allows them to regulate which substances pass through.
+- **Homologous Chromosomes**: A pair of chromosomes of the same length and centromere position, carrying genes for the same traits. One comes from each parent.
+- **Diploid (2n)**: A cell containing two complete sets of chromosomes.
+- **Haploid (n)**: A cell containing only one set of chromosomes.
+</Callout>
+
+<Callout type="tip">
+The third principle — new cells from pre-existing cells — directly opposes the old idea of "spontaneous generation." IMAT questions sometimes test whether students can identify which statement correctly belongs to the cell theory.
+</Callout>
+
+---
+
+## Cell Size and Scale
+
+### Limitations on Cell Size: Surface Area to Volume Ratio
+
+Cells are microscopic for a reason. As a cell grows larger, its **surface area to volume ratio (SA:V)** decreases. This creates a transport problem.
+
+Here is why it matters, step by step:
+
+1. Nutrients and oxygen enter the cell through its **surface area** (the membrane).
+2. Every part of the cell's internal **volume** needs those nutrients.
+3. As a cell doubles in length, its volume increases **8×** but its surface area only increases **4×**.
+4. The membrane can no longer supply the interior fast enough.
+5. Waste products also build up inside because they cannot leave quickly enough.
+6. The cell therefore divides — rather than growing indefinitely.
+
+**Calculating SA:V for a cube-shaped cell:**
+
+For a cube with side length *l*:
+
+<BlockMath math="\text{Surface Area} = 6l^2" />
+<BlockMath math="\text{Volume} = l^3" />
+<BlockMath math="\text{SA:V ratio} = \frac{6l^2}{l^3} = \frac{6}{l}" />
+
+So as *l* increases, SA:V **decreases**.
+
+| Side Length (μm) | Surface Area (μm²) | Volume (μm³) | SA:V Ratio |
+|---|---|---|---|
+| 1 | 6 | 1 | 6 : 1 |
+| 2 | 24 | 8 | 3 : 1 |
+| 4 | 96 | 64 | 1.5 : 1 |
+| 8 | 384 | 512 | 0.75 : 1 |
+
+A **smaller** SA:V ratio means less efficient exchange. Cells that are highly active (e.g., liver cells) are smaller to maintain a high SA:V.
+
+<Callout type="warning">
+A common mistake is thinking a larger SA:V ratio is bad. It is the opposite — a **higher** SA:V ratio means more efficient exchange of materials.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-Style)">
+A student measures a spherical cell with a diameter of 4 μm. A second cell has a diameter of 8 μm. Which statement correctly compares the two cells?
+
+A) The larger cell has a higher SA:V ratio.
+B) Both cells have the same SA:V ratio.
+C) The smaller cell has a higher SA:V ratio.
+D) The larger cell has double the SA:V ratio of the smaller cell.
+E) SA:V ratio is irrelevant to cell function.
+
+**Step 1**: Recall the formula. For a sphere: <InlineMath math="\text{SA:V} = \frac{6}{d}" /> where *d* = diameter.
+
+**Step 2**: Calculate for the 4 μm cell: <InlineMath math="\frac{6}{4} = 1.5" />
+
+**Step 3**: Calculate for the 8 μm cell: <InlineMath math="\frac{6}{8} = 0.75" />
+
+**Step 4**: The smaller cell (4 μm) has a higher SA:V ratio (1.5 vs 0.75).
+
+**Answer: C**
+
+Why the others are wrong:
+- A is incorrect: the larger cell has a **lower** SA:V ratio.
+- B is incorrect: they are mathematically different.
+- D is incorrect: the ratio is halved, not doubled, in the larger cell.
+- E is incorrect: SA:V is fundamental to explaining why cells divide.
+</Callout>
+
+---
+
+## Prokaryotic vs. Eukaryotic Cells
+
+### Defining Features of Prokaryotes (Bacteria, Archaea)
+
+**Prokaryotic cells** are the simplest cells on Earth. They include **bacteria** and **archaea**.
+
+Key features of all prokaryotic cells:
+
+- No **nucleus** — DNA floats freely in a region called the **nucleoid**
+- DNA is a single, circular chromosome (no histones in bacteria; archaea have histone-like proteins)
+- No **membrane-bound organelles** of any kind
+- Ribosomes are **smaller** — 70S type (made of 50S + 30S subunits)
+- Have a **cell wall** made of **peptidoglycan** (in bacteria)
+- Often have a **plasma membrane** and sometimes an outer membrane (Gram-negative bacteria)
+- May have a **capsule** (slime layer) outside the cell wall for protection
+- May have **flagella** for movement
+- May have **pili** (fimbriae) for attachment
+- Some have **plasmids** — small, circular, extra pieces of DNA
+
+<ReactFlowDiagram chart={{
+  "diagramType": "radial_system",
+  "subject": "biology",
+  "title": "Prokaryotic Cell Structure",
+  "nodes": [
+    {"id": "n1", "label": "Prokaryotic Cell", "category": "core", "description": "No nucleus, no membrane-bound organelles"},
+    {"id": "n2", "label": "Nucleoid Region", "category": "structure", "description": "Circular DNA, no membrane"},
+    {"id": "n3", "label": "70S Ribosomes", "category": "structure", "description": "Smaller ribosomes for protein synthesis"},
+    {"id": "n4", "label": "Cell Wall", "category": "structure", "description": "Peptidoglycan (bacteria)"},
+    {"id": "n5", "label": "Plasma Membrane", "category": "structure", "description": "Controls entry and exit"},
+    {"id": "n6", "label": "Plasmid", "category": "structure", "description": "Small, circular extra DNA"},
+    {"id": "n7", "label": "Flagellum", "category": "structure", "description": "For movement"},
+    {"id": "n8", "label": "Capsule", "category": "structure", "description": "Protection against phagocytosis"},
+    {"id": "n9", "label": "Pili", "category": "structure", "description": "Attachment to surfaces"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "contains", "direction": "forward"},
+    {"from": "n1", "to": "n3", "relationship": "contains", "direction": "forward"},
+    {"from": "n1", "to": "n4", "relationship": "surrounded by", "direction": "forward"},
+    {"from": "n1", "to": "n5", "relationship": "bounded by", "direction": "forward"},
+    {"from": "n1", "to": "n6", "relationship": "may contain", "direction": "forward"},
+    {"from": "n1", "to": "n7", "relationship": "may have", "direction": "forward"},
+    {"from": "n1", "to": "n8", "relationship": "may have", "direction": "forward"},
+    {"from": "n1", "to": "n9", "relationship": "may have", "direction": "forward"}
+  ]
+}} />
+
+### Defining Features of Eukaryotes (Animals, Plants, Fungi, Protists)
+
+**Eukaryotic cells** are larger and far more complex. They include animal, plant, fungal, and protist cells.
+
+Key features of all eukaryotic cells:
+
+- Have a **true nucleus** surrounded by a **double membrane** (nuclear envelope)
+- DNA is linear and associated with **histone proteins** to form chromosomes
+- Have many **membrane-bound organelles** (mitochondria, ER, Golgi, etc.)
+- Ribosomes are **larger** — 80S type (made of 60S + 40S subunits)
+- Have a **cytoskeleton** for structural support and internal transport
+
+<Callout type="warning" title="Common Mistakes">
+- Ribosomes are present in **both** prokaryotes and eukaryotes — they just differ in size (70S vs 80S). This is tested regularly.
+- A cell wall is found in prokaryotes AND plant cells, but **not** in animal cells.
+- Mitochondria and chloroplasts contain **70S ribosomes** — the same size as in prokaryotes. This supports the endosymbiotic theory.
+- Osmosis refers specifically to water movement — do not use it to describe the movement of any other solute.
+- Plant cells do **not** burst in hypotonic solutions. Their rigid cell wall prevents this; instead they become **turgid**.
+</Callout>
+
+**Side-by-side comparison:**
+
+| Feature | Prokaryote | Eukaryote |
+|---|---|---|
+| Nucleus | Absent (nucleoid region) | Present (membrane-bound) |
+| DNA shape | Circular | Linear |
+| Ribosomes | 70S | 80S |
+| Membrane-bound organelles | Absent | Present |
+| Cell wall | Present (peptidoglycan in bacteria) | Present in plants/fungi; absent in animals |
+| Size | 1–10 μm | 10–100 μm |
+| Examples | Bacteria, Archaea | Animals, Plants, Fungi, Protists |
+
+<Callout type="tip">
+Questions identifying which organelles are surrounded by a **double membrane** appear frequently. Remember: the **nucleus**, **mitochondria**, and **chloroplasts** all have a double membrane. The ER, Golgi, and lysosomes have only a single membrane.
+</Callout>
+
+---
+
+## Eukaryotic Cell Organelles
+
+### The Nucleus and Nucleolus
+
+The **nucleus** is the control centre of the cell. It is surrounded by a **double membrane** called the **nuclear envelope**.
+
+- The nuclear envelope has pores called **nuclear pores** — these allow mRNA and proteins to move in and out.
+- Inside the nucleus, DNA is wrapped around histones to form **chromatin**.
+- When a cell divides, chromatin condenses into visible **chromosomes**.
+- The **nucleolus** is a dense region inside the nucleus where **ribosomal RNA (rRNA)** is produced and ribosomes are assembled.
+
+### Ribosomes: Site of Protein Synthesis
+
+**Ribosomes** are not membrane-bound — they are made of rRNA and protein.
+
+- Eukaryotic ribosomes are **80S** (60S large subunit + 40S small subunit).
+- They are found in two locations:
+  - **Free ribosomes** in the cytoplasm → make proteins for use inside the cell.
+  - **Bound ribosomes** on the rough ER → make proteins destined for secretion or membranes.
+- Prokaryotic ribosomes are **70S** — this is the target for many antibiotics (e.g., streptomycin).
+
+### The Endomembrane System: ER, Golgi, Lysosomes, Vacuoles
+
+The **endomembrane system** is a network of membranes that work together. It synthesises, modifies, packages, and transports proteins and lipids.
+
+The components and their roles:
+
+1. **Rough Endoplasmic Reticulum (RER)**: Studded with ribosomes. Proteins made here are threaded into the RER lumen.
+2. **Smooth Endoplasmic Reticulum (SER)**: No ribosomes. Synthesises lipids and detoxifies drugs.
+3. **Golgi Apparatus (Golgi Body)**: Receives vesicles from the RER. Modifies, sorts, and packages proteins. Sends vesicles to their final destination.
+4. **Lysosomes**: Contain digestive enzymes. Break down old organelles, bacteria, and debris (**autophagy** and **phagocytosis**).
+5. **Vacuoles**: Storage organelles. In plants, one large **central vacuole** stores water, waste, and maintains turgor pressure.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Protein Secretion via the Endomembrane System",
+  "nodes": [
+    {"id": "n1", "label": "Ribosome on RER", "category": "organelle", "description": "Protein synthesised and fed into RER lumen"},
+    {"id": "n2", "label": "Rough ER (RER)", "category": "organelle", "description": "Protein folds and enters transport vesicle"},
+    {"id": "n3", "label": "Transport Vesicle", "category": "process", "description": "Buds off from RER and travels to Golgi"},
+    {"id": "n4", "label": "Golgi Apparatus", "category": "organelle", "description": "Modifies, tags, and sorts protein"},
+    {"id": "n5", "label": "Secretory Vesicle", "category": "process", "description": "Buds off from Golgi"},
+    {"id": "n6", "label": "Cell Membrane", "category": "organelle", "description": "Vesicle fuses; protein is secreted (exocytosis)"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "feeds protein into", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "buds off as", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "fuses with", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "buds off as", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "fuses with (exocytosis)", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "note", "label": "cis face receives", "attachedTo": "n4"},
+    {"type": "note", "label": "trans face sends", "attachedTo": "n4"}
+  ]
+}} />
+
+### Mitochondria and Chloroplasts: Energy Conversion
+
+**Mitochondria** and **chloroplasts** are both surrounded by a **double membrane** and both contain their own DNA and 70S ribosomes.
+
+**Mitochondria** — the site of **aerobic respiration**:
+
+- Found in almost all eukaryotic cells
+- Outer membrane: smooth
+- Inner membrane: highly folded into **cristae** — this increases surface area for ATP production
+- The fluid inside is called the **matrix** — this is where the Krebs cycle occurs
+- The intermembrane space lies between the two membranes
+
+**Chloroplasts** — the site of **photosynthesis**:
+
+- Found only in plant cells and some protists
+- Contain a system of flattened membrane sacs called **thylakoids** — stacked into **grana**
+- The light-dependent reactions occur in the **thylakoid membranes**
+- The light-independent reactions (Calvin cycle) occur in the **stroma**
+
+**The endosymbiotic theory** explains why these organelles have their own DNA and 70S ribosomes. They were once free-living prokaryotes engulfed by a larger cell.
+
+<Callout type="tip">
+Double-membrane organelles: **nucleus**, **mitochondria**, **chloroplasts**. This is tested almost every year. The 2023/24 paper focused strongly on identifying organelle features.
+</Callout>
+
+### The Cytoskeleton: Microtubules, Microfilaments, Intermediate Filaments
+
+The **cytoskeleton** is a network of protein fibres running through the cytoplasm. It gives the cell its shape and enables movement.
+
+Three main components:
+
+| Component | Made of | Diameter | Function |
+|---|---|---|---|
+| **Microtubules** | Tubulin dimers | ~25 nm | Cell division (spindle fibres), cilia, flagella, centrioles |
+| **Microfilaments** (Actin filaments) | Actin protein | ~7 nm | Muscle contraction, cell movement, cytoplasmic streaming |
+| **Intermediate filaments** | Various fibrous proteins | ~10 nm | Structural support, anchoring organelles |
+
+- **Centrioles** are made of microtubules (triplets). They organise the **spindle fibres** during cell division.
+- **Cilia** and **flagella** are also made of microtubules arranged in a "9+2" pattern.
+
+<Callout type="tip">
+A recurring IMAT question asks: which structures are composed of microtubules? Answer: centrioles, spindle fibres, cilia, and flagella.
+</Callout>
+
+---
+
+## Plant vs. Animal Cells
+
+### Unique Structures in Plant Cells (Cell Wall, Chloroplasts, Central Vacuole)
+
+Plant cells have three structures that animal cells completely lack:
+
+1. **Cell wall** — made of **cellulose** microfibrils. Provides rigid support and prevents the cell from bursting in hypotonic solutions.
+2. **Chloroplasts** — for photosynthesis. Only in cells exposed to light (e.g., mesophyll cells).
+3. **Central vacuole** — a large, fluid-filled sac. Maintains **turgor pressure**, stores waste products, and pushes the cytoplasm to the cell edges.
+
+Plant cells also have:
+- **Plasmodesmata**: channels through the cell walls connecting adjacent plant cells, allowing communication and transport.
+- **Amyloplasts**: organelles that store starch.
+
+### Unique Structures in Animal Cells (Centrioles, Lysosomes)
+
+Animal cells have two structures not typically found in plant cells:
+
+1. **Centrioles** — a pair of cylindrical structures made of microtubules. They form the **spindle apparatus** during cell division.
+2. **Lysosomes** — vesicles filled with digestive enzymes. They break down unwanted macromolecules, damaged organelles, and pathogens.
+
+**Summary comparison:**
+
+| Structure | Plant Cell | Animal Cell |
+|---|---|---|
+| Cell wall (cellulose) | ✓ | ✗ |
+| Chloroplasts | ✓ | ✗ |
+| Large central vacuole | ✓ | ✗ (small vacuoles only) |
+| Centrioles | ✗ (most plants) | ✓ |
+| Lysosomes | ✗ (rare) | ✓ |
+| Mitochondria | ✓ | ✓ |
+| Nucleus | ✓ | ✓ |
+| 80S Ribosomes | ✓ | ✓ |
+
+<Callout type="warning">
+Do not say plant cells never have lysosomes. They have organelles with similar digestive function (the vacuole can serve this role). However, for IMAT purposes, lysosomes are described as a defining feature of **animal cells**.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-Style)">
+Which of the following combinations correctly identifies structures found in a **plant cell** but NOT in an animal cell?
+
+A) Mitochondria, nucleus, cell wall
+B) Cell wall, chloroplasts, large central vacuole
+C) Ribosomes, centrioles, chloroplasts
+D) Cell wall, lysosomes, centrioles
+E) Smooth ER, cell wall, nucleus
+
+**Step 1**: Identify what is exclusive to plant cells: cell wall, chloroplasts, large central vacuole, plasmodesmata.
+
+**Step 2**: Check option A — mitochondria and nucleus are in **both** cell types. Eliminated.
+
+**Step 3**: Check option B — cell wall ✓ (plant only), chloroplasts ✓ (plant only), large central vacuole ✓ (plant only). All three are exclusive to plant cells.
+
+**Step 4**: Check option C — ribosomes are in both cell types. Centrioles are in animal cells. Eliminated.
+
+**Step 5**: Check option D — lysosomes are found in animal cells. Eliminated.
+
+**Step 6**: Check option E — smooth ER and nucleus are in both cell types. Eliminated.
+
+**Answer: B**
+</Callout>
+
+---
+
+## Viruses
+
+### Basic Viral Structure (Capsid, Genetic Material)
+
+A **virus** is not a cell. It is an infectious particle with a very simple structure.
+
+All viruses have at minimum:
+
+1. **Genetic material**: either DNA or RNA (never both), which may be single-stranded or double-stranded.
+2. A **capsid**: a protein coat that surrounds and protects the genetic material. It is made of repeating protein units called **capsomeres**.
+
+Some viruses also have:
+- An **envelope**: a lipid bilayer derived from the host cell membrane (e.g., influenza, HIV).
+- **Glycoproteins** on the envelope surface: used to recognise and attach to host cell receptors.
+- Viruses that infect bacteria are called **bacteriophages**. They have a tail fibre that attaches to the bacterial cell wall.
+
+### Viruses as Obligate Intracellular Parasites
+
+Viruses are described as **obligate intracellular parasites**. This means they can only reproduce inside a living host cell.
+
+Here is why viruses are **not considered living**:
+
+1. They have **no cell membrane** of their own (unless enveloped, and even then, it is stolen from a host).
+2. They have **no ribosomes** — they cannot synthesise their own proteins.
+3. They have **no metabolism** — they cannot generate their own energy.
+4. They **cannot reproduce** without hijacking a host cell's machinery.
+5. They do not respond to stimuli or grow as organisms.
+
+**The viral replication cycle (simplified):**
+
+1. The virus **attaches** to a specific receptor on the host cell surface.
+2. The virus **injects** (or is taken in by endocytosis) its genetic material into the host cell.
+3. The viral genetic material **hijacks** the host cell's ribosomes and enzymes.
+4. New viral **proteins and nucleic acids** are synthesised by the host machinery.
+5. New virus particles are **assembled**.
+6. Viruses **leave** the host cell, either by lysing (bursting) it or budding off (taking a piece of membrane).
+
+<ReactFlowDiagram chart={{
+  "diagramType": "cycle",
+  "subject": "biology",
+  "title": "Viral Replication Cycle",
+  "nodes": [
+    {"id": "n1", "label": "Attachment", "category": "process", "description": "Virus binds to specific receptor on host cell"},
+    {"id": "n2", "label": "Entry / Injection", "category": "process", "description": "Viral nucleic acid enters host cell"},
+    {"id": "n3", "label": "Replication", "category": "process", "description": "Host ribosomes and enzymes copy viral nucleic acid"},
+    {"id": "n4", "label": "Protein Synthesis", "category": "process", "description": "Host ribosomes make viral capsid proteins"},
+    {"id": "n5", "label": "Assembly", "category": "process", "description": "New virus particles assembled"},
+    {"id": "n6", "label": "Release", "category": "process", "description": "New viruses leave by lysis or budding"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "leads to", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "leads to", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "leads to", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "leads to", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "leads to", "direction": "forward"},
+    {"from": "n6", "to": "n1", "relationship": "new viruses infect new cells", "direction": "forward"}
+  ]
+}} />
+
+<Callout type="tip">
+IMAT questions on viruses often ask whether viruses are alive, or ask you to identify what viruses **lack** compared to cells. Key answer: viruses lack ribosomes, a cell membrane of their own, and cannot carry out independent metabolism.
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- Confusing prokaryotic and eukaryotic features: remember ribosomes are in **both**, but 70S in prokaryotes and 80S in eukaryotes.
+- Thinking plant cells burst in hypotonic solutions — they **do not**. The rigid cellulose cell wall prevents lysis; the cell becomes turgid instead.
+- Misidentifying double-membrane organelles: only the **nucleus**, **mitochondria**, and **chloroplasts** have a double membrane.
+- Mixing up osmosis and diffusion: **osmosis is specifically water movement** down a water potential gradient, through a partially permeable membrane.
+- Assuming viruses are prokaryotes: viruses are **not cells at all**. They belong to neither category.
+</Callout>

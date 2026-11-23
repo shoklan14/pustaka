@@ -1,0 +1,308 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "States of Matter",
+  description: "Describes the properties of solids, liquids, and gases in terms of particle arrangement, energy, and movement, and the transitions between them.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "States of Matter & Gas Laws",
+};
+
+<Callout type="success" title="Key Definitions">
+
+- **Ideal Gas**: A theoretical gas of non-interacting, point-mass particles that obeys <InlineMath math="PV = nRT" /> under all conditions.
+- **Kelvin (K)**: The SI base unit of temperature. Absolute zero = 0 K. Convert using: <InlineMath math="T(K) = T(°C) + 273.15" />.
+- **Partial Pressure**: The pressure a single gas in a mixture would exert if it alone occupied the entire container volume at the same temperature.
+- **Mole Fraction (<InlineMath math="\chi" />)**: The ratio of moles of one gas to the total moles in the mixture: <InlineMath math="\chi_A = \frac{n_A}{n_{total}}" />.
+- **Sublimation**: Direct conversion from solid to gas without passing through the liquid phase.
+- **Deposition**: Direct conversion from gas to solid.
+
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Forgetting the Celsius → Kelvin conversion.** This is the single most penalised error in IMAT gas law calculations. Always add 273.15 (or 273) before substituting temperature.
+- **Using mismatched units for R.** If <InlineMath math="R = 8.314\, J\, mol^{-1}\, K^{-1}" />, pressure must be in Pa and volume in m³.
+- **Confusing ice and water density.** Ice is *less* dense than liquid water — the opposite of almost every other substance.
+- **Incorrect mole fraction in Dalton's Law.** Divide moles of the *specific* gas by *total* moles, not by moles of another gas.
+
+</Callout>
+
+---
+
+## Particle Theory
+
+**Particle theory** describes matter as being made of tiny particles in constant motion. The kinetic energy of particles determines the state of a substance.
+
+Three assumptions underpin the model at A-Level depth:
+
+1. All matter is made of particles (atoms, molecules, or ions).
+2. Particles are in constant motion; temperature determines the average kinetic energy.
+3. Intermolecular forces between particles vary with state: strong in solids, weaker in liquids, negligible in ideal gases.
+
+### Kinetic Energy and Temperature
+
+- Average kinetic energy is **directly proportional to absolute temperature (K)**.
+- At **absolute zero (0 K)**, all particle motion theoretically ceases.
+- Raising temperature increases particle speed and collision frequency.
+
+<Callout type="tip">
+
+IMAT questions link temperature to *average* kinetic energy, not the speed of a single particle. The particles in a gas have a *distribution* of speeds (Maxwell–Boltzmann). Higher temperature shifts the distribution to higher speeds and flattens the curve.
+
+</Callout>
+
+---
+
+## Solids, Liquids, and Gases
+
+Matter exists in three common states. The table below is the core comparison grid tested directly in IMAT conceptual MCQs.
+
+| Property | Solid | Liquid | Gas |
+|---|---|---|---|
+| **Particle arrangement** | Fixed, regular lattice | Close-packed, random | Far apart, random |
+| **Particle motion** | Vibration about fixed points | Sliding/flowing past each other | Rapid, random, straight-line |
+| **Shape** | Fixed | Takes shape of container | Takes shape of container |
+| **Volume** | Fixed | Fixed | No fixed volume |
+| **Compressibility** | Virtually incompressible | Virtually incompressible | Highly compressible |
+| **Intermolecular forces** | Very strong | Moderate | Negligible (ideal gas) |
+| **Density** | Usually high | Usually moderate | Very low |
+
+### The Ideal Gas Model
+
+An **ideal gas** obeys four assumptions tested in IMAT theory questions:
+
+1. Gas particles have **negligible volume** compared to the container.
+2. There are **no intermolecular forces** between particles (except during elastic collisions).
+3. Collisions between particles are **perfectly elastic** (no kinetic energy lost).
+4. Particle motion is **random and continuous**.
+
+Real gases deviate from ideal behaviour at **high pressure** and **low temperature** (particles are forced close together; intermolecular forces become significant).
+
+### Gas Laws
+
+Each law below holds the named variables constant. IMAT requires you to select the correct law and rearrange without a calculator.
+
+#### Boyle's Law (constant T and n)
+
+Pressure and volume are **inversely proportional** at constant temperature.
+
+<BlockMath math="P_1 V_1 = P_2 V_2" />
+
+#### Charles's Law (constant P and n)
+
+Volume and absolute temperature are **directly proportional** at constant pressure.
+
+<BlockMath math="\frac{V_1}{T_1} = \frac{V_2}{T_2}" />
+
+#### Gay-Lussac's Law (constant V and n)
+
+Pressure and absolute temperature are **directly proportional** at constant volume.
+
+<BlockMath math="\frac{P_1}{T_1} = \frac{P_2}{T_2}" />
+
+This law is the most common calculation in IMAT papers (rigid container scenarios).
+
+#### The Combined Gas Law
+
+Combines all three laws when only n is constant:
+
+<BlockMath math="\frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2}" />
+
+#### The Ideal Gas Equation
+
+<BlockMath math="PV = nRT" />
+
+| Symbol | Quantity | SI Unit |
+|---|---|---|
+| P | Pressure | Pa (Pascals) |
+| V | Volume | m³ |
+| n | Moles of gas | mol |
+| R | Gas constant | 8.314 J mol⁻¹ K⁻¹ |
+| T | Temperature | K (Kelvin) |
+
+**Unit conversion reminders (IMAT-critical):**
+- 1 atm = 101,325 Pa ≈ 101.3 kPa
+- 1 dm³ = 0.001 m³ = 1 L
+- 1 cm³ = 1 × 10⁻⁶ m³
+
+#### Dalton's Law of Partial Pressures
+
+The **total pressure** of a gas mixture equals the sum of the **partial pressures** of all component gases.
+
+<BlockMath math="P_{total} = P_A + P_B + P_C + \ldots" />
+
+Calculate a partial pressure using the **mole fraction**:
+
+<BlockMath math="P_A = \chi_A \times P_{total} \quad \text{where} \quad \chi_A = \frac{n_A}{n_{total}}" />
+
+**Step-by-step method for partial pressure problems:**
+
+1. Calculate the total moles: <InlineMath math="n_{total} = n_A + n_B + \ldots" />
+2. Calculate the mole fraction of gas A: <InlineMath math="\chi_A = n_A \div n_{total}" />
+3. Multiply by total pressure: <InlineMath math="P_A = \chi_A \times P_{total}" />
+
+<Callout type="example" title="Worked Example (IMAT 2019-style)">
+
+**Question:** A rigid steel container holds a gas at 27 °C and 150 kPa. The container is heated to 127 °C. What is the new pressure? (Volume and moles remain constant.)
+
+**A)** 100 kPa **B)** 150 kPa **C)** 200 kPa **D)** 250 kPa **E)** 300 kPa
+
+---
+
+**Step 1 — Convert temperatures to Kelvin:**
+
+<BlockMath math="T_1 = 27 + 273 = 300\, K" />
+<BlockMath math="T_2 = 127 + 273 = 400\, K" />
+
+**Step 2 — Apply Gay-Lussac's Law (constant V and n):**
+
+<BlockMath math="\frac{P_1}{T_1} = \frac{P_2}{T_2}" />
+
+**Step 3 — Rearrange for P₂:**
+
+<BlockMath math="P_2 = P_1 \times \frac{T_2}{T_1} = 150 \times \frac{400}{300} = 150 \times \frac{4}{3} = 200\, kPa" />
+
+**Answer: C) 200 kPa**
+
+**Distractor analysis:**
+- **B) 150 kPa** — Selected by students who ignore temperature change entirely.
+- **D) 250 kPa** — Results from adding (127 − 27 = 100) to 150 without converting to Kelvin (a Celsius-based calculation).
+- **E) 300 kPa** — Results from doubling pressure because temperature *appears* to double (127 vs 27 in °C), but 127/27 ≠ 2. Always use Kelvin.
+
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT 2021-style)">
+
+**Question:** A gas mixture contains 2 mol of nitrogen (<InlineMath math="N_2" />) and 3 mol of oxygen (<InlineMath math="O_2" />). The total pressure is 500 kPa. What is the partial pressure of nitrogen?
+
+**A)** 100 kPa **B)** 150 kPa **C)** 200 kPa **D)** 250 kPa **E)** 300 kPa
+
+---
+
+**Step 1 — Calculate total moles:**
+
+<BlockMath math="n_{total} = 2 + 3 = 5\, mol" />
+
+**Step 2 — Calculate mole fraction of N₂:**
+
+<BlockMath math="\chi_{N_2} = \frac{2}{5} = 0.4" />
+
+**Step 3 — Calculate partial pressure:**
+
+<BlockMath math="P_{N_2} = 0.4 \times 500 = 200\, kPa" />
+
+**Answer: C) 200 kPa**
+
+**Distractor analysis:**
+- **D) 250 kPa** — Results from dividing 500 by 2 (the moles of N₂), ignoring the total moles. This is the most common error.
+- **E) 300 kPa** — Results from calculating the O₂ partial pressure instead: <InlineMath math="\frac{3}{5} \times 500 = 300\, kPa" />. Read the question carefully.
+
+</Callout>
+
+<Callout type="tip">
+
+In IMAT rigid-container questions, volume is constant and moles are constant. This means the *only* law applicable is Gay-Lussac's: <InlineMath math="P \propto T" />. Do NOT use the combined gas law unnecessarily — it just introduces avoidable arithmetic.
+
+</Callout>
+
+---
+
+## Phase Changes
+
+A **phase change** (or **change of state**) occurs when a substance gains or loses enough energy to overcome intermolecular forces. No temperature change occurs *during* the transition — the energy input breaks or forms intermolecular bonds.
+
+<MermaidMdx chart={`flowchart LR
+  A["Solid"] -->|"Melting\n(heat absorbed)"| B["Liquid"]
+  B -->|"Freezing\n(heat released)"| A
+  B -->|"Boiling / Evaporation\n(heat absorbed)"| C["Gas"]
+  C -->|"Condensation\n(heat released)"| B
+  A -->|"Sublimation\n(heat absorbed)"| C
+  C -->|"Deposition\n(heat released)"| A`} title="Phase Change Diagram" description="Interconversions between solid, liquid and gas states showing direction of energy flow" />
+
+### Summary of Phase Changes
+
+| Change | Direction | Energy Change | Intermolecular Forces |
+|---|---|---|---|
+| **Melting** | Solid → Liquid | Absorbed (endothermic) | Partially overcome |
+| **Freezing** | Liquid → Solid | Released (exothermic) | Reformed |
+| **Boiling/Evaporation** | Liquid → Gas | Absorbed (endothermic) | Fully overcome |
+| **Condensation** | Gas → Liquid | Released (exothermic) | Reformed |
+| **Sublimation** | Solid → Gas | Absorbed (endothermic) | Fully overcome |
+| **Deposition** | Gas → Solid | Released (exothermic) | Fully reformed |
+
+### Energy During Phase Changes
+
+1. Below the melting point: energy increases particle *vibration* only.
+2. **At the melting point**: temperature stays constant. Energy breaks lattice bonds (**latent heat of fusion**).
+3. Between melting and boiling points: energy increases particle *translational* kinetic energy (temperature rises).
+4. **At the boiling point**: temperature stays constant. Energy fully separates particles (**latent heat of vaporisation**).
+5. Above the boiling point: all particles are in the gas phase; temperature rises again.
+
+The **latent heat of vaporisation** is always greater than the latent heat of fusion. More energy is needed to fully separate particles (liquid → gas) than to partially free them (solid → liquid).
+
+<Callout type="tip">
+
+On a temperature–time heating curve, the two flat regions (plateaus) correspond to melting and boiling. IMAT has asked candidates to identify what happens to kinetic energy at these plateaus. The answer: kinetic energy does **not** increase during a plateau — potential energy increases as intermolecular bonds break.
+
+</Callout>
+
+---
+
+## The Unique Properties of Water
+
+Water is one of the most tested substances in IMAT chemistry due to its **anomalous density behaviour**.
+
+### Why Ice is Less Dense than Liquid Water
+
+Almost all substances are denser as solids than as liquids. Water is the key exception.
+
+**In liquid water:**
+- Molecules are in constant motion.
+- **Hydrogen bonds** (O–H···O) form and break rapidly.
+- Molecules are, on average, closely and efficiently packed.
+
+**In ice (solid water):**
+- Each water molecule forms exactly **four hydrogen bonds** in a rigid, open, hexagonal lattice.
+- This open lattice holds molecules **further apart** than in liquid water.
+- The fixed, open structure gives ice a **lower density** than liquid water.
+
+| Property | Ice | Liquid Water |
+|---|---|---|
+| Particle arrangement | Open hexagonal lattice | Disordered, close-packed |
+| Hydrogen bonds | 4 per molecule (fixed) | ~3.4 per molecule (dynamic) |
+| Density at 0 °C | ~0.917 g cm⁻³ | ~1.000 g cm⁻³ |
+| Structure | Rigid, open | Fluid, compact |
+
+### Consequences of Ice Floating
+
+- Ice floats on liquid water because it is less dense.
+- This insulates aquatic ecosystems in winter — a biological consequence testable in IMAT.
+- Upon melting, the open lattice collapses. Molecules pack more efficiently. Density **increases**.
+- Water reaches its **maximum density at 4 °C** (just above freezing). IMAT has tested this specific value.
+
+### Hydrogen Bonding in Water
+
+**Hydrogen bonds** form between the partially positive hydrogen (<InlineMath math="\delta^+" />) of one water molecule and the lone pair on the electronegative oxygen (<InlineMath math="\delta^-" />) of another.
+
+Key facts about hydrogen bonds in water:
+
+- They are stronger than van der Waals forces but weaker than covalent bonds.
+- They account for water's unusually high boiling point (100 °C) for a small molecule.
+- They are entirely responsible for the anomalous density of ice.
+
+<Callout type="warning" title="Common Mistakes">
+
+- Students often state that ice is **more** dense than liquid water. This is wrong. Ice floats precisely because it is **less** dense.
+- Do not confuse the number of hydrogen bonds in ice (4, fixed) with liquid water (~3.4, dynamic and fluctuating).
+- The maximum density of water is at **4 °C**, not 0 °C. This distinction has appeared as a distractor in IMAT conceptual MCQs.
+
+</Callout>
+
+<Callout type="tip">
+
+**Mnemonic for phase change energy direction:** "**SAME** = **S**ublimation, **A**bsorbs, **M**elting, **E**vaporation all absorb energy." The reverse processes (deposition, freezing, condensation) all **release** energy. Whenever a gas or liquid becomes more ordered, energy is released.
+
+</Callout>

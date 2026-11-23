@@ -1,0 +1,455 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "The Cell Membrane and Transport",
+  description: "A detailed look at the fluid mosaic model of the cell membrane and the various mechanisms by which substances cross it.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Cell Biology",
+};
+
+<Callout type="success" title="Key Definitions">
+- **Selective Permeability**: A property of biological membranes that allows them to regulate which substances pass across them.
+- **Phospholipid Bilayer**: Two layers of phospholipid molecules arranged with hydrophobic tails facing inward.
+- **Concentration Gradient**: The difference in concentration of a substance between two regions.
+- **Osmosis**: The net movement of water across a selectively permeable membrane from a region of higher water potential to lower water potential.
+- **Water Potential**: A measure of how likely water molecules are to move by osmosis. Pure water has the highest water potential.
+- **Tonicity**: The relative concentration of solutes in a solution compared to the inside of a cell.
+- **Active Transport**: Movement of substances against their concentration gradient, using ATP.
+- **Endocytosis**: The process by which a cell engulfs large particles by folding its membrane inward to form a vesicle.
+- **Exocytosis**: The process by which a vesicle fuses with the cell membrane to release its contents outside the cell.
+</Callout>
+
+## The Fluid Mosaic Model
+
+The **fluid mosaic model** describes the cell membrane as a flexible, moving structure. It contains a variety of proteins scattered throughout a phospholipid bilayer — like tiles in a mosaic, floating in a fluid.
+
+### The Phospholipid Bilayer
+
+The **phospholipid bilayer** is the basic structural framework of every cell membrane.
+
+Each **phospholipid** molecule has two distinct parts:
+
+1. A **hydrophilic head** — this part is attracted to water (it is polar and charged).
+2. Two **hydrophobic tails** — these fatty acid chains repel water.
+
+Because of this, phospholipids spontaneously arrange themselves into a bilayer:
+
+1. The two layers form with their hydrophilic heads pointing outward — facing the watery environments inside and outside the cell.
+2. The hydrophobic tails point inward — hidden away from water.
+3. This arrangement creates a stable barrier around the cell.
+
+The bilayer is **fluid**. The phospholipid molecules can move sideways past each other. This fluidity is critical for membrane function.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Phospholipid Bilayer Organisation",
+  "nodes": [
+    {"id": "n1", "label": "Aqueous environment (outside cell)", "category": "environment", "description": "Watery extracellular fluid"},
+    {"id": "n2", "label": "Hydrophilic heads (outer layer)", "category": "structure", "description": "Polar, face outward toward water"},
+    {"id": "n3", "label": "Hydrophobic tails", "category": "structure", "description": "Non-polar fatty acid chains, face inward"},
+    {"id": "n4", "label": "Hydrophilic heads (inner layer)", "category": "structure", "description": "Polar, face inward toward cytoplasm"},
+    {"id": "n5", "label": "Aqueous environment (cytoplasm)", "category": "environment", "description": "Watery intracellular fluid"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "contacts", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "attached to", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "attached to", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "contacts", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "label", "label": "Hydrophobic core: blocks most water-soluble molecules", "attachedTo": "n3"}
+  ]
+}} />
+
+### Membrane Proteins: Integral and Peripheral
+
+The bilayer contains two types of **membrane proteins**:
+
+| Protein Type | Location | Function |
+|---|---|---|
+| **Integral (transmembrane) proteins** | Span the entire bilayer | Form channels or carriers for transport; act as receptors |
+| **Peripheral proteins** | Attached to the surface of the bilayer | Structural support; cell signalling; enzymatic activity |
+
+Key protein roles to know:
+
+- **Channel proteins** — form water-filled pores. They allow specific ions or molecules to pass through.
+- **Carrier proteins** — change shape to carry specific molecules across the membrane.
+- **Receptor proteins** — bind signalling molecules (e.g. hormones) on the cell surface.
+- **Glycoproteins** — proteins with carbohydrate chains attached. They act as cell identity markers.
+
+<Callout type="tip">
+Transport mechanisms are a high-yield IMAT topic — the 2023/24 paper tested distinguishing passive, facilitated, and active transport. Always link the protein type (channel vs. carrier) to the correct transport process.
+</Callout>
+
+### The Role of Cholesterol in Fluidity
+
+**Cholesterol** molecules are embedded within the phospholipid bilayer. They sit between the phospholipid tails.
+
+Cholesterol plays two opposing roles depending on temperature:
+
+1. At **high temperatures** — cholesterol reduces fluidity. It holds the phospholipid tails together, preventing the membrane from becoming too loose.
+2. At **low temperatures** — cholesterol increases fluidity. It prevents the tails from packing too tightly together, stopping the membrane from becoming rigid and brittle.
+
+Overall, cholesterol **stabilises membrane fluidity** across a range of temperatures.
+
+<Callout type="warning">
+A common mistake: students think cholesterol always "reduces fluidity." It actually acts as a buffer — it increases fluidity at low temperatures and decreases it at high temperatures.
+</Callout>
+
+### Carbohydrates and Cell-Cell Recognition
+
+Short carbohydrate chains are attached to proteins and lipids on the outer surface of the cell membrane.
+
+- Carbohydrates attached to **proteins** form **glycoproteins**.
+- Carbohydrates attached to **lipids** form **glycolipids**.
+- Together, these form a layer called the **glycocalyx**.
+
+The glycocalyx acts as a biological "identity card" for the cell. It allows:
+
+1. **Cell-cell recognition** — cells of the immune system use glycoproteins to identify "self" from "non-self."
+2. **Cell signalling** — glycoproteins act as receptor sites for hormones and other signalling molecules.
+3. **Cell adhesion** — cells stick to each other and to extracellular structures.
+
+---
+
+## Passive Transport
+
+**Passive transport** moves substances across the membrane without using energy. Movement is always **down the concentration gradient** — from a region of higher concentration to a region of lower concentration.
+
+### Simple Diffusion
+
+**Simple diffusion** is the direct movement of molecules through the phospholipid bilayer itself. No proteins are required.
+
+Only certain molecules can diffuse simply:
+
+- **Small, non-polar molecules** — e.g. oxygen (<InlineMath math="O_2"  />), carbon dioxide (<InlineMath math="CO_2"  />)
+- **Small, uncharged molecules** — e.g. water (to a limited extent), ethanol
+
+The steps of simple diffusion:
+
+1. Molecules are more concentrated on one side of the membrane.
+2. Molecules move randomly and collide with the membrane.
+3. Small, non-polar molecules dissolve directly into the hydrophobic core.
+4. They emerge on the other side.
+5. Net movement continues until concentrations equalise — **equilibrium**.
+
+Factors that increase the rate of diffusion:
+
+- Steeper concentration gradient
+- Higher temperature
+- Shorter diffusion distance
+- Larger surface area
+
+### Facilitated Diffusion (Channel and Carrier Proteins)
+
+**Facilitated diffusion** is still passive — it requires no ATP. However, it uses **membrane proteins** to help substances cross.
+
+It is used by molecules that cannot cross the hydrophobic core directly, such as:
+
+- Large polar molecules (e.g. glucose)
+- Charged ions (e.g. <InlineMath math="Na^+"  />, <InlineMath math="K^+"  />, <InlineMath math="Cl^-"  />)
+
+**Via channel proteins:**
+
+1. Ions or water molecules approach the protein pore.
+2. The channel is specific — it only allows one type of ion through.
+3. The ion passes through the water-filled pore down its concentration gradient.
+4. No shape change in the protein is needed.
+
+**Via carrier proteins:**
+
+1. A specific molecule (e.g. glucose) binds to a specific site on the carrier protein.
+2. The carrier protein changes shape.
+3. The molecule is released on the other side of the membrane.
+4. The protein returns to its original shape.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Facilitated Diffusion via Carrier Protein",
+  "nodes": [
+    {"id": "n1", "label": "Molecule binds to carrier protein (high concentration side)", "category": "step", "description": "Specific binding site on carrier protein"},
+    {"id": "n2", "label": "Carrier protein changes shape", "category": "step", "description": "Conformational change — no ATP needed"},
+    {"id": "n3", "label": "Molecule released on other side (low concentration side)", "category": "step", "description": "Down the concentration gradient"},
+    {"id": "n4", "label": "Carrier protein returns to original shape", "category": "step", "description": "Ready for next molecule"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "triggers", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "results in", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "followed by", "direction": "forward"},
+    {"from": "n4", "to": "n1", "relationship": "resets to", "direction": "forward"}
+  ]
+}} />
+
+| Feature | Simple Diffusion | Facilitated Diffusion |
+|---|---|---|
+| Requires energy? | No | No |
+| Requires proteins? | No | Yes (channel or carrier) |
+| Direction | Down gradient | Down gradient |
+| Molecule types | Small, non-polar | Large or charged molecules |
+
+### Osmosis: The Diffusion of Water
+
+**Osmosis** is a special case of diffusion. It refers only to the movement of **water molecules**.
+
+Osmosis is defined as: the net movement of water molecules across a **selectively permeable membrane**, from a region of **higher water potential** to a region of **lower water potential**.
+
+Key points:
+
+- Water potential is highest in **pure water** and decreases as solutes are added.
+- A solution with many dissolved solutes has a **lower water potential**.
+- Water always moves toward the solution with more solutes — because that side has lower water potential.
+
+The steps of osmosis:
+
+1. A selectively permeable membrane separates two solutions.
+2. One side has a higher concentration of solutes (lower water potential).
+3. Water molecules move from the side with fewer solutes (higher water potential) to the side with more solutes (lower water potential).
+4. Net movement continues until water potential equalises on both sides.
+
+<Callout type="warning">
+Osmosis only describes the movement of **water**. Never use the word "osmosis" for any other substance. Ions and glucose cross by diffusion or active transport, never osmosis.
+</Callout>
+
+### Tonicity: Isotonic, Hypotonic, and Hypertonic Solutions
+
+**Tonicity** compares the solute concentration of a solution to the inside of a cell.
+
+| Solution Type | Solute Concentration | What Happens to an Animal Cell | What Happens to a Plant Cell |
+|---|---|---|---|
+| **Isotonic** | Same as inside the cell | No net movement of water; cell stays the same | No net movement; cell stays the same |
+| **Hypotonic** | Lower than inside the cell | Water enters by osmosis; cell swells and may **burst (lyse)** | Water enters; cell becomes **turgid** (rigid) — does NOT burst due to cell wall |
+| **Hypertonic** | Higher than inside the cell | Water leaves by osmosis; cell **shrinks (crenates)** | Water leaves; cell becomes **plasmolysed** (membrane pulls away from wall) |
+
+<Callout type="warning" title="Common Mistakes">
+- Plant cells do **not** burst in hypotonic solutions. The rigid **cell wall** resists the swelling.
+- Animal cells have no cell wall, so they can burst (lyse) in hypotonic solutions.
+- The terms "crenation" (animal cells) and "plasmolysis" (plant cells) are specific — do not mix them up.
+- Confusing osmosis with diffusion is one of the most penalised errors in IMAT responses.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style, Transport Mechanisms)">
+**Question:** A red blood cell is placed in a solution that is more dilute than its cytoplasm. Which of the following correctly describes what will happen?
+
+A) The cell will undergo plasmolysis.
+B) The cell will become turgid due to its cell wall.
+C) Water will enter the cell by osmosis and it may burst.
+D) Water will leave the cell by osmosis and it will shrink.
+E) No net movement of water will occur.
+
+**Step 1:** The solution outside the cell is more dilute — this means it has a **lower solute concentration** than inside the cell. This makes the outside solution **hypotonic** relative to the cell.
+
+**Step 2:** Hypotonic = lower solute concentration outside = **higher water potential** outside the cell.
+
+**Step 3:** Water moves by osmosis from higher water potential (outside) to lower water potential (inside the cell).
+
+**Step 4:** Water enters the cell. Red blood cells are animal cells — they have **no cell wall**. Therefore the cell can swell and burst (lyse).
+
+**Answer: C**
+
+*Why A is wrong:* Plasmolysis occurs in plant cells losing water, not in animal cells gaining water.
+*Why B is wrong:* Red blood cells are animal cells — they have no cell wall.
+*Why D is wrong:* Water would only leave if the outside solution were hypertonic (more concentrated).
+*Why E is wrong:* Concentrations are unequal, so net water movement does occur.
+</Callout>
+
+---
+
+## Active Transport
+
+**Active transport** moves substances **against** their concentration gradient — from low concentration to high concentration. This requires energy in the form of **ATP**.
+
+### The Role of ATP
+
+**ATP (adenosine triphosphate)** is the cell's energy currency.
+
+1. ATP is hydrolysed (broken down) to ADP + inorganic phosphate.
+2. This releases energy.
+3. The energy is used to change the shape of carrier proteins in the membrane.
+4. The shape change forces substances to move against their gradient.
+
+Active transport requires:
+
+- A **carrier protein** (also called a pump)
+- **ATP** produced by cellular respiration
+- A **concentration gradient** (substance moves against it)
+
+### The Sodium-Potassium Pump
+
+The **sodium-potassium pump** is the most important example of active transport to know for IMAT.
+
+It is found in the membranes of almost all animal cells. It maintains the correct ion concentrations inside and outside the cell.
+
+The pump cycle:
+
+1. **3 sodium ions** (<InlineMath math="Na^+"  />) from inside the cell bind to the pump.
+2. ATP is hydrolysed. A phosphate group attaches to the pump.
+3. The pump changes shape and opens to the outside.
+4. The 3 <InlineMath math="Na^+"  /> ions are released **outside** the cell.
+5. **2 potassium ions** (<InlineMath math="K^+"  />) from outside the cell bind to the pump.
+6. The phosphate group detaches. The pump returns to its original shape.
+7. The 2 <InlineMath math="K^+"  /> ions are released **inside** the cell.
+
+Net result per cycle: **3 Na⁺ out, 2 K⁺ in, 1 ATP used**.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "cycle",
+  "subject": "biology",
+  "title": "Sodium-Potassium Pump Cycle",
+  "nodes": [
+    {"id": "n1", "label": "3 Na⁺ bind to pump (inside cell)", "category": "step", "description": "Sodium ions enter the pump from cytoplasm"},
+    {"id": "n2", "label": "ATP hydrolysed → ADP + Pi", "category": "step", "description": "Phosphate group attaches to pump; releases energy"},
+    {"id": "n3", "label": "Pump changes shape; opens outward", "category": "step", "description": "Conformational change driven by phosphorylation"},
+    {"id": "n4", "label": "3 Na⁺ released outside cell", "category": "step", "description": "Against sodium's concentration gradient"},
+    {"id": "n5", "label": "2 K⁺ bind to pump (outside cell)", "category": "step", "description": "Potassium ions bind from extracellular fluid"},
+    {"id": "n6", "label": "Pi released; pump returns to original shape", "category": "step", "description": "Opens inward again"},
+    {"id": "n7", "label": "2 K⁺ released inside cell", "category": "step", "description": "Against potassium's concentration gradient"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "triggers", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "causes", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "results in", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "followed by", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "triggers", "direction": "forward"},
+    {"from": "n6", "to": "n7", "relationship": "results in", "direction": "forward"},
+    {"from": "n7", "to": "n1", "relationship": "resets to", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "output", "label": "Net: 3 Na⁺ out, 2 K⁺ in, 1 ATP used", "attachedTo": "n2"}
+  ]
+}} />
+
+### Cotransport Mechanisms
+
+**Cotransport** (also called secondary active transport) is an indirect form of active transport.
+
+1. The sodium-potassium pump first moves <InlineMath math="Na^+"  /> out of the cell, creating a **low Na⁺ concentration** inside.
+2. This creates a steep concentration gradient for <InlineMath math="Na^+"  /> — Na⁺ "wants" to flow back in.
+3. A **cotransporter protein** uses the energy stored in this gradient.
+4. Na⁺ flows back into the cell **down** its gradient through the cotransporter.
+5. This movement is coupled to the transport of another molecule (e.g. glucose) **against** its gradient.
+6. Glucose is pulled into the cell alongside Na⁺, even if glucose is already more concentrated inside.
+
+This is how glucose is absorbed in the intestine — it is an IMAT-relevant example.
+
+<Callout type="tip">
+The sodium-potassium pump concept is closely linked to cotransport questions. If an IMAT question describes glucose absorption in the gut against a gradient using Na⁺ ions — that is cotransport. Expect this type of applied question.
+</Callout>
+
+---
+
+## Bulk Transport
+
+**Bulk transport** moves **large molecules or particles** that are too large to cross through proteins. The membrane itself folds to engulf or release material. These processes require **ATP** and involve **vesicles**.
+
+### Endocytosis (Phagocytosis and Pinocytosis)
+
+**Endocytosis** is the process of bringing large material into the cell.
+
+General steps:
+
+1. The cell membrane surrounds the material.
+2. The membrane folds inward, enclosing the material.
+3. The membrane pinches off to form a **vesicle** inside the cell.
+4. The vesicle can then fuse with a lysosome to digest its contents.
+
+There are two types:
+
+**Phagocytosis** ("cell eating"):
+
+- The cell engulfs **solid particles** (e.g. bacteria, dead cells, large food particles).
+- The vesicle formed is called a **phagosome**.
+- This is how white blood cells (phagocytes) destroy pathogens.
+
+**Pinocytosis** ("cell drinking"):
+
+- The cell engulfs **liquid droplets** containing dissolved molecules.
+- This forms many small vesicles.
+- Used to take in dissolved nutrients and signalling molecules.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Endocytosis",
+  "nodes": [
+    {"id": "n1", "label": "Large particle or liquid approaches cell surface", "category": "step", "description": "Too large to enter via protein channels"},
+    {"id": "n2", "label": "Cell membrane folds inward around the material", "category": "step", "description": "ATP required to drive membrane movement"},
+    {"id": "n3", "label": "Membrane pinches off to form a vesicle", "category": "step", "description": "Vesicle now inside the cytoplasm"},
+    {"id": "n4", "label": "Vesicle fuses with lysosome", "category": "step", "description": "Lysosomal enzymes digest the contents"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "triggers", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "results in", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "followed by", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "label", "label": "Phagocytosis = solid particles; Pinocytosis = liquid droplets", "attachedTo": "n1"}
+  ]
+}} />
+
+### Exocytosis
+
+**Exocytosis** is the reverse of endocytosis. It exports material out of the cell.
+
+The steps:
+
+1. A vesicle containing material (e.g. a secretory protein) moves toward the cell membrane.
+2. The vesicle membrane **fuses** with the cell membrane.
+3. The contents of the vesicle are **released outside** the cell.
+4. The vesicle membrane becomes part of the cell membrane.
+
+Examples of exocytosis:
+
+- Secretion of **digestive enzymes** from pancreatic cells
+- Release of **neurotransmitters** from nerve cells
+- Export of **hormones** (e.g. insulin) from secretory cells
+
+| Feature | Endocytosis | Exocytosis |
+|---|---|---|
+| Direction | Into the cell | Out of the cell |
+| Forms a vesicle? | Yes — membrane folds inward | Yes — vesicle fuses with membrane |
+| Requires ATP? | Yes | Yes |
+| Example | Phagocyte engulfing a bacterium | Pancreas secreting digestive enzymes |
+
+<Callout type="example" title="Worked Example (IMAT-style, Membrane Structure)">
+**Question:** Which of the following statements about the cell membrane is **incorrect**?
+
+A) Cholesterol increases the fluidity of the membrane at low temperatures.
+B) Integral proteins span the entire width of the phospholipid bilayer.
+C) Glycoproteins are found on the inner surface of the membrane and function in cell signalling.
+D) The hydrophobic tails of phospholipids face inward, away from water.
+E) Peripheral proteins are attached to the surface of the bilayer and do not span it.
+
+**Step 1:** Go through each statement systematically.
+
+**Step 2 — A:** Cholesterol acts as a buffer. At low temperatures, it prevents the phospholipid tails packing too tightly, maintaining fluidity. This is **correct**.
+
+**Step 3 — B:** Integral (transmembrane) proteins do span the full bilayer. This is **correct**.
+
+**Step 4 — C:** Glycoproteins are located on the **outer** surface of the cell membrane (the extracellular side), not the inner surface. They are exposed to the outside environment for cell recognition. This statement says they are on the inner surface — this is **incorrect**.
+
+**Step 5 — D:** Hydrophobic tails point inward, away from the aqueous environments. This is **correct**.
+
+**Step 6 — E:** Peripheral proteins are surface-attached, not transmembrane. This is **correct**.
+
+**Answer: C**
+
+*The glycocalyx (glycoproteins and glycolipids) is always on the outer face of the membrane — never the inner face. This detail has been tested directly in IMAT-style incorrect-statement questions.*
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- **Confusing osmosis with diffusion.** Osmosis refers only to water. Ions and glucose never move by osmosis.
+- **Thinking plant cells burst in hypotonic solutions.** The rigid cellulose cell wall prevents bursting. Plant cells become turgid instead.
+- **Confusing channel proteins and carrier proteins.** Channel proteins form static pores. Carrier proteins change shape. Only carrier proteins are used in active transport.
+- **Saying active transport does not need a protein.** It always requires a carrier protein (pump) in addition to ATP.
+- **Placing glycoproteins on the inner surface of the membrane.** They are always found on the outer (extracellular) surface.
+- **Thinking facilitated diffusion requires ATP.** It does not — it is still passive. Only active transport uses ATP.
+</Callout>
+
+<Callout type="tip">
+Transport mechanisms account for a significant portion of IMAT cell biology questions — expect at least one question per paper distinguishing passive, facilitated, and active transport. The most reliable tell: if the movement is **against** the gradient → active transport → ATP required → carrier protein (pump) involved.
+</Callout>

@@ -1,0 +1,650 @@
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Human Organ Systems",
+  description: "A survey of the major organ systems in the human body, focusing on their anatomy, physiological functions, and interactions.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Anatomy and Physiology",
+};
+
+<Callout type="success" title="Key Definitions">
+- **Tissue**: An integrated group of cells with a common structure, function, or both.
+- **Hormone**: A signalling molecule produced in tiny amounts, transported in the blood, and binding to specific receptors on target cells.
+- **Action Potential**: A rapid, temporary reversal of electrical charge across a neuron membrane. It travels along the axon as a nerve impulse.
+- **Nephron**: The functional unit of the kidney. It filters blood and forms urine through filtration, reabsorption, and secretion.
+- **Homeostasis**: The maintenance of a stable internal environment despite changes in external conditions.
+- **Negative Feedback**: A control mechanism where the response to a change reverses that change. This returns the system to the set point.
+- **Sarcomere**: The basic contractile unit of a muscle fibre, bounded by two Z lines.
+- **Synapse**: A junction between two neurons where a nerve impulse is transmitted chemically.
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- **Action potential ions**: Na⁺ flows **in** during depolarisation. K⁺ flows **out** during repolarisation. Students often swap these.
+- **Insulin vs glucagon**: Insulin is released when blood glucose is **high** and lowers it. Glucagon is released when blood glucose is **low** and raises it. These are frequently confused.
+- **The Bohr effect**: This describes a **shift in haemoglobin's affinity** for oxygen. It does NOT change the total amount of haemoglobin in the blood.
+- **Tropomyosin vs troponin**: Tropomyosin physically blocks myosin binding sites on actin. Troponin is the protein that moves tropomyosin when calcium binds to it.
+- **Nephron regions**: Students often confuse where reabsorption versus secretion occurs. Reabsorption of glucose and amino acids happens in the **proximal convoluted tubule**, not the loop of Henle.
+</Callout>
+
+---
+
+## Nervous System
+
+The nervous system is the body's rapid communication system. It uses electrical signals called **nerve impulses** to send information at high speed.
+
+### Neuron Structure and Function
+
+A **neuron** is the basic functional cell of the nervous system. There are three main types.
+
+| Neuron Type | Function | Direction of Signal |
+|---|---|---|
+| Sensory (afferent) | Carries signals from receptors to CNS | Body → Brain/Spinal cord |
+| Motor (efferent) | Carries signals from CNS to effectors | Brain/Spinal cord → Muscle/Gland |
+| Relay (interneuron) | Connects sensory and motor neurons | Within CNS |
+
+**Key structural features of a typical motor neuron:**
+
+- **Cell body (soma)**: Contains the nucleus and organelles.
+- **Dendrites**: Short, branching extensions that receive incoming signals.
+- **Axon**: A long fibre that carries the impulse away from the cell body.
+- **Myelin sheath**: A fatty insulating layer made of Schwann cells. It speeds up conduction.
+- **Nodes of Ranvier**: Gaps in the myelin sheath. The impulse "jumps" between them (**saltatory conduction**).
+- **Synaptic terminal**: The end of the axon where the signal is passed to the next cell.
+
+<Callout type="tip">
+The 2025 IMAT paper tested structural proteins including collagen, which is found in the connective tissue wrapping nerve bundles (epineurium). Know your structural proteins as well as your functional ones.
+</Callout>
+
+### The Action Potential
+
+An **action potential** is a brief electrical signal that travels along the axon membrane. It follows an all-or-nothing principle.
+
+**Resting state:**
+- The neuron has a **resting membrane potential** of approximately −70 mV.
+- The inside of the cell is negative relative to the outside.
+- This is maintained by the sodium-potassium pump (3 Na⁺ out, 2 K⁺ in per cycle).
+
+**Sequence of events:**
+
+1. A stimulus arrives and the membrane becomes slightly more positive (**depolarisation begins**).
+2. If the threshold (approximately −55 mV) is reached, voltage-gated **Na⁺ channels open**.
+3. Na⁺ rushes **into** the cell. The inside becomes positive (reaches ~+40 mV).
+4. Na⁺ channels close. Voltage-gated **K⁺ channels open**.
+5. K⁺ rushes **out** of the cell. The inside becomes negative again (**repolarisation**).
+6. K⁺ channels close slowly. The membrane briefly overshoots the resting potential (**hyperpolarisation**).
+7. The sodium-potassium pump restores the original ion distribution. The neuron returns to −70 mV.
+8. During steps 3–7, the neuron cannot fire again. This is the **refractory period**.
+
+**Summary of ion movements:**
+
+- Depolarisation → Na⁺ **in**
+- Repolarisation → K⁺ **out**
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "The Action Potential",
+  "nodes": [
+    {"id": "n1", "label": "Resting Potential\n(−70 mV)", "category": "state", "description": "Na⁺ outside, K⁺ inside; pump maintains gradient"},
+    {"id": "n2", "label": "Threshold Reached\n(−55 mV)", "category": "event", "description": "Sufficient depolarisation to trigger AP"},
+    {"id": "n3", "label": "Depolarisation\n(+40 mV)", "category": "state", "description": "Voltage-gated Na⁺ channels open; Na⁺ rushes in"},
+    {"id": "n4", "label": "Repolarisation", "category": "state", "description": "Na⁺ channels close; K⁺ channels open; K⁺ rushes out"},
+    {"id": "n5", "label": "Hyperpolarisation", "category": "state", "description": "K⁺ channels close slowly; membrane overshoots −70 mV"},
+    {"id": "n6", "label": "Refractory Period", "category": "state", "description": "Neuron cannot fire; pump restores resting potential"},
+    {"id": "n7", "label": "Resting Potential\nRestored", "category": "state", "description": "Ready to fire again"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "stimulus depolarises membrane", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "Na⁺ channels open", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "Na⁺ channels close; K⁺ channels open", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "K⁺ channels close slowly", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "membrane below −70 mV", "direction": "forward"},
+    {"from": "n6", "to": "n7", "relationship": "Na⁺/K⁺ pump acts", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "ion", "label": "Na⁺ IN", "attachedTo": "n3"},
+    {"type": "ion", "label": "K⁺ OUT", "attachedTo": "n4"}
+  ]
+}} />
+
+<Callout type="tip">
+The action potential was tested in Q8 (2022). The most common trap is swapping Na⁺ and K⁺ roles. Memorise: **Sodium IN = signal arrives. Potassium OUT = signal ends.**
+</Callout>
+
+### Synaptic Transmission
+
+A **synapse** is the junction between two neurons. The gap between them is the **synaptic cleft**. Signals cross this gap using chemicals called **neurotransmitters**.
+
+1. An action potential arrives at the **pre-synaptic terminal**.
+2. Voltage-gated **Ca²⁺ channels** open. Calcium ions enter the terminal.
+3. Calcium causes **synaptic vesicles** to fuse with the pre-synaptic membrane.
+4. **Neurotransmitters** (e.g., acetylcholine) are released into the synaptic cleft by **exocytosis**.
+5. Neurotransmitters diffuse across the cleft and bind to **receptors** on the **post-synaptic membrane**.
+6. Ion channels on the post-synaptic membrane open. This creates a new electrical signal in the next neuron.
+7. The neurotransmitter is broken down by enzymes (e.g., **acetylcholinesterase** breaks down acetylcholine).
+8. The breakdown products are reabsorbed by the pre-synaptic terminal and recycled.
+
+**Why synapses are important:**
+- They ensure signals travel in **one direction only** (pre → post).
+- They allow **summation**: multiple weak signals can add together to trigger an action potential.
+- They are the sites of action for many drugs and toxins.
+
+<Callout type="warning">
+Synapses are unidirectional because receptors are only on the **post-synaptic** membrane and vesicles only in the **pre-synaptic** terminal. Never say a synapse can transmit signals backwards.
+</Callout>
+
+---
+
+## Endocrine System
+
+The **endocrine system** is the body's slow, long-lasting chemical communication system. It uses **hormones** released directly into the bloodstream.
+
+### Hormones and Glands (e.g., Insulin, Glucagon, Adrenaline)
+
+| Gland | Hormone | Target | Effect |
+|---|---|---|---|
+| Pancreas (β cells) | **Insulin** | Liver, muscle, fat | Lowers blood glucose; promotes glycogen synthesis |
+| Pancreas (α cells) | **Glucagon** | Liver | Raises blood glucose; promotes glycogen breakdown |
+| Adrenal medulla | **Adrenaline** | Heart, liver, muscles | Increases heart rate; raises blood glucose; dilates airways |
+| Thyroid | **Thyroxine** | Most body cells | Increases metabolic rate |
+| Anterior pituitary | **FSH / LH** | Ovaries / testes | Controls reproduction |
+| Posterior pituitary | **ADH** | Kidney tubules | Increases water reabsorption; reduces urine volume |
+
+**Key distinction — nervous system vs endocrine system:**
+
+| Feature | Nervous System | Endocrine System |
+|---|---|---|
+| Signal type | Electrical (nerve impulse) | Chemical (hormone in blood) |
+| Speed | Very fast (milliseconds) | Slow (seconds to hours) |
+| Duration | Short-lasting | Long-lasting |
+| Target | Specific effectors | Widespread target organs |
+
+### Hormone Action and Feedback Mechanisms
+
+Hormones travel in the blood but only act on cells that have the correct **receptor protein**. This gives hormones their specificity.
+
+**Negative feedback — blood glucose regulation:**
+
+1. Blood glucose rises after a meal.
+2. **β cells** of the pancreatic islets of Langerhans detect this.
+3. β cells secrete **insulin** into the blood.
+4. Insulin binds to receptors on liver and muscle cells.
+5. These cells take up glucose and convert it to **glycogen** (glycogenesis).
+6. Blood glucose falls back to the set point (~90 mg/100 mL).
+7. Insulin secretion decreases. The feedback loop is complete.
+
+**When blood glucose falls too low:**
+
+1. **α cells** of the pancreatic islets detect low blood glucose.
+2. α cells secrete **glucagon**.
+3. Glucagon stimulates liver cells to break down glycogen → glucose (**glycogenolysis**).
+4. Blood glucose rises back to the set point.
+5. Glucagon secretion decreases.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "cycle",
+  "subject": "biology",
+  "title": "Blood Glucose Negative Feedback Loop",
+  "nodes": [
+    {"id": "n1", "label": "Blood Glucose RISES\n(e.g. after a meal)", "category": "stimulus", "description": "Above set point ~90 mg/100mL"},
+    {"id": "n2", "label": "β cells of Pancreas\nDetect Rise", "category": "receptor", "description": "Islets of Langerhans"},
+    {"id": "n3", "label": "Insulin Secreted\ninto Blood", "category": "response", "description": "Hormone travels to liver and muscle"},
+    {"id": "n4", "label": "Glucose → Glycogen\n(Glycogenesis)", "category": "effect", "description": "In liver and muscle cells"},
+    {"id": "n5", "label": "Blood Glucose FALLS\nto Set Point", "category": "outcome", "description": "Negative feedback achieved"},
+    {"id": "n6", "label": "Blood Glucose FALLS\n(e.g. between meals)", "category": "stimulus", "description": "Below set point"},
+    {"id": "n7", "label": "α cells of Pancreas\nDetect Fall", "category": "receptor", "description": "Islets of Langerhans"},
+    {"id": "n8", "label": "Glucagon Secreted\ninto Blood", "category": "response", "description": "Hormone travels to liver"},
+    {"id": "n9", "label": "Glycogen → Glucose\n(Glycogenolysis)", "category": "effect", "description": "In liver cells"},
+    {"id": "n10", "label": "Blood Glucose RISES\nto Set Point", "category": "outcome", "description": "Negative feedback achieved"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "detected by", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "triggers secretion of", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "stimulates", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "results in", "direction": "forward"},
+    {"from": "n5", "to": "n1", "relationship": "inhibits further insulin release", "direction": "reverse"},
+    {"from": "n6", "to": "n7", "relationship": "detected by", "direction": "forward"},
+    {"from": "n7", "to": "n8", "relationship": "triggers secretion of", "direction": "forward"},
+    {"from": "n8", "to": "n9", "relationship": "stimulates", "direction": "forward"},
+    {"from": "n9", "to": "n10", "relationship": "results in", "direction": "forward"},
+    {"from": "n10", "to": "n6", "relationship": "inhibits further glucagon release", "direction": "reverse"}
+  ],
+  "annotations": [
+    {"type": "label", "label": "NEGATIVE FEEDBACK", "attachedTo": "n5"},
+    {"type": "label", "label": "NEGATIVE FEEDBACK", "attachedTo": "n10"}
+  ]
+}} />
+
+<Callout type="tip">
+Blood glucose regulation appeared in Q11 (2023). The IMAT frequently asks you to identify which cell type secretes which hormone. Remember: **β = Below normal → Insulin (actually β secretes insulin when glucose is HIGH)**. Use: **"β for Big glucose → Bring it down with Insulin."**
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style 2023)">
+**A patient has a tumour on the α cells of the pancreatic islets of Langerhans. Which of the following is the most likely physiological consequence?**
+
+A) Chronically low blood glucose (hypoglycaemia)
+B) Chronically high blood glucose (hyperglycaemia)
+C) Reduced secretion of insulin
+D) Increased glycogen synthesis in the liver
+E) Reduced heart rate
+
+**Step 1**: Identify what α cells produce. α cells produce **glucagon**, which raises blood glucose by stimulating glycogen breakdown in the liver.
+
+**Step 2**: A tumour on α cells would cause **overproduction of glucagon**. Excess glucagon → excessive glycogen breakdown → too much glucose released → **chronic hyperglycaemia**.
+
+**Step 3**: Evaluate the distractors.
+- A is wrong: overactive α cells raise, not lower, blood glucose.
+- C is wrong: α cells produce glucagon, not insulin (that is β cells).
+- D is wrong: glucagon promotes glycogen *breakdown*, not synthesis.
+- E is wrong: glucagon actually increases heart rate via indirect effects; this is more specific to adrenaline.
+
+**Answer: B** — Chronically high blood glucose (hyperglycaemia).
+</Callout>
+
+---
+
+## Circulatory System
+
+The **circulatory system** transports oxygen, nutrients, hormones, and waste products around the body. It operates as a **double circulation**: two separate circuits pumped by one heart.
+
+- **Pulmonary circuit**: Right side of heart → lungs → left side of heart.
+- **Systemic circuit**: Left side of heart → body tissues → right side of heart.
+
+### Heart Anatomy and the Cardiac Cycle
+
+The heart has **four chambers**:
+
+- **Right atrium**: Receives deoxygenated blood from the body (via vena cava).
+- **Right ventricle**: Pumps deoxygenated blood to the lungs (via pulmonary artery).
+- **Left atrium**: Receives oxygenated blood from the lungs (via pulmonary veins).
+- **Left ventricle**: Pumps oxygenated blood to the body (via aorta). Has the thickest wall.
+
+**Valves prevent backflow:**
+- **Atrioventricular (AV) valves** (tricuspid right, bicuspid/mitral left): Between atria and ventricles.
+- **Semilunar valves**: At the exits of the ventricles (pulmonary and aortic).
+
+**The Cardiac Cycle** — one complete heartbeat:
+
+1. **Atrial diastole**: Both atria relax and fill with blood.
+2. **Atrial systole**: Both atria contract. Blood is pushed into the ventricles through open AV valves.
+3. **Ventricular systole**: Both ventricles contract. Pressure rises. AV valves close (first heart sound: "lub"). Semilunar valves open. Blood is ejected into the aorta and pulmonary artery.
+4. **Ventricular diastole**: Ventricles relax. Pressure drops. Semilunar valves close (second heart sound: "dub"). The cycle repeats.
+
+**The heartbeat is initiated by the SAN (sinoatrial node)** — the natural pacemaker located in the right atrium wall.
+
+<Callout type="tip">
+The left ventricle wall is thicker than the right because it must pump blood around the **entire body**, not just the lungs. The IMAT has tested this structural difference in anatomy questions.
+</Callout>
+
+### Blood Vessels: Arteries, Veins, Capillaries
+
+| Feature | Arteries | Veins | Capillaries |
+|---|---|---|---|
+| Direction of flow | Away from heart | Towards heart | Between arteries and veins |
+| Wall thickness | Thick, muscular, elastic | Thinner | One cell thick (endothelium only) |
+| Valves | None | Present (prevent backflow) | None |
+| Blood pressure | High | Low | Very low |
+| Function | Carry oxygenated blood (except pulmonary artery) | Carry deoxygenated blood (except pulmonary vein) | Exchange of gases, nutrients, and waste |
+
+**Key structural adaptations of capillaries:**
+- Wall is only **one endothelial cell thick**. This minimises diffusion distance.
+- Very narrow lumen forces red blood cells through in single file. This maximises contact time.
+- Large total surface area across all capillaries in a tissue.
+
+### Composition of Blood
+
+Blood is a **connective tissue** made of cells suspended in a liquid called **plasma**.
+
+**Components of blood:**
+
+| Component | Type | Function |
+|---|---|---|
+| **Red blood cells (erythrocytes)** | Cell | Carry oxygen using haemoglobin; no nucleus at maturity |
+| **White blood cells (leukocytes)** | Cell | Immune defence (phagocytes, lymphocytes) |
+| **Platelets (thrombocytes)** | Cell fragment | Blood clotting |
+| **Plasma** | Liquid (92% water) | Transport of nutrients, hormones, CO₂, urea, proteins |
+
+**About red blood cells:**
+- Biconcave disc shape. This maximises surface area for gas exchange.
+- No nucleus, no mitochondria. More room for haemoglobin.
+- Each cell contains ~280 million **haemoglobin** molecules.
+
+---
+
+## Respiratory System
+
+The **respiratory system** delivers oxygen to the blood and removes carbon dioxide. Gas exchange occurs in the **alveoli** of the lungs.
+
+### Gas Exchange in the Alveoli
+
+**Alveoli** are tiny air sacs found at the ends of bronchioles. Each alveolus is surrounded by a dense network of capillaries.
+
+**Adaptations for efficient gas exchange:**
+
+- **Large total surface area**: Millions of alveoli provide a huge area (~70 m² in an adult).
+- **Thin walls**: Each alveolar wall is only one cell thick. Capillary walls are also one cell thick. Total diffusion distance is extremely short.
+- **Moist surface**: Gases dissolve before crossing the membrane.
+- **Good blood supply**: Maintains a steep concentration gradient for both O₂ and CO₂.
+- **Ventilation**: Breathing continuously refreshes the air in the alveoli, maintaining the gradient.
+
+**Direction of diffusion:**
+- **O₂**: High concentration in alveolus → Low concentration in blood → diffuses into capillary.
+- **CO₂**: High concentration in blood → Low concentration in alveolus → diffuses out of capillary.
+
+### The Bohr Effect
+
+The **Bohr effect** describes how haemoglobin's affinity for oxygen changes with CO₂ concentration and pH.
+
+**The mechanism:**
+
+1. Actively respiring tissues produce **CO₂** as a waste product.
+2. CO₂ dissolves in plasma and forms **carbonic acid** (H₂CO₃).
+3. Carbonic acid dissociates, releasing **H⁺ ions**. The blood pH drops (becomes more acidic).
+4. H⁺ ions bind to haemoglobin. This changes haemoglobin's shape.
+5. Haemoglobin's affinity for oxygen **decreases**.
+6. Haemoglobin releases O₂ more readily to the tissues that need it most.
+
+**Key outcome**: In tissues with high metabolic activity (high CO₂, low pH), haemoglobin unloads more O₂. This is an elegant matching of oxygen delivery to metabolic demand.
+
+**On an oxyhaemoglobin dissociation curve**, the Bohr effect causes the curve to shift to the **right**. At any given partial pressure of O₂, saturation of haemoglobin is lower.
+
+<Callout type="warning">
+The Bohr effect does NOT change how much haemoglobin is present. It only changes how readily haemoglobin **releases** oxygen. Students frequently confuse these two ideas in exam answers.
+</Callout>
+
+<Callout type="tip">
+The Bohr effect appeared prominently in the 2025 IMAT paper. A right-shift in the dissociation curve = Bohr effect = lower haemoglobin affinity for O₂ at the same pO₂. Higher CO₂ or lower pH both cause this shift.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style 2025)">
+**During vigorous exercise, which of the following correctly describes what happens in actively respiring muscle tissue?**
+
+A) Blood pH increases, causing haemoglobin to release less oxygen
+B) CO₂ levels decrease, shifting the oxyhaemoglobin curve to the left
+C) Blood pH decreases, causing haemoglobin to release more oxygen to tissues
+D) Haemoglobin's affinity for oxygen increases in response to increased CO₂
+E) The total amount of haemoglobin in the blood increases
+
+**Step 1**: During exercise, muscles respire more and produce more CO₂.
+
+**Step 2**: More CO₂ → more carbonic acid → more H⁺ → blood pH **drops** (becomes more acidic). This is the Bohr effect.
+
+**Step 3**: Lower pH reduces haemoglobin's affinity for oxygen → haemoglobin **releases more O₂** to muscles. This is exactly what the exercising muscle needs.
+
+**Step 4**: Check distractors.
+- A is wrong: pH decreases (not increases) during exercise.
+- B is wrong: CO₂ increases (not decreases) and curve shifts right (not left).
+- D is wrong: affinity **decreases**, it does not increase.
+- E is wrong: the Bohr effect does not change haemoglobin quantity — only its affinity.
+
+**Answer: C** — Blood pH decreases, causing haemoglobin to release more oxygen to tissues.
+</Callout>
+
+---
+
+## Digestive System
+
+The **digestive system** breaks down food into small molecules that can be absorbed into the blood. It uses both physical and chemical digestion.
+
+### Major Organs and Digestive Enzymes
+
+**The digestive tract — in order:**
+
+1. **Mouth**: Mechanical digestion (chewing). **Salivary amylase** begins starch → maltose digestion.
+2. **Oesophagus**: Muscular tube. Moves food by **peristalsis**. No digestion.
+3. **Stomach**: Secretes **pepsinogen** (activated to **pepsin** by HCl). Pepsin digests proteins → peptides. Very acidic (pH ~2).
+4. **Small intestine** (duodenum + ileum): Main site of digestion and absorption.
+   - **Pancreatic enzymes** (secreted into duodenum): pancreatic amylase (starch), **lipase** (fats), **trypsin/chymotrypsin** (proteins).
+   - **Intestinal enzymes** (on brush border): **maltase** (maltose → glucose), **lactase** (lactose → glucose + galactose), **peptidases** (peptides → amino acids).
+5. **Large intestine**: Absorbs water. Compacts undigested material into faeces.
+6. **Rectum / Anus**: Stores and expels faeces.
+
+**Key accessory organs:**
+- **Liver**: Produces **bile**. Bile emulsifies fats (breaks large fat droplets into smaller ones, increasing surface area for lipase).
+- **Gall bladder**: Stores bile.
+- **Pancreas**: Both an endocrine gland (insulin, glucagon) and an exocrine gland (digestive enzymes).
+
+**Enzyme summary table:**
+
+| Enzyme | Source | Substrate | Product |
+|---|---|---|---|
+| Salivary amylase | Salivary glands | Starch | Maltose |
+| Pepsin | Stomach | Proteins | Peptides |
+| Pancreatic amylase | Pancreas | Starch | Maltose |
+| Lipase | Pancreas | Triglycerides | Fatty acids + glycerol |
+| Trypsin | Pancreas | Proteins/Peptides | Shorter peptides |
+| Maltase | Small intestine | Maltose | Glucose |
+| Lactase | Small intestine | Lactose | Glucose + galactose |
+
+### Absorption in the Small Intestine
+
+The **small intestine** is highly specialised for absorption. Three structural levels increase its surface area:
+
+1. **Circular folds** (plicae circulares): Large folds in the intestinal wall.
+2. **Villi**: Finger-like projections from the wall (~0.5–1 mm tall). Each contains blood capillaries and a **lacteal** (lymph vessel).
+3. **Microvilli**: Tiny projections on each villus cell (forming the **brush border**). Enormous increase in surface area.
+
+**How different molecules are absorbed:**
+- **Glucose and amino acids**: Absorbed by **active transport** and facilitated diffusion into blood capillaries within villi. Travel directly to the liver via the hepatic portal vein.
+- **Fatty acids and glycerol**: Reassembled into triglycerides inside intestinal cells. Packaged as **chylomicrons** and absorbed into **lacteals** (lymph vessels). Eventually enter the bloodstream via the lymphatic system.
+- **Water**: Absorbed by **osmosis** mostly in the large intestine.
+
+<Callout type="tip">
+The IMAT 2025 paper included questions on digestive enzymes and hormones. Note that the pancreas is both exocrine (enzymes into gut) and endocrine (hormones into blood). Questions testing this dual role have appeared multiple times.
+</Callout>
+
+---
+
+## Musculoskeletal System
+
+**Skeletal muscle** is responsible for voluntary movement. Contraction is explained by the **sliding filament model**.
+
+### The Sliding Filament Model of Muscle Contraction
+
+A **muscle fibre** is made of many **myofibrils**. Each myofibril is divided into repeating units called **sarcomeres**.
+
+**Key proteins in the sarcomere:**
+- **Actin**: Thin filament. Has binding sites for myosin (covered at rest by tropomyosin).
+- **Myosin**: Thick filament. Has globular **heads** that can bind to actin and pull it.
+- **Tropomyosin**: Blocks myosin-binding sites on actin when the muscle is relaxed.
+- **Troponin**: A protein that holds tropomyosin in place. Changes shape when Ca²⁺ binds to it.
+
+**Landmarks in a sarcomere:**
+- **Z lines**: Mark the boundaries of each sarcomere. Thin filaments are anchored here.
+- **H zone**: Central region containing only thick (myosin) filaments.
+- **I band**: Region containing only thin (actin) filaments.
+- **A band**: Full length of the thick filaments (does not change in length during contraction).
+
+**During contraction:**
+- Actin filaments slide inward. The Z lines get closer together.
+- The **H zone** and **I band** both shorten (disappear).
+- The **A band length stays the same** (because myosin filament length does not change).
+
+**The cross-bridge cycle (power stroke):**
+
+1. Myosin head is cocked (in high-energy position) with ADP + Pi attached.
+2. Myosin head binds to actin. A **cross-bridge** forms.
+3. Pi is released. The myosin head tilts — this is the **power stroke**. Actin is pulled toward the centre.
+4. ADP is released. Myosin is now in a low-energy state, stuck to actin (**rigor state**).
+5. A new **ATP** molecule binds to myosin. This causes myosin to detach from actin.
+6. ATP is hydrolysed to ADP + Pi. The myosin head is cocked back into the high-energy position.
+7. The cycle repeats as long as Ca²⁺ and ATP are available.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "cycle",
+  "subject": "biology",
+  "title": "Cross-Bridge Cycle (Sliding Filament Model)",
+  "nodes": [
+    {"id": "n1", "label": "Myosin Head Cocked\n(ADP + Pi attached)", "category": "state", "description": "High-energy conformation; ready to bind"},
+    {"id": "n2", "label": "Cross-Bridge Forms\n(Myosin binds Actin)", "category": "event", "description": "Myosin head attaches to actin binding site"},
+    {"id": "n3", "label": "Power Stroke\n(Pi released)", "category": "event", "description": "Myosin head tilts; actin pulled toward M line"},
+    {"id": "n4", "label": "ADP Released\n(Rigor state)", "category": "state", "description": "Myosin stuck to actin; no energy available to detach"},
+    {"id": "n5", "label": "New ATP Binds\nMyosin Detaches", "category": "event", "description": "ATP binding causes myosin to release actin"},
+    {"id": "n6", "label": "ATP Hydrolysed\n(ADP + Pi)", "category": "event", "description": "Energy used to recock myosin head"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "Ca²⁺ exposes actin binding site", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "Pi released triggers tilt", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "ADP released", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "ATP binds to myosin", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "ATPase hydrolyses ATP", "direction": "forward"},
+    {"from": "n6", "to": "n1", "relationship": "head recocked; cycle repeats", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "requirement", "label": "Requires Ca²⁺", "attachedTo": "n2"},
+    {"type": "requirement", "label": "Requires ATP", "attachedTo": "n5"}
+  ]
+}} />
+
+### Role of Calcium and ATP in Contraction
+
+**ATP has two roles in muscle contraction:**
+1. It provides energy for the **power stroke** (when hydrolysed to ADP + Pi).
+2. It causes myosin to **detach from actin** (when it binds to the rigor-state myosin head).
+
+**Without ATP, myosin cannot detach from actin.** This is why muscles become stiff after death — a condition called **rigor mortis**.
+
+**Calcium's role:**
+
+1. A nerve impulse arrives at the neuromuscular junction. Acetylcholine is released.
+2. This triggers an action potential along the muscle fibre membrane (sarcolemma).
+3. The action potential travels into the fibre via **T-tubules**.
+4. This stimulates the **sarcoplasmic reticulum** (a specialised ER in muscle) to release **Ca²⁺** ions.
+5. Ca²⁺ ions bind to **troponin**.
+6. Troponin changes shape. This moves **tropomyosin** away from the actin binding sites.
+7. Myosin binding sites on actin are exposed. Cross-bridges can now form.
+8. When stimulation stops, Ca²⁺ is pumped back into the sarcoplasmic reticulum (using ATP).
+9. Tropomyosin covers the binding sites again. The muscle relaxes.
+
+**Net requirements per contraction cycle:**
+- Ca²⁺ ions (trigger)
+- ATP (energy + detachment)
+
+<Callout type="warning">
+A very common mistake is saying calcium binds directly to tropomyosin. Calcium binds to **troponin**. Troponin then moves tropomyosin. The sequence is: **Ca²⁺ → Troponin → Tropomyosin moves → Actin binding sites exposed.**
+</Callout>
+
+<Callout type="tip">
+Muscle contraction appeared as a question in the 2025 IMAT paper. Examiners specifically tested troponin and tropomyosin roles. Use this sequence: **"Ca²⁺ hits Troponin, Tropomyosin Moves, Myosin binds."** Three T's in order.
+</Callout>
+
+---
+
+## Excretory System
+
+The **excretory system** removes metabolic waste products from the blood. The main organs are the **kidneys**, which produce urine.
+
+**Key waste products removed:**
+- **Urea**: From the breakdown of excess amino acids in the liver.
+- **Excess water and salts**: For osmoregulation.
+- **CO₂**: Removed mainly by the lungs.
+
+### Structure and Function of the Nephron
+
+The **nephron** is the functional unit of the kidney. Each kidney contains approximately one million nephrons.
+
+**Main regions of the nephron and their functions:**
+
+| Region | Location | Function |
+|---|---|---|
+| **Glomerulus** | Bowman's capsule (cortex) | Ultrafiltration of blood under pressure |
+| **Bowman's capsule** | Cortex | Collects filtrate from the glomerulus |
+| **Proximal convoluted tubule (PCT)** | Cortex | Reabsorbs glucose, amino acids, water, and salts by active transport |
+| **Loop of Henle** | Medulla | Creates a concentration gradient in medulla; reabsorbs water (descending) and salts (ascending) |
+| **Distal convoluted tubule (DCT)** | Cortex | Fine-tuning of ion and pH balance; regulated by ADH and aldosterone |
+| **Collecting duct** | Medulla | Reabsorbs water under ADH control; concentrates urine |
+
+**The three processes of urine formation:**
+
+1. **Ultrafiltration** (in the glomerulus):
+   - Blood enters the glomerulus under high pressure.
+   - Small molecules are forced out of the blood into the Bowman's capsule.
+   - These include: water, glucose, urea, salts, amino acids.
+   - Large molecules that stay in the blood: proteins and red blood cells (too large to pass through).
+   - The filtrate in the Bowman's capsule is called **glomerular filtrate**.
+
+2. **Selective reabsorption** (mainly in the PCT):
+   - Useful molecules are reabsorbed back into the surrounding blood capillaries.
+   - **All glucose and amino acids** are reabsorbed (if blood glucose is normal).
+   - Most water and salts are reabsorbed.
+   - Urea is **not** reabsorbed — it stays in the filtrate and becomes urine.
+
+3. **Secretion** (in the DCT and collecting duct):
+   - Some extra waste products (e.g., excess H⁺, drugs) are actively secreted into the tubule from surrounding capillaries.
+   - This fine-tunes the composition of the filtrate.
+
+**Role of ADH (antidiuretic hormone):**
+- Released from the posterior pituitary when blood water potential is too low (i.e., blood is too concentrated).
+- ADH makes the collecting duct more permeable to water.
+- More water is reabsorbed → smaller volume of concentrated urine is produced.
+- Blood water potential rises back to normal (negative feedback).
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Urine Formation in the Nephron",
+  "nodes": [
+    {"id": "n1", "label": "Blood Enters\nGlomerulus", "category": "input", "description": "Afferent arteriole brings blood under high pressure"},
+    {"id": "n2", "label": "Ultrafiltration\n(Bowman's Capsule)", "category": "process", "description": "Small molecules forced into capsule; proteins and RBCs stay in blood"},
+    {"id": "n3", "label": "Glomerular Filtrate\nFormed", "category": "state", "description": "Contains: water, glucose, urea, salts, amino acids"},
+    {"id": "n4", "label": "Selective Reabsorption\n(Proximal Convoluted Tubule)", "category": "process", "description": "All glucose and amino acids reabsorbed by active transport; most water and salts reabsorbed"},
+    {"id": "n5", "label": "Loop of Henle", "category": "process", "description": "Descending: water reabsorbed. Ascending: salts reabsorbed. Creates medullary concentration gradient."},
+    {"id": "n6", "label": "Fine Regulation\n(Distal Convoluted Tubule)", "category": "process", "description": "Ion and pH balance; regulated by hormones"},
+    {"id": "n7", "label": "Water Reabsorption\n(Collecting Duct)", "category": "process", "description": "ADH controls permeability; more ADH = more water reabsorbed"},
+    {"id": "n8", "label": "Urine\n(Concentrated waste)", "category": "output", "description": "Contains: water, urea, excess salts; NO glucose or amino acids"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "high pressure forces filtration", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "filtrate collected", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "filtrate enters tubule", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "remaining filtrate passes to", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "passes to", "direction": "forward"},
+    {"from": "n6", "to": "n7", "relationship": "passes to", "direction": "forward"},
+    {"from": "n7", "to": "n8", "relationship": "remaining fluid becomes", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "note", "label": "Glucose MUST be absent in normal urine", "attachedTo": "n8"},
+    {"type": "note", "label": "Proteins and RBCs absent from filtrate", "attachedTo": "n3"},
+    {"type": "hormone", "label": "ADH acts here", "attachedTo": "n7"}
+  ]
+}} />
+
+<Callout type="tip">
+Glucose in urine (**glucosuria**) is a diagnostic sign of diabetes mellitus. In diabetes, blood glucose is so high that the PCT cannot reabsorb all of it. The IMAT has used this clinical scenario to test nephron knowledge.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style 2024)">
+**A patient's urine sample is found to contain glucose and amino acids but no protein. Which of the following is the most likely explanation?**
+
+A) The glomerular filtration rate is too low
+B) The proximal convoluted tubule is not functioning correctly
+C) The collecting duct is failing to reabsorb water
+D) ADH levels are abnormally high
+E) The loop of Henle is damaged
+
+**Step 1**: In a healthy nephron, glucose and amino acids are filtered at the glomerulus but are **completely reabsorbed** in the **proximal convoluted tubule (PCT)** by active transport.
+
+**Step 2**: If glucose and amino acids appear in the urine, the PCT is not doing its job. The PCT is failing to reabsorb these molecules.
+
+**Step 3**: The absence of protein in the urine tells us filtration at the glomerulus is normal (proteins are too large to filter). So A is unlikely.
+
+**Step 4**: Check remaining distractors.
+- C and D both relate to **water** reabsorption in the collecting duct. This would affect urine volume and concentration, not the presence of glucose or amino acids.
+- E: Loop of Henle damage would mainly affect salt and water reabsorption, not glucose or amino acids.
+
+**Answer: B** — The proximal convoluted tubule is not functioning correctly.
+</Callout>
+
+---
+
+<Callout type="success" title="System Interactions — The Big Picture">
+The organ systems do not work in isolation. Key interactions to know for IMAT:
+
+- **Nervous + Musculoskeletal**: Motor neurons trigger muscle contraction at the neuromuscular junction via acetylcholine.
+- **Endocrine + Digestive**: The pancreas secretes both digestive enzymes (exocrine) and hormones like insulin and glucagon (endocrine).
+- **Circulatory + Respiratory**: Gas exchange in the lungs delivers O₂ to red blood cells; the Bohr effect links CO₂ production (from respiration) to O₂ unloading in tissues.
+- **Excretory + Endocrine**: ADH (from the pituitary) controls water reabsorption in the kidney collecting duct — a key example of hormonal control of a body process.
+- **All systems + Homeostasis**: Every system contributes to maintaining a stable internal environment. Negative feedback loops are the core control mechanism throughout.
+</Callout>

@@ -1,0 +1,512 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Biological Macromolecules and Enzymes",
+  description: "Details the structure, function, and properties of the four major classes of biological macromolecules and the catalytic role of enzymes.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "The Chemistry of Life",
+};
+
+**Biological macromolecules** are large molecules built from smaller repeating units called **monomers**. Monomers join together to form **polymers** through condensation reactions. The four major classes are carbohydrates, lipids, proteins, and nucleic acids. This topic accounts for approximately 9.7% of past IMAT papers.
+
+<Callout type="success" title="Key Definitions">
+- **Polymer**: A large molecule made of many repeating monomer units linked together.
+- **Monomer**: A small, single molecular unit that can join with others to build a polymer.
+- **Condensation reaction**: A reaction that joins two monomers together, releasing one molecule of water.
+- **Hydrolysis**: The reverse of condensation — a water molecule is used to break a bond between two monomers.
+- **Enzyme**: A biological catalyst, almost always a protein, that speeds up a reaction by lowering activation energy.
+- **Denaturation**: A protein loses its 3D shape due to extreme heat or pH, causing it to stop functioning.
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- Confusing **condensation** (bonds form, water released) with **hydrolysis** (bonds break, water consumed).
+- Thinking lipids are polymers — they are **not**. Lipids are not made from repeating monomer units.
+- Believing enzymes are used up — enzymes are **not consumed**. They are regenerated after each reaction.
+- Mixing up starch, glycogen, and cellulose — they are all made of glucose but have very different structures and functions.
+- Misreading enzyme inhibition graphs — competitive and non-competitive inhibitors have distinct, testable effects on reaction rate.
+</Callout>
+
+---
+
+## Carbohydrates: Structure and Function
+
+Carbohydrates are made of carbon, hydrogen, and oxygen. Their general formula is <InlineMath math="(CH_2O)_n"  />.
+
+### Monosaccharides, Disaccharides, and Polysaccharides
+
+Carbohydrates are classified by the number of sugar units they contain.
+
+- **Monosaccharides** — single sugar units (monomers). Examples: glucose, fructose, galactose.
+- **Disaccharides** — two monosaccharides joined together. Examples: sucrose, maltose, lactose.
+- **Polysaccharides** — many monosaccharides joined in long chains. Examples: starch, glycogen, cellulose.
+
+**Glucose** is the most important monosaccharide. It exists in two forms:
+
+| Form | Type | Key Role |
+|---|---|---|
+| **α-glucose** | Alpha | Energy storage (starch, glycogen) |
+| **β-glucose** | Beta | Structural roles (cellulose) |
+
+### Formation of Glycosidic Bonds via Condensation
+
+Two monosaccharides join by a **condensation reaction**. This forms a **glycosidic bond** and releases one water molecule.
+
+1. Two monosaccharides line up next to each other.
+2. A hydroxyl group (–OH) from one sugar reacts with a hydrogen (–H) from the other.
+3. Water (<InlineMath math="H_2O"  />) is released as a by-product.
+4. A **glycosidic bond** forms between the two sugar molecules.
+5. To break this bond, **hydrolysis** is used — water is added back across the bond.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Condensation and Hydrolysis of Monosaccharides",
+  "nodes": [
+    {"id": "n1", "label": "Monosaccharide A", "category": "monomer", "description": "Single sugar unit with free –OH group"},
+    {"id": "n2", "label": "Monosaccharide B", "category": "monomer", "description": "Single sugar unit with free –H group"},
+    {"id": "n3", "label": "Disaccharide", "category": "product", "description": "Two sugars joined by a glycosidic bond"},
+    {"id": "n4", "label": "Water (H₂O)", "category": "by-product", "description": "Released during condensation"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n3", "relationship": "joins via condensation", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "joins via condensation", "direction": "forward"},
+    {"from": "n3", "to": "n1", "relationship": "broken by hydrolysis", "direction": "reverse"},
+    {"from": "n3", "to": "n2", "relationship": "broken by hydrolysis", "direction": "reverse"}
+  ],
+  "annotations": [
+    {"type": "output", "label": "–H₂O (condensation)", "attachedTo": "n3"},
+    {"type": "input", "label": "+H₂O (hydrolysis)", "attachedTo": "n3"}
+  ]
+}} />
+
+### Energy Storage (Starch, Glycogen) vs. Structural Roles (Cellulose, Chitin)
+
+The **type of glycosidic bond** determines whether a polysaccharide stores energy or provides structure.
+
+**Energy Storage Polysaccharides (α-glucose):**
+
+| Polysaccharide | Found In | Structure |
+|---|---|---|
+| **Starch** | Plants | Coiled chains of α-glucose (amylose + amylopectin) |
+| **Glycogen** | Animals (liver, muscle) | Highly branched chains of α-glucose |
+
+Both starch and glycogen are compact and insoluble — ideal for energy storage.
+
+**Structural Polysaccharides (β-glucose):**
+
+- **Cellulose** — found in plant cell walls. β-glucose units form straight chains that line up in parallel, creating strong **microfibrils**.
+- **Chitin** — found in insect exoskeletons and fungal cell walls. Similar to cellulose but contains nitrogen.
+
+<Callout type="tip">
+Enzyme questions targeting carbohydrate digestion appeared in IMAT 2019. Remember: **amylase** breaks down starch (α-linkages). Humans cannot digest cellulose because we lack the enzyme **cellulase** to break β-linkages.
+</Callout>
+
+---
+
+## Lipids: Diverse Hydrophobic Molecules
+
+Lipids are **not polymers**. They are a diverse group of molecules united by one property: they are **hydrophobic** (they do not mix with water). They contain carbon, hydrogen, and oxygen, but have far less oxygen relative to carbohydrates.
+
+### Triglycerides: Structure and Energy Storage
+
+A **triglyceride** is made of one **glycerol** molecule and three **fatty acid** chains.
+
+1. One glycerol molecule provides three –OH groups.
+2. Three fatty acid chains each provide a carboxyl (–COOH) group.
+3. Each –COOH reacts with one –OH via a **condensation reaction**.
+4. This forms an **ester bond** and releases one water molecule per bond.
+5. Three ester bonds form in total, producing the triglyceride.
+
+**Net summary per triglyceride formed:**
+- Requires: 1 glycerol + 3 fatty acids
+- Released: 3 water molecules
+- Bond type: 3 ester bonds
+
+**Saturated vs. Unsaturated Fatty Acids:**
+
+| Type | Double Bonds? | State at Room Temp | Example |
+|---|---|---|---|
+| **Saturated** | No | Solid (e.g., butter) | Palmitic acid |
+| **Unsaturated** | Yes (one or more) | Liquid (e.g., olive oil) | Oleic acid |
+
+Triglycerides store **more than twice** the energy per gram compared to carbohydrates.
+
+### Phospholipids: Amphipathic Nature and Membrane Formation
+
+A **phospholipid** is similar to a triglyceride, but one fatty acid is replaced by a **phosphate group**.
+
+This gives the phospholipid two distinct regions:
+
+- **Hydrophilic head** — the glycerol + phosphate group; attracted to water.
+- **Hydrophobic tail** — two fatty acid chains; repelled by water.
+
+This dual nature is called **amphipathic**. In water, phospholipids automatically arrange into a **bilayer**:
+
+1. The hydrophilic heads face outward toward the water.
+2. The hydrophobic tails face inward, away from water.
+3. This creates the basic structure of the **cell membrane**.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "hierarchy",
+  "subject": "biology",
+  "title": "Phospholipid Bilayer Assembly",
+  "nodes": [
+    {"id": "n1", "label": "Phospholipid molecule", "category": "molecule", "description": "Has a hydrophilic head and two hydrophobic tails"},
+    {"id": "n2", "label": "Hydrophilic head", "category": "region", "description": "Glycerol + phosphate; faces water"},
+    {"id": "n3", "label": "Hydrophobic tails", "category": "region", "description": "Two fatty acids; face inward away from water"},
+    {"id": "n4", "label": "Outer leaflet", "category": "structure", "description": "Heads face extracellular water"},
+    {"id": "n5", "label": "Inner leaflet", "category": "structure", "description": "Heads face intracellular water"},
+    {"id": "n6", "label": "Phospholipid Bilayer", "category": "membrane", "description": "Core structure of all cell membranes"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "contains", "direction": "forward"},
+    {"from": "n1", "to": "n3", "relationship": "contains", "direction": "forward"},
+    {"from": "n2", "to": "n4", "relationship": "forms outer layer of", "direction": "forward"},
+    {"from": "n2", "to": "n5", "relationship": "forms inner layer of", "direction": "forward"},
+    {"from": "n3", "to": "n6", "relationship": "face each other in centre of", "direction": "forward"},
+    {"from": "n4", "to": "n6", "relationship": "part of", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "part of", "direction": "forward"}
+  ]
+}} />
+
+### Steroids and Cholesterol's Role in Membranes
+
+**Steroids** are lipids with a completely different structure — they are built from **four fused carbon rings**.
+
+**Cholesterol** is the most important steroid in animals. It is embedded within the phospholipid bilayer.
+
+Cholesterol has two roles in membranes:
+
+- At **high temperatures**: cholesterol reduces fluidity by restricting phospholipid movement.
+- At **low temperatures**: cholesterol prevents phospholipids from packing too tightly, maintaining fluidity.
+
+Overall, cholesterol acts as a **fluidity buffer** — it keeps membrane fluidity stable across a range of temperatures.
+
+Other steroids include **oestrogen**, **testosterone**, and **cortisol** — all derived from cholesterol.
+
+<Callout type="tip">
+IMAT regularly asks which molecule maintains membrane fluidity. The answer is **cholesterol**. Steroid hormone questions also appear — remember all steroids share the **four-ring carbon skeleton** structure.
+</Callout>
+
+---
+
+## Proteins: The Polymers of Amino Acids
+
+Proteins are the most structurally and functionally diverse macromolecules. They are made of **amino acid** monomers linked into chains called **polypeptides**.
+
+### Amino Acid Structure and the Peptide Bond
+
+Every amino acid shares the same basic structure:
+
+- A central **carbon atom** (the alpha carbon)
+- An **amino group** (–NH₂)
+- A **carboxyl group** (–COOH)
+- A **hydrogen atom** (–H)
+- A variable **R-group** (side chain) — this is what makes each amino acid unique
+
+There are **20** different amino acids, each with a different R-group. The R-group determines the amino acid's chemical properties (acidic, basic, polar, non-polar).
+
+**Forming a peptide bond:**
+
+1. The –COOH of one amino acid reacts with the –NH₂ of the next.
+2. A **condensation reaction** occurs — one water molecule is released.
+3. A **peptide bond** (–CO–NH–) forms between the two amino acids.
+4. Repeating this process builds a long **polypeptide chain**.
+
+To break a peptide bond, **hydrolysis** adds water back across the bond.
+
+### Levels of Protein Structure: Primary, Secondary, Tertiary, and Quaternary
+
+The final 3D shape of a protein emerges through **four levels of structure**. Each level builds on the previous one.
+
+| Level | Description | Bonds Involved |
+|---|---|---|
+| **Primary** | The sequence of amino acids in the polypeptide chain | Peptide bonds |
+| **Secondary** | Local folding into α-helices or β-pleated sheets | Hydrogen bonds |
+| **Tertiary** | Overall 3D folding of the entire polypeptide | H-bonds, ionic bonds, disulfide bridges, hydrophobic interactions |
+| **Quaternary** | Two or more polypeptide chains joined together | Same as tertiary |
+
+Key points:
+
+- **Primary structure** determines everything else. Change one amino acid, and the whole 3D shape can change.
+- **Disulfide bridges** (–S–S–) are especially strong covalent bonds in tertiary structure.
+- **Quaternary structure** only exists in proteins with multiple subunits — for example, **haemoglobin** has four subunits.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Four Levels of Protein Structure",
+  "nodes": [
+    {"id": "n1", "label": "Primary Structure", "category": "structure_level", "description": "Linear sequence of amino acids joined by peptide bonds"},
+    {"id": "n2", "label": "Secondary Structure", "category": "structure_level", "description": "α-helix or β-pleated sheet; held by hydrogen bonds"},
+    {"id": "n3", "label": "Tertiary Structure", "category": "structure_level", "description": "Full 3D fold of a single polypeptide; held by multiple bond types"},
+    {"id": "n4", "label": "Quaternary Structure", "category": "structure_level", "description": "Two or more polypeptides joined together (e.g. haemoglobin)"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "folds to form", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "folds further to form", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "multiple chains assemble into", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "bond", "label": "Peptide bonds", "attachedTo": "n1"},
+    {"type": "bond", "label": "Hydrogen bonds", "attachedTo": "n2"},
+    {"type": "bond", "label": "H-bonds, ionic, disulfide, hydrophobic", "attachedTo": "n3"},
+    {"type": "bond", "label": "Same as tertiary + hydrophobic", "attachedTo": "n4"}
+  ]
+}} />
+
+### Protein Denaturation by Heat and pH
+
+**Denaturation** is when a protein loses its 3D shape. It is usually **irreversible**.
+
+**How heat causes denaturation:**
+
+1. Increasing temperature increases the kinetic energy of molecules.
+2. Bonds within the protein (especially hydrogen bonds) vibrate too strongly.
+3. The bonds break and the protein unfolds.
+4. The active site (in enzymes) changes shape — the protein loses its function.
+
+**How extreme pH causes denaturation:**
+
+1. Changing the pH alters the concentration of H⁺ ions around the protein.
+2. This disrupts **ionic bonds** and **hydrogen bonds** holding the 3D shape together.
+3. The protein unfolds and denatures.
+
+Denaturation does **not** break peptide bonds — the primary structure (amino acid sequence) remains intact. Only the higher-level structures are destroyed.
+
+<Callout type="warning">
+Denaturation ≠ digestion. Denaturation only disrupts secondary, tertiary, and quaternary structure. The primary sequence (amino acids linked by peptide bonds) remains unchanged. This distinction has appeared in IMAT multiple choice options designed to trick you.
+</Callout>
+
+---
+
+## Nucleic Acids: The Basis of Heredity
+
+Nucleic acids store and transmit genetic information. The two types are **DNA** (deoxyribonucleic acid) and **RNA** (ribonucleic acid).
+
+### Nucleotide Structure: Phosphate, Pentose Sugar, and Nitrogenous Base
+
+The monomer of a nucleic acid is a **nucleotide**. Every nucleotide has three components:
+
+1. A **phosphate group** (–PO₄³⁻)
+2. A **pentose sugar** (5-carbon sugar)
+3. A **nitrogenous base**
+
+The phosphate and sugar form the **backbone** of the nucleic acid. The bases project inward and pair with bases on the opposite strand.
+
+**The five nitrogenous bases:**
+
+| Base | Type | Found In |
+|---|---|---|
+| **Adenine (A)** | Purine | DNA and RNA |
+| **Guanine (G)** | Purine | DNA and RNA |
+| **Cytosine (C)** | Pyrimidine | DNA and RNA |
+| **Thymine (T)** | Pyrimidine | DNA only |
+| **Uracil (U)** | Pyrimidine | RNA only |
+
+### Structural Differences between DNA and RNA
+
+| Feature | DNA | RNA |
+|---|---|---|
+| **Sugar** | Deoxyribose | Ribose |
+| **Bases** | A, T, G, C | A, U, G, C |
+| **Strands** | Double-stranded | Single-stranded |
+| **Structure** | Double helix | Various (linear, folded) |
+| **Function** | Stores genetic information | Carries/translates genetic information |
+
+**Base pairing rules in DNA (complementary base pairs):**
+
+- Adenine (A) pairs with Thymine (T) — held by **2 hydrogen bonds**
+- Guanine (G) pairs with Cytosine (C) — held by **3 hydrogen bonds**
+
+In RNA, Uracil (U) replaces Thymine and pairs with Adenine.
+
+### Formation of Phosphodiester Bonds
+
+Nucleotides join together through **condensation reactions**, forming **phosphodiester bonds**.
+
+1. The phosphate group of one nucleotide reacts with the sugar (–OH group) of the next.
+2. Water is released.
+3. A **phosphodiester bond** forms, linking the two nucleotides.
+4. This creates the **sugar-phosphate backbone** running along the outside of the DNA helix.
+
+The two DNA strands run in **antiparallel** directions (one runs 5'→3', the other runs 3'→5').
+
+<Callout type="tip">
+IMAT has tested complementary base pairing and the distinction between DNA and RNA structures. If given a DNA base sequence, immediately apply the rules: A↔T, G↔C. For RNA, swap all T for U.
+</Callout>
+
+---
+
+## Enzymes: Biological Catalysts
+
+Enzymes are biological catalysts. They speed up chemical reactions without being consumed or permanently changed. Almost all enzymes are **globular proteins** with a specific 3D shape.
+
+### The Active Site and Enzyme-Substrate Specificity
+
+The **active site** is a specific region on the enzyme. It has a precise shape that only one (or a small number of) substrate molecules can fit into.
+
+- The molecule that binds to the active site is called the **substrate**.
+- The enzyme–substrate complex is called the **enzyme-substrate complex**.
+- After the reaction, the products leave the active site and the enzyme is free to bind again.
+
+This precise matching of enzyme to substrate is called **enzyme specificity**. It arises because the active site shape is determined by the enzyme's **tertiary structure**.
+
+### The Induced-Fit Model of Enzyme Action
+
+There are two models of enzyme-substrate interaction. The **induced-fit model** is the currently accepted one.
+
+**Lock and Key model (older model):**
+- The active site is a rigid, fixed shape.
+- The substrate fits perfectly like a key into a lock.
+- This model does not fully explain observed enzyme behaviour.
+
+**Induced-Fit model (correct model):**
+
+1. The substrate approaches the active site.
+2. The active site is **not** a perfect pre-formed fit.
+3. As the substrate binds, the enzyme changes its shape slightly.
+4. The active site **moulds around** the substrate — it is flexible.
+5. This conformational change stresses chemical bonds in the substrate.
+6. This lowers the **activation energy** needed for the reaction.
+7. The reaction proceeds, products are released, and the enzyme returns to its original shape.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Induced-Fit Model of Enzyme Action",
+  "nodes": [
+    {"id": "n1", "label": "Free Enzyme", "category": "enzyme_state", "description": "Active site has approximate complementary shape to substrate"},
+    {"id": "n2", "label": "Enzyme-Substrate Complex", "category": "enzyme_state", "description": "Active site moulds around substrate; shape changes to achieve precise fit"},
+    {"id": "n3", "label": "Transition State", "category": "enzyme_state", "description": "Substrate bonds are strained; activation energy is lowered"},
+    {"id": "n4", "label": "Products Released", "category": "outcome", "description": "Products no longer fit active site; enzyme returns to free state"},
+    {"id": "n5", "label": "Free Enzyme (regenerated)", "category": "enzyme_state", "description": "Enzyme unchanged and available for next substrate molecule"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "substrate binds → active site reshapes", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "conformational change stresses substrate bonds", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "reaction occurs; products released", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "enzyme reverts to original conformation", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "key_concept", "label": "Activation energy is lowered at this step", "attachedTo": "n2"}
+  ]
+}} />
+
+### Factors Affecting Enzyme Activity: Temperature, pH, Substrate Concentration
+
+**Temperature:**
+
+- Increasing temperature increases the **rate of enzyme-substrate collisions** → faster reaction.
+- Each enzyme has an **optimum temperature** (e.g., ~37°C for human enzymes).
+- Above the optimum, the enzyme **denatures** — hydrogen bonds break, the active site changes shape.
+- Below the optimum, molecules move slowly — fewer collisions, slower rate.
+
+**pH:**
+
+- Each enzyme has an **optimum pH** (e.g., pepsin works best at pH 2; trypsin at pH 8).
+- Extreme pH disrupts ionic bonds and hydrogen bonds in the enzyme.
+- This changes the shape of the active site — the enzyme denatures.
+
+**Substrate Concentration:**
+
+- Increasing substrate concentration increases reaction rate — more substrates can enter active sites.
+- Rate increases until **all active sites are occupied** (enzyme is saturated).
+- Beyond this point, adding more substrate has **no further effect** on rate.
+
+| Factor | Effect of Increase | Why? |
+|---|---|---|
+| Temperature (below optimum) | Rate increases | More kinetic energy → more collisions |
+| Temperature (above optimum) | Rate decreases sharply | Denaturation of active site |
+| pH (away from optimum) | Rate decreases | Denaturation of active site |
+| Substrate concentration | Rate increases then plateaus | Enzyme saturation |
+
+### Enzyme Inhibition: Competitive vs. Non-competitive
+
+**Enzyme inhibitors** reduce the rate of an enzyme-controlled reaction. There are two main types.
+
+**Competitive Inhibition:**
+
+1. A **competitive inhibitor** has a similar shape to the substrate.
+2. It binds to the **active site** of the enzyme.
+3. It blocks the substrate from entering.
+4. The enzyme cannot form an enzyme-substrate complex.
+5. Reaction rate decreases.
+6. This can be overcome by **increasing substrate concentration** — the substrate outcompetes the inhibitor.
+
+**Non-competitive Inhibition:**
+
+1. A **non-competitive inhibitor** binds to a different site — the **allosteric site**.
+2. Binding changes the **shape of the active site** (even though the inhibitor isn't in the active site).
+3. The substrate can no longer fit into the active site properly.
+4. Reaction rate decreases.
+5. Increasing substrate concentration **cannot** overcome this — the active site is already distorted.
+
+| Feature | Competitive | Non-competitive |
+|---|---|---|
+| Binding site | Active site | Allosteric site |
+| Shape similarity to substrate? | Yes | No |
+| Reversible with more substrate? | Yes | No |
+| Active site changed? | Blocked (shape unchanged) | Distorted (shape changed) |
+
+**Effect on Enzyme Kinetics Graphs:**
+
+- **Competitive inhibitor** with added substrate → maximum reaction rate (Vmax) is **eventually reached** (same Vmax, just needs more substrate).
+- **Non-competitive inhibitor** → maximum reaction rate is **permanently reduced** (lower Vmax, regardless of substrate concentration).
+
+<Callout type="tip">
+IMAT regularly presents inhibition as an MCQ asking you to identify the inhibitor type from a description or graph. The key distinguishing test: **can you overcome it with more substrate?** Yes → competitive. No → non-competitive. This pattern appeared in IMAT 2022 and 2020.
+</Callout>
+
+---
+
+<Callout type="example" title="Worked Example — IMAT Style (Enzyme Inhibition)">
+**Question:** A researcher tests an enzyme at a fixed enzyme concentration. She adds Substance X and finds that the maximum reaction rate is reduced, even when substrate concentration is very high. What type of inhibitor is Substance X, and where does it bind?
+
+A) Competitive inhibitor; binds to the active site
+B) Non-competitive inhibitor; binds to the allosteric site
+C) Competitive inhibitor; binds to the allosteric site
+D) Non-competitive inhibitor; binds to the active site
+E) Substrate analogue; binds to a cofactor site
+
+**Step 1:** Identify the key observation. The maximum reaction rate (Vmax) is **permanently reduced** even at very high substrate concentrations.
+
+**Step 2:** Apply the rule. If Vmax is reduced and **cannot be restored** by adding more substrate, the inhibitor is **not competing with the substrate** for the active site. This is the hallmark of **non-competitive inhibition**.
+
+**Step 3:** Identify where it binds. Non-competitive inhibitors bind to the **allosteric site** — a different site from the active site. Binding there changes the shape of the active site indirectly.
+
+**Step 4:** Eliminate wrong answers.
+- A is wrong — competitive inhibitors do not permanently reduce Vmax.
+- C is wrong — competitive inhibitors bind to the **active site**, not the allosteric site.
+- D is wrong — non-competitive inhibitors bind to the **allosteric site**, not the active site.
+- E is wrong — cofactor sites are not a standard answer category in IMAT inhibition questions.
+
+**Answer: B**
+</Callout>
+
+<Callout type="example" title="Worked Example — IMAT Style (Macromolecule Identification)">
+**Question:** Which of the following statements correctly describes a difference between starch and cellulose?
+
+A) Starch is made of β-glucose; cellulose is made of α-glucose.
+B) Starch contains glycosidic bonds; cellulose does not contain glycosidic bonds.
+C) Starch is made of α-glucose and forms coiled chains; cellulose is made of β-glucose and forms straight parallel chains.
+D) Starch is found in animal cells; cellulose is found in plant cells and animal cells.
+E) Cellulose is broken down by amylase in the human digestive system.
+
+**Step 1:** Recall the key distinction. Starch and cellulose are both polysaccharides made of glucose — but the glucose type is different.
+
+**Step 2:** Starch is made of **α-glucose**. The α-linkages cause the chain to coil. This makes starch compact and suitable for **energy storage**.
+
+**Step 3:** Cellulose is made of **β-glucose**. The β-linkages cause straight chains that line up in parallel, forming strong **microfibrils** for structural support.
+
+**Step 4:** Eliminate wrong answers.
+- A is wrong — starch/cellulose are reversed.
+- B is wrong — both starch and cellulose contain glycosidic bonds (that is how all polysaccharides are built).
+- D is wrong — starch is found in **plant** cells; glycogen is found in animal cells.
+- E is wrong — humans do **not** produce cellulase; we cannot digest cellulose.
+
+**Answer: C**
+</Callout>

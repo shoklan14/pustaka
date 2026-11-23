@@ -1,0 +1,281 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Energy, ATP, and Redox Reactions",
+  description: "Covers the role of ATP as the energy currency of the cell and the fundamental principles of redox reactions in biological energy transfer.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Bioenergetics",
+};
+
+## Energy and Metabolism
+
+**Metabolism** is the sum of all chemical reactions taking place inside an organism. Every reaction in metabolism either releases energy or requires energy to proceed.
+
+<Callout type="success" title="Key Definitions">
+- **ATP (Adenosine Triphosphate)**: The main energy-carrying molecule used to power cellular work.
+- **Redox Reaction**: A chemical reaction involving the transfer of one or more electrons from one reactant to another; also called an oxidation-reduction reaction.
+- **Glycolysis**: The initial metabolic pathway of cellular respiration, occurring in the cytoplasm, that breaks down one molecule of glucose into two molecules of pyruvate.
+- **Oxidative Phosphorylation**: The production of ATP using energy derived from the redox reactions of an electron transport chain; the third major stage of cellular respiration.
+- **Metabolism**: The total of all chemical reactions occurring within a living organism.
+- **Coenzyme**: A non-protein molecule that assists an enzyme, often by carrying electrons or chemical groups between reactions.
+</Callout>
+
+### Endergonic vs. Exergonic Reactions
+
+Not all reactions behave the same way with energy. There are two fundamental categories:
+
+- **Exergonic reactions** release energy to the surroundings as they proceed.
+  - Products have less energy than the reactants.
+  - The reaction runs spontaneously once started.
+  - Example: ATP hydrolysis (breaking ATP into ADP + Pi).
+- **Endergonic reactions** absorb energy from the surroundings to proceed.
+  - Products have more energy than the reactants.
+  - The reaction requires an energy input to run.
+  - Example: Building a protein from amino acids.
+
+<Callout type="warning">
+Do not confuse exergonic with fast, or endergonic with slow. These terms refer to the direction of energy flow, not the speed of the reaction.
+</Callout>
+
+### Energy Coupling
+
+Cells cannot afford to waste the energy released by exergonic reactions. Instead, they use **energy coupling**.
+
+Energy coupling is the process by which the energy released from an exergonic reaction directly drives an endergonic reaction. ATP is the molecule that links these two types of reactions together in almost every cell.
+
+Here is how it works step by step:
+
+1. An exergonic reaction (e.g., glucose breakdown) releases energy.
+2. That energy is captured and stored by adding a phosphate group to ADP, making ATP.
+3. ATP then moves to wherever energy is needed in the cell.
+4. ATP is hydrolysed (broken down), releasing energy.
+5. That released energy drives an endergonic reaction (e.g., muscle contraction, protein synthesis).
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Energy Coupling in Cells",
+  "nodes": [
+    {"id": "n1", "label": "Exergonic Reaction", "category": "process", "description": "e.g. glucose oxidation — releases energy"},
+    {"id": "n2", "label": "ADP + Pi", "category": "metabolite", "description": "Low-energy form of the adenosine molecule"},
+    {"id": "n3", "label": "ATP", "category": "metabolite", "description": "High-energy molecule — energy stored in phosphate bond"},
+    {"id": "n4", "label": "Endergonic Reaction", "category": "process", "description": "e.g. protein synthesis, muscle contraction — requires energy"},
+    {"id": "n5", "label": "ADP + Pi released", "category": "metabolite", "description": "ATP hydrolysed — energy released for work"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n3", "relationship": "provides energy to form", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "phosphorylated to make", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "powers", "direction": "forward"},
+    {"from": "n3", "to": "n5", "relationship": "hydrolysed to produce", "direction": "forward"},
+    {"from": "n5", "to": "n2", "relationship": "recycled back to", "direction": "forward"}
+  ],
+  "annotations": []
+}} />
+
+## ATP: The Cell's Energy Currency
+
+ATP is described as the **energy currency** of the cell. Just as money can be used to pay for anything, ATP can power almost any cellular process.
+
+### The Structure of ATP
+
+ATP stands for **adenosine triphosphate**. It is a relatively small, soluble molecule found in every living cell.
+
+ATP is built from three components:
+
+1. **Adenine** — a nitrogen-containing base.
+2. **Ribose** — a 5-carbon sugar.
+3. **Three phosphate groups** — joined in a chain (α, β, γ).
+
+The bond between the second and third phosphate groups is described as a **high-energy bond**. Breaking this bond releases energy that the cell can immediately use.
+
+| Component | Type | Role |
+|---|---|---|
+| Adenine | Nitrogenous base | Part of the adenosine unit |
+| Ribose | Pentose sugar | Part of the adenosine unit |
+| Three phosphate groups | Inorganic phosphates | Store and release energy |
+
+### The ATP Cycle: Hydrolysis and Phosphorylation
+
+ATP does not store energy permanently. It is continuously broken down and rebuilt in a cycle.
+
+**ATP hydrolysis** (breaking ATP down):
+
+1. An enzyme called **ATPase** catalyses the reaction.
+2. The terminal (third) phosphate group is removed by adding water.
+3. ATP breaks down into **ADP** (adenosine diphosphate) and an inorganic phosphate group (Pi).
+4. Energy is released for cellular work.
+
+<BlockMath math="ATP + H_2O \rightarrow ADP + P_i + \text{energy}"  />
+
+**ATP synthesis** (rebuilding ATP):
+
+1. Energy from cellular respiration is used.
+2. A phosphate group is added back onto ADP. This is called **phosphorylation**.
+3. ATP is reformed, ready to be used again.
+
+<BlockMath math="ADP + P_i + \text{energy} \rightarrow ATP + H_2O"  />
+
+**Net summary of ATP cycle:**
+
+- ATP hydrolysis: releases ~30 kJ/mol of energy per mole of ATP broken down.
+- ATP synthesis: requires energy input (from respiration or photosynthesis).
+- One cell can recycle the same ATP molecule thousands of times per second.
+
+<Callout type="tip">
+Questions asking about the "immediate" energy source for cellular work always expect the answer ATP — not glucose. Glucose is the long-term fuel; ATP is the direct fuel. This distinction appeared as the basis for a question on the 2022 IMAT paper.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style)">
+**Which of the following correctly describes the hydrolysis of ATP?**
+
+A. ADP is broken down into AMP and a phosphate group, releasing energy.
+B. ATP is broken down into ADP and an inorganic phosphate group, releasing energy.
+C. ADP and Pi combine to form ATP, releasing energy.
+D. ATP is broken down into ADP and an inorganic phosphate group, absorbing energy.
+E. Glucose is converted into ATP by the addition of a phosphate group.
+
+**Step 1**: Identify what hydrolysis means. Hydrolysis = breaking a molecule using water. So we are breaking ATP down, not building it up. This eliminates option C.
+
+**Step 2**: When ATP is hydrolysed, the terminal phosphate group is removed. The products are ADP + Pi. This eliminates option A (which describes ADP → AMP, not ATP → ADP).
+
+**Step 3**: Hydrolysis of ATP releases energy — it is an exergonic reaction. This eliminates option D (which states energy is absorbed).
+
+**Step 4**: Option E confuses the substrate (glucose is broken down to make ATP; it is not directly converted into ATP). Eliminate E.
+
+**Answer: B** — ATP is broken down into ADP and an inorganic phosphate group, releasing energy.
+</Callout>
+
+## Redox Reactions in Living Organisms
+
+Redox reactions are the engine of bioenergetics. They transfer energy by moving electrons from one molecule to another.
+
+### Oxidation and Reduction (OIL RIG)
+
+A **redox reaction** always involves two simultaneous processes: one molecule loses electrons and another gains them.
+
+Use the mnemonic **OIL RIG** to remember:
+
+- **O**xidation **I**s **L**oss (of electrons)
+- **R**eduction **I**s **G**ain (of electrons)
+
+Key rules:
+
+- The molecule that **loses electrons** is **oxidised**.
+- The molecule that **gains electrons** is **reduced**.
+- The two processes always happen together — you cannot have one without the other.
+- In biology, the loss or gain of hydrogen atoms often represents the loss or gain of electrons.
+
+**Practical examples in biology:**
+
+| Process | What happens | Term |
+|---|---|---|
+| Glucose is broken down during respiration | Glucose loses hydrogen (electrons) | Glucose is **oxidised** |
+| NAD+ accepts hydrogen from glucose | NAD+ gains hydrogen (electrons) | NAD+ is **reduced** to NADH |
+| Oxygen accepts electrons at the end of respiration | Oxygen gains electrons and hydrogen | Oxygen is **reduced** |
+
+<Callout type="warning" title="Common Mistakes">
+- **Confusing oxidation and reduction**: Always apply OIL RIG. Losing electrons = oxidation. Gaining electrons = reduction.
+- **Forgetting that hydrogen transfer = electron transfer** in biological contexts. When glucose loses H, it is being oxidised.
+- **Thinking fermentation produces net ATP**: Fermentation's primary role is to regenerate NAD+ so glycolysis can continue. Fermentation itself does not produce additional ATP.
+- **Mixing up the locations of respiration stages**: Glycolysis occurs in the **cytoplasm**. The Krebs cycle occurs in the **mitochondrial matrix**. Oxidative phosphorylation occurs at the **inner mitochondrial membrane**.
+- **Incorrectly balancing respiration or photosynthesis equations**: Both use 6 molecules of CO₂ and 6 molecules of H₂O (on one side each). Check the numbers carefully.
+</Callout>
+
+### The Role of Electron Carriers (NAD+ and FAD)
+
+Electrons removed from glucose during respiration cannot float freely around the cell. They must be transported to where they are needed. **Electron carriers** do this job.
+
+The two key electron carriers in cellular respiration are:
+
+- **NAD+** (nicotinamide adenine dinucleotide)
+- **FAD** (flavin adenine dinucleotide)
+
+Both NAD+ and FAD are **coenzymes**. They work alongside enzymes but are not enzymes themselves.
+
+**How NAD+ works:**
+
+1. NAD+ starts in its oxidised form (it has no extra electrons yet).
+2. During glycolysis and the Krebs cycle, glucose is oxidised. Hydrogen atoms are released.
+3. NAD+ accepts two hydrogen atoms (2H⁺ + 2e⁻). It becomes **NADH**.
+4. NADH carries those electrons to the **electron transport chain** on the inner mitochondrial membrane.
+5. At the electron transport chain, NADH drops off its electrons. It is oxidised back to NAD+.
+6. NAD+ is then free to pick up more electrons from another reaction.
+
+**How FAD works:**
+
+1. FAD works in the same general way as NAD+.
+2. FAD is reduced to **FADH₂** when it picks up two hydrogen atoms.
+3. FADH₂ also donates its electrons to the electron transport chain.
+4. FAD carries slightly less energy per molecule than NADH.
+
+| Carrier | Oxidised form | Reduced form | Where reduced | Where oxidised |
+|---|---|---|---|---|
+| NAD+ | NAD+ | NADH | Glycolysis, Krebs cycle | Electron transport chain |
+| FAD | FAD | FADH₂ | Krebs cycle | Electron transport chain |
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Electron Carrier Flow: NAD+ and FAD",
+  "nodes": [
+    {"id": "n1", "label": "Glucose", "category": "metabolite", "description": "Starting fuel molecule — rich in electrons (hydrogen)"},
+    {"id": "n2", "label": "Glycolysis", "category": "process", "description": "Cytoplasm — glucose broken into 2 pyruvate"},
+    {"id": "n3", "label": "Krebs Cycle", "category": "process", "description": "Mitochondrial matrix — pyruvate fully oxidised"},
+    {"id": "n4", "label": "NAD+ / FAD", "category": "metabolite", "description": "Oxidised (empty) electron carriers"},
+    {"id": "n5", "label": "NADH / FADH₂", "category": "metabolite", "description": "Reduced (loaded) electron carriers"},
+    {"id": "n6", "label": "Electron Transport Chain", "category": "process", "description": "Inner mitochondrial membrane — electrons used to drive ATP synthesis"},
+    {"id": "n7", "label": "ATP + Water", "category": "metabolite", "description": "Final energy product of oxidative phosphorylation"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "enters", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "pyruvate passes to", "direction": "forward"},
+    {"from": "n4", "to": "n2", "relationship": "accepts electrons in", "direction": "forward"},
+    {"from": "n4", "to": "n3", "relationship": "accepts electrons in", "direction": "forward"},
+    {"from": "n2", "to": "n5", "relationship": "produces", "direction": "forward"},
+    {"from": "n3", "to": "n5", "relationship": "produces", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "delivers electrons to", "direction": "forward"},
+    {"from": "n6", "to": "n7", "relationship": "produces", "direction": "forward"},
+    {"from": "n6", "to": "n4", "relationship": "regenerates", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "location", "label": "Cytoplasm", "attachedTo": "n2"},
+    {"type": "location", "label": "Mitochondrial matrix", "attachedTo": "n3"},
+    {"type": "location", "label": "Inner mitochondrial membrane", "attachedTo": "n6"}
+  ]
+}} />
+
+**Net products summary (electron carrier perspective):**
+
+- Glycolysis (per glucose): 2 NADH produced
+- Pyruvate oxidation (per glucose): 2 NADH produced
+- Krebs cycle (per glucose): 6 NADH + 2 FADH₂ produced
+- All NADH and FADH₂ donate electrons to the electron transport chain
+
+<Callout type="tip">
+Bioenergetics accounts for approximately 17.7% of past IMAT papers. Questions frequently ask you to name the location of a specific stage (cytoplasm for glycolysis, mitochondrial matrix for Krebs cycle, inner mitochondrial membrane for oxidative phosphorylation) or identify what NAD+ becomes after accepting electrons. If you can answer "where does X happen?" and "what goes in and what comes out?", you will handle the majority of these questions correctly.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style)">
+**Which of the following statements about NAD+ is correct?**
+
+A. NAD+ is a protein enzyme that catalyses oxidation reactions in glycolysis.
+B. NAD+ is reduced to NADH when it loses electrons during the Krebs cycle.
+C. NAD+ is oxidised to NADH when it accepts hydrogen atoms during respiration.
+D. NADH donates its electrons to the electron transport chain, regenerating NAD+.
+E. NAD+ carries electrons from the electron transport chain to the Krebs cycle.
+
+**Step 1**: Eliminate A immediately. NAD+ is a coenzyme, not a protein enzyme. It does not catalyse reactions — it carries electrons.
+
+**Step 2**: Evaluate B. It says NAD+ is "reduced to NADH when it loses electrons." Apply OIL RIG: reduction = gain of electrons, not loss. This statement has the wrong term for the correct process. Eliminate B.
+
+**Step 3**: Evaluate C. It says NAD+ is "oxidised to NADH when it accepts hydrogen." Accepting hydrogen = gaining electrons = reduction, not oxidation. The process described is correct but the term is wrong. Eliminate C.
+
+**Step 4**: Evaluate D. NADH travels to the electron transport chain and donates its electrons there. This regenerates NAD+, which can go back and pick up more electrons. This is entirely correct.
+
+**Step 5**: Evaluate E. Electrons flow from NADH into the electron transport chain — not the other way around. Direction is reversed. Eliminate E.
+
+**Answer: D** — NADH donates its electrons to the electron transport chain, regenerating NAD+.
+</Callout>

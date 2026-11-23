@@ -1,0 +1,287 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Introduction to Organic Chemistry",
+  description: "Covers the fundamental concepts of organic chemistry, including types of formulas, isomerism, and the classification of hydrocarbons.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Organic Chemistry",
+};
+
+<Callout type="success" title="Key Definitions">
+- **Organic Chemistry**: The study of carbon-containing compounds and their reactions.
+- **Structural Isomers**: Compounds with the same molecular formula but different connectivity of atoms.
+- **Functional Group**: A specific atom or bond arrangement responsible for a molecule's characteristic reactions.
+- **Hydrocarbon**: An organic compound containing only carbon and hydrogen atoms.
+- **Hybridisation**: The mixing of atomic orbitals to form new orbitals of equal energy, which determines molecular geometry.
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- **Ethers do NOT contain a C=O bond.** An ether has the linkage C–O–C only. This is a recurring IMAT trap.
+- **Aldehyde vs. Ketone**: An aldehyde has a –CHO group at the end of a chain. A ketone has C=O between two carbon groups, never at a terminal position.
+- **Ester vs. Ether**: Esters contain –COO– (a C=O and a C–O–C). Ethers contain only –O– between two carbons. These are repeatedly confused in IMAT questions.
+- **Amides vs. Amines**: An amide has a nitrogen attached directly to a C=O. An amine has nitrogen bonded only to carbon/hydrogen — no carbonyl.
+- **Hydrogen bonding**: Only N–H, O–H, and F–H bonds allow hydrogen bonding. Ethers (C–O–C) accept but cannot donate H-bonds. Aldehydes and ketones CANNOT hydrogen bond with themselves.
+- **Skeletal formulas**: Every line-end and vertex represents a carbon atom. Add enough hydrogens to give carbon four bonds total.
+</Callout>
+
+## Bonding in Organic Compounds
+
+Carbon is unique. It forms four strong covalent bonds with itself and other elements. This versatility produces millions of distinct organic molecules.
+
+### Carbon Hybridisation
+
+**Hybridisation** determines the geometry around each carbon atom. IMAT questions on benzene, alkenes, and alkynes directly test this knowledge.
+
+| Carbon Type | Hybridisation | Geometry | Bond Angle | Example |
+|---|---|---|---|---|
+| Alkane C–C | sp³ | Tetrahedral | 109.5° | Methane, ethane |
+| Alkene C=C | sp² | Trigonal planar | 120° | Ethene |
+| Alkyne C≡C | sp | Linear | 180° | Ethyne |
+| Benzene ring | sp² | Planar (ring) | 120° | Benzene |
+
+### sp³ Hybridisation (Alkanes)
+
+1. One 2s orbital mixes with three 2p orbitals.
+2. This produces **four equivalent sp³ orbitals**.
+3. They point to the corners of a tetrahedron.
+4. Bond angle = **109.5°** — memorise this value exactly.
+
+### sp² Hybridisation (Alkenes and Benzene)
+
+1. One 2s orbital mixes with two 2p orbitals.
+2. This produces **three equivalent sp² orbitals** in one plane.
+3. One unhybridised 2p orbital remains, perpendicular to the plane.
+4. Bond angle = **120°**.
+5. The leftover 2p orbitals overlap sideways to form a **pi (π) bond**.
+
+### sp Hybridisation (Alkynes)
+
+1. One 2s orbital mixes with one 2p orbital.
+2. This produces **two equivalent sp orbitals** pointing in opposite directions.
+3. Bond angle = **180°** — a linear molecule.
+4. Two π bonds form from the two remaining unhybridised 2p orbitals.
+
+### Structure of Benzene
+
+**Benzene** (<InlineMath math="C_6H_6" />) is a planar ring of six carbon atoms. Each carbon is sp² hybridised. The six unhybridised 2p orbitals overlap above and below the ring plane, forming a **delocalised π electron system**. This makes benzene highly stable.
+
+<MermaidMdx chart={`flowchart LR
+  A["sp³ Carbon\nTetrahedral\n109.5°\nAlkane"] --> B["sp² Carbon\nTrigonal Planar\n120°\nAlkene / Benzene"]
+  B --> C["sp Carbon\nLinear\n180°\nAlkyne"]`} title="Carbon Hybridisation Summary" description="Progression of hybridisation states and geometries for organic carbon atoms" />
+
+<Callout type="tip">
+IMAT frequently asks: "What is the bond angle around a carbon in benzene?" The answer is **120°** because benzene carbons are **sp² hybridised** — identical to alkene carbons. If you see a flat ring structure, think sp² and 120° immediately.
+</Callout>
+
+## Formulae and Nomenclature
+
+IMAT questions present molecules in several formula types. You must read between them rapidly.
+
+### Types of Chemical Formula
+
+| Formula Type | What It Shows | Example (Butane) |
+|---|---|---|
+| **Molecular formula** | Total atoms of each element | <InlineMath math="C_4H_{10}" /> |
+| **Empirical formula** | Simplest whole-number ratio | <InlineMath math="C_2H_5" /> |
+| **Structural formula** | Bonding connectivity shown | CH₃CH₂CH₂CH₃ |
+| **Skeletal formula** | Zig-zag lines; C and H implicit | Line structure |
+| **Displayed formula** | Every bond drawn explicitly | Full Lewis structure |
+
+### Reading Skeletal Formulas (High IMAT Trap)
+
+Follow these steps every time:
+
+1. Identify every line-end and every vertex — each is one carbon.
+2. Count the bonds already shown at that carbon.
+3. Carbon always forms **four bonds total**. Add H atoms to fill the remaining bonds.
+4. Functional group atoms (O, N, Cl) are always drawn explicitly — never hidden.
+
+### Key Functional Groups (IMAT Identification List)
+
+IMAT asks you to identify functional groups in complex molecules like paracetamol. Know these structures exactly.
+
+| Functional Group | Structure | Example | Can H-bond? |
+|---|---|---|---|
+| **Alkene** | C=C | Ethene | No |
+| **Alcohol** | –OH | Ethanol | Yes (donor + acceptor) |
+| **Ether** | –O– (C–O–C) | Diethyl ether | Acceptor only |
+| **Aldehyde** | –CHO (terminal C=O) | Ethanal | Acceptor only |
+| **Ketone** | C=O (internal) | Propanone | Acceptor only |
+| **Carboxylic acid** | –COOH | Ethanoic acid | Yes (donor + acceptor) |
+| **Ester** | –COO– | Ethyl ethanoate | Acceptor only |
+| **Amine** | –NH₂ | Methylamine | Yes (donor + acceptor) |
+| **Amide** | –CONH₂ | Ethanamide | Yes (donor + acceptor) |
+| **Nitrile** | –C≡N | Ethanenitrile | No |
+
+### Aldehyde vs. Ketone — The IMAT Trap
+
+- An **aldehyde** always has the carbonyl (C=O) at the **end** of a carbon chain. It carries one H atom: –CHO.
+- A **ketone** always has the carbonyl (C=O) **between** two carbon groups. It never occupies a terminal position.
+
+<Callout type="warning" title="Common Mistakes">
+A molecule with the formula <InlineMath math="C_3H_6O" /> could be **propanal** (aldehyde) OR **propanone** (ketone). These are **functional group isomers** — same molecular formula, different functional groups. IMAT tests exactly this distinction.
+</Callout>
+
+## Isomerism
+
+**Isomers** share the same **molecular formula** but differ in structure or arrangement. IMAT regularly provides a molecular formula and asks which list members are valid isomers.
+
+### Structural Isomerism
+
+**Structural isomers** (also called constitutional isomers) have the same molecular formula but different connectivity of atoms. There are three IMAT-tested subtypes.
+
+<MermaidMdx chart={`flowchart TD
+  A["Same Molecular Formula"] --> B["Structural Isomerism"]
+  B --> C["Chain Isomerism\nDifferent carbon skeleton"]
+  B --> D["Positional Isomerism\nFunctional group at different position"]
+  B --> E["Functional Group Isomerism\nDifferent functional groups"]`} title="Types of Structural Isomerism" description="Classification of the three main types of structural isomerism tested in IMAT" />
+
+#### 1. Chain Isomerism
+
+The **carbon skeleton** differs. The functional group is the same type. Only the branching of the carbon chain changes.
+
+**Example** — <InlineMath math="C_4H_{10}" />:
+
+| Name | Structure | Carbon Skeleton |
+|---|---|---|
+| Butane | CH₃CH₂CH₂CH₃ | Straight chain |
+| 2-Methylpropane | (CH₃)₂CHCH₃ | Branched chain |
+
+#### 2. Positional Isomerism
+
+The carbon skeleton and functional group **type** stay the same. The functional group moves to a **different position** on the chain.
+
+**Example** — <InlineMath math="C_3H_7Br" />:
+
+| Name | Bromine Position |
+|---|---|
+| 1-Bromopropane | Carbon 1 |
+| 2-Bromopropane | Carbon 2 |
+
+#### 3. Functional Group Isomerism
+
+Different functional groups produce the same molecular formula. This is the most IMAT-tested subtype.
+
+**Common IMAT pairs to memorise:**
+
+| Molecular Formula | Functional Group Isomer A | Functional Group Isomer B |
+|---|---|---|
+| <InlineMath math="C_nH_{2n}O" /> | Aldehyde (–CHO) | Ketone (C=O internal) |
+| <InlineMath math="C_nH_{2n+2}O" /> | Alcohol (–OH) | Ether (–O–) |
+| <InlineMath math="C_nH_{2n}O_2" /> | Carboxylic acid (–COOH) | Ester (–COO–) |
+
+<Callout type="tip">
+For any IMAT isomerism question: **Step 1** — write the molecular formula of the given compound. **Step 2** — calculate the molecular formula of every answer choice. **Step 3** — eliminate any that do not match. Only then compare structures. This systematic method prevents time-wasting and double-counting errors.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT 2019-style)">
+**Question:** Which of the following is a structural isomer of pentan-1-ol (<InlineMath math="C_5H_{12}O" />)?
+
+A. Pentanal (<InlineMath math="C_5H_{10}O" />)
+B. Diethyl ether (<InlineMath math="C_4H_{10}O" />)
+C. 2-Methylbutan-1-ol (<InlineMath math="C_5H_{12}O" />)
+D. Pentanoic acid (<InlineMath math="C_5H_{10}O_2" />)
+E. Cyclopentanol (<InlineMath math="C_5H_{10}O" />)
+
+**Step 1:** Identify the molecular formula of pentan-1-ol.
+→ <InlineMath math="C_5H_{12}O" />
+
+**Step 2:** Check each option's molecular formula.
+- A: <InlineMath math="C_5H_{10}O" /> — does **not** match. Eliminate.
+- B: <InlineMath math="C_4H_{10}O" /> — does **not** match. Eliminate.
+- C: <InlineMath math="C_5H_{12}O" /> — **matches**. Different carbon skeleton (chain isomer). ✓
+- D: <InlineMath math="C_5H_{10}O_2" /> — does **not** match. Eliminate.
+- E: <InlineMath math="C_5H_{10}O" /> — does **not** match. Eliminate.
+
+**Answer: C**
+
+**Distractor Analysis:**
+- Option A traps students who forget pentan-1-ol has **no C=O bond** — pentanal does. Different formula.
+- Option B traps students who think "different functional group = isomer" without checking the formula first.
+- Option E is alicyclic — its formula has two fewer hydrogens due to ring closure.
+</Callout>
+
+## Hydrocarbons
+
+**Hydrocarbons** contain only carbon and hydrogen. They are classified by the type of C–C bond and the shape of the carbon chain.
+
+### Classification of Hydrocarbons
+
+<MermaidMdx chart={`flowchart TD
+  A["Hydrocarbons\nC and H only"] --> B["Aliphatic\nOpen chain"]
+  A --> C["Alicyclic\nRing structure, no benzene"]
+  A --> D["Aromatic\nContains benzene ring"]
+  B --> E["Alkanes\nC-C single bonds only"]
+  B --> F["Alkenes\nAt least one C=C"]
+  B --> G["Alkynes\nAt least one C≡C"]`} title="Classification of Hydrocarbons" description="IMAT-tested classification tree for hydrocarbon types" />
+
+### Aliphatic Hydrocarbons
+
+| Class | Defining Feature | General Formula | Hybridisation | Example |
+|---|---|---|---|---|
+| **Alkane** | C–C single bonds only | <InlineMath math="C_nH_{2n+2}" /> | sp³ | Methane (<InlineMath math="CH_4" />) |
+| **Alkene** | At least one C=C | <InlineMath math="C_nH_{2n}" /> | sp² at double bond | Ethene (<InlineMath math="C_2H_4" />) |
+| **Alkyne** | At least one C≡C | <InlineMath math="C_nH_{2n-2}" /> | sp at triple bond | Ethyne (<InlineMath math="C_2H_2" />) |
+
+**Critical point:** Use the general formula to quickly check whether a given formula belongs to the correct hydrocarbon class. IMAT uses this as a rapid elimination tool.
+
+### Alicyclic Hydrocarbons
+
+- Carbon atoms are joined in a **ring** structure.
+- There is no benzene ring present.
+- Ring closure removes two hydrogen atoms. **Cycloalkane** general formula: <InlineMath math="C_nH_{2n}" /> — identical to alkenes.
+
+<Callout type="warning" title="Common Mistakes">
+Cycloalkanes and alkenes share the general formula <InlineMath math="C_nH_{2n}" />. They are **functional group isomers** of each other. A cycloalkane has **no double bond** — all carbons are sp³. An alkene has a C=C double bond with sp² carbons. IMAT questions exploit this shared formula.
+</Callout>
+
+### Aromatic Hydrocarbons
+
+- Contain at least one **benzene ring**.
+- Benzene formula: <InlineMath math="C_6H_6" />.
+- All six carbons are **sp² hybridised** and the ring is **perfectly planar**.
+- Electron density is **delocalised** across all six carbons — not localised in alternating single and double bonds.
+
+<Callout type="tip">
+IMAT questions ask about benzene's bonding. Key facts to state: all C–C bonds are **equal length** (intermediate between single and double bonds), the ring is **planar**, all bond angles are **120°**, and all carbons are **sp²** hybridised. The delocalised π system makes benzene unusually stable — it resists addition reactions.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT 2022-style)">
+**Question:** A hydrocarbon has the molecular formula <InlineMath math="C_6H_{10}" />. Which statement about this compound is correct?
+
+A. It must be an alkane.
+B. It must contain a benzene ring.
+C. It could be a cycloalkane.
+D. It could contain a C≡C triple bond.
+E. It must be aromatic.
+
+**Step 1:** Identify which general formula class <InlineMath math="C_6H_{10}" /> belongs to.
+- Alkane: <InlineMath math="C_nH_{2n+2}" /> → <InlineMath math="C_6H_{14}" /> — does **not** match.
+- Alkene / Cycloalkane: <InlineMath math="C_nH_{2n}" /> → <InlineMath math="C_6H_{12}" /> — does **not** match.
+- Alkyne / Cycloalkene: <InlineMath math="C_nH_{2n-2}" /> → <InlineMath math="C_6H_{10}" /> — **matches**.
+
+**Step 2:** Evaluate each option.
+- A: Alkane would need <InlineMath math="C_6H_{14}" />. **Eliminate.**
+- B: Benzene is <InlineMath math="C_6H_6" />. Substituted aromatics vary. <InlineMath math="C_6H_{10}" /> does **not** require a benzene ring. **Eliminate.**
+- C: Cycloalkane is <InlineMath math="C_nH_{2n}" /> = <InlineMath math="C_6H_{12}" />. **Eliminate.**
+- D: Alkyne is <InlineMath math="C_nH_{2n-2}" /> = <InlineMath math="C_6H_{10}" />. **This matches.** A compound like hex-1-yne has this formula. ✓
+- E: No reason to conclude it must be aromatic. **Eliminate.**
+
+**Answer: D**
+
+**Distractor Analysis:**
+- Option B exploits the fact that students recognise <InlineMath math="C_6" /> and associate it with benzene. Benzene is <InlineMath math="C_6H_6" />, not <InlineMath math="C_6H_{10}" />.
+- Option C exploits the near-similarity of cycloalkane and alkyne general formulas — they differ by two hydrogens.
+</Callout>
+
+<Callout type="tip">
+**IMAT Mnemonic for General Formulas:**
+- **Alkane** → "Two more" → <InlineMath math="C_nH_{2n+2}" />
+- **Alkene / Cycloalkane** → "Even" → <InlineMath math="C_nH_{2n}" />
+- **Alkyne / Cycloalkene** → "Two less" → <InlineMath math="C_nH_{2n-2}" />
+
+Use the formula first, functional group second — every time.
+</Callout>

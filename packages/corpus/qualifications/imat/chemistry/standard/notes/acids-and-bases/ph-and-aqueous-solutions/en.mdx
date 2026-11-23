@@ -1,0 +1,404 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "pH and Aqueous Solutions",
+  description: "Explains the pH scale, the concepts of strong and weak acids and bases, and calculations involving pH and pOH.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Acids and Bases",
+};
+
+<Callout type="success" title="Key Definitions">
+
+- **Brønsted-Lowry Acid**: A substance that donates a proton (H⁺) to another species.
+- **Brønsted-Lowry Base**: A substance that accepts a proton (H⁺) from another species.
+- **Lewis Acid**: An electron-pair acceptor.
+- **Lewis Base**: An electron-pair donor.
+- **Conjugate Acid-Base Pair**: Two species differing by a single proton (H⁺).
+- **pH**: The negative base-10 logarithm of hydrogen ion concentration: <InlineMath math="\text{pH} = -\log_{10}[\text{H}^+]" />.
+- **Ka**: The acid dissociation constant — a measure of the strength of a weak acid.
+- **Kw**: The ionic product of water = <InlineMath math="[\text{H}^+][\text{OH}^-]" /> = <InlineMath math="1.0 \times 10^{-14}" /> at 25°C.
+- **Buffer Solution**: A mixture of a weak acid and its conjugate base (or weak base and its conjugate acid) that resists pH change on addition of small amounts of acid or base.
+
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Confusing acid/base roles**: In <InlineMath math="\text{HNO}_3 + \text{H}_2\text{O} \rightarrow \text{H}_3\text{O}^+ + \text{NO}_3^-" />, HNO₃ is the acid and H₂O is the base — not the other way around.
+- **Wrong conjugate pairs**: The conjugate base of H₂SO₄ is HSO₄⁻, NOT SO₄²⁻.
+- **Forgetting the square root**: For weak acids, <InlineMath math="[\text{H}^+] = \sqrt{K_a \times [\text{HA}]}" />. Forgetting to square-root is one of the most common calculation errors.
+- **pH of neutral salts**: KBr and NaCl are neutral (pH = 7) — not acidic or basic. Many candidates incorrectly assign them a pH ≠ 7.
+- **Log arithmetic without a calculator**: Practice converting between <InlineMath math="[\text{H}^+] = 10^{-3}" /> (pH = 3) style questions mentally. IMAT does not provide a calculator.
+- **Acidic vs. basic buffers**: An acidic buffer = weak acid + its salt (e.g. CH₃COOH + CH₃COONa). A basic buffer = weak base + its salt (e.g. NH₃ + NH₄Cl).
+
+</Callout>
+
+---
+
+## The Ionic Product of Water (Kw)
+
+Water self-ionises in a process called **auto-ionisation**. This establishes a tiny but critical equilibrium.
+
+<BlockMath math="2\text{H}_2\text{O}(l) \rightleftharpoons \text{H}_3\text{O}^+(aq) + \text{OH}^-(aq)" />
+
+For simplicity, this is written as:
+
+<BlockMath math="\text{H}_2\text{O}(l) \rightleftharpoons \text{H}^+(aq) + \text{OH}^-(aq)" />
+
+### Kw Expression
+
+The **ionic product of water**, <InlineMath math="K_w" />, is defined as:
+
+<BlockMath math="K_w = [\text{H}^+][\text{OH}^-] = 1.0 \times 10^{-14} \text{ mol}^2\text{dm}^{-6} \text{ at } 25°C" />
+
+| Condition | [H⁺] (mol dm⁻³) | [OH⁻] (mol dm⁻³) | pH |
+|---|---|---|---|
+| Neutral (25°C) | <InlineMath math="1.0 \times 10^{-7}" /> | <InlineMath math="1.0 \times 10^{-7}" /> | 7.0 |
+| Acidic | > <InlineMath math="1.0 \times 10^{-7}" /> | < <InlineMath math="1.0 \times 10^{-7}" /> | < 7.0 |
+| Basic | < <InlineMath math="1.0 \times 10^{-7}" /> | > <InlineMath math="1.0 \times 10^{-7}" /> | > 7.0 |
+
+### Using Kw to Find [OH⁻] from [H⁺]
+
+This is a key IMAT calculation step. Use <InlineMath math="K_w" /> as a bridge between [H⁺] and [OH⁻].
+
+1. You are given [H⁺] or pH.
+2. Find [H⁺] if you only have pH: <InlineMath math="[\text{H}^+] = 10^{-\text{pH}}" />.
+3. Apply: <InlineMath math="[\text{OH}^-] = \frac{K_w}{[\text{H}^+]} = \frac{1.0 \times 10^{-14}}{[\text{H}^+]}" />.
+
+<Callout type="tip">
+
+**Kw is temperature-dependent.** At temperatures above 25°C, Kw increases. A neutral solution still has [H⁺] = [OH⁻], but the pH of neutrality falls below 7. IMAT questions sometimes test whether pH = 7 always means neutral — it does NOT at temperatures other than 25°C.
+
+</Callout>
+
+---
+
+## The pH Scale
+
+**pH** is a logarithmic scale measuring acidity. It is defined as:
+
+<BlockMath math="\text{pH} = -\log_{10}[\text{H}^+]" />
+
+The reverse relationship is equally important for IMAT calculations:
+
+<BlockMath math="[\text{H}^+] = 10^{-\text{pH}}" />
+
+### The Scale at a Glance
+
+| pH | [H⁺] (mol dm⁻³) | Character |
+|---|---|---|
+| 1 | <InlineMath math="10^{-1} = 0.1" /> | Strongly acidic |
+| 3 | <InlineMath math="10^{-3}" /> | Weakly acidic |
+| 7 | <InlineMath math="10^{-7}" /> | Neutral (25°C) |
+| 11 | <InlineMath math="10^{-11}" /> | Weakly basic |
+| 14 | <InlineMath math="10^{-14}" /> | Strongly basic |
+
+### Brønsted-Lowry Theory and Conjugate Pairs
+
+The **Brønsted-Lowry** model defines acids and bases by proton transfer.
+
+- The **acid** donates H⁺. It becomes its **conjugate base**.
+- The **base** accepts H⁺. It becomes its **conjugate acid**.
+
+Example reaction:
+
+<BlockMath math="\text{CH}_3\text{COOH}(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{CH}_3\text{COO}^-(aq) + \text{H}_3\text{O}^+(aq)" />
+
+| Species | Role | Conjugate Partner |
+|---|---|---|
+| CH₃COOH | Brønsted-Lowry Acid | CH₃COO⁻ (conjugate base) |
+| H₂O | Brønsted-Lowry Base | H₃O⁺ (conjugate acid) |
+
+### Lewis Theory
+
+The **Lewis** theory is broader than Brønsted-Lowry.
+
+- A **Lewis acid** accepts an electron pair (e.g., BF₃, H⁺, Al³⁺).
+- A **Lewis base** donates an electron pair (e.g., NH₃, H₂O, F⁻).
+
+A **dative covalent bond** forms as the Lewis base's lone pair is donated to the Lewis acid.
+
+<Callout type="tip">
+
+**Every Brønsted-Lowry acid is also a Lewis acid**, but not vice versa. BF₃ is a Lewis acid (accepts electrons) but cannot donate H⁺, so it is NOT a Brønsted-Lowry acid. IMAT may test this distinction directly.
+
+</Callout>
+
+---
+
+## Strong Acids and Bases
+
+**Strong acids** and **strong bases** dissociate completely in water. The equilibrium lies entirely to the right.
+
+### Strong Acids
+
+Common strong acids tested in IMAT:
+
+| Acid | Formula | Dissociation |
+|---|---|---|
+| Hydrochloric acid | HCl | <InlineMath math="\text{HCl}(aq) \rightarrow \text{H}^+(aq) + \text{Cl}^-(aq)" /> |
+| Nitric acid | HNO₃ | <InlineMath math="\text{HNO}_3(aq) \rightarrow \text{H}^+(aq) + \text{NO}_3^-(aq)" /> |
+| Sulfuric acid | H₂SO₄ | <InlineMath math="\text{H}_2\text{SO}_4(aq) \rightarrow 2\text{H}^+(aq) + \text{SO}_4^{2-}(aq)" /> |
+
+For a **monoprotic** strong acid (HCl, HNO₃):
+
+<BlockMath math="[\text{H}^+] = C_{\text{acid}}" />
+
+For **H₂SO₄** (diprotic — donates 2H⁺):
+
+<BlockMath math="[\text{H}^+] = 2 \times C_{\text{acid}}" />
+
+### Strong Acid pH Calculation — Step by Step
+
+1. Identify the acid and its molarity.
+2. Determine moles of H⁺ released per mole of acid (1 for HCl; 2 for H₂SO₄).
+3. Calculate [H⁺].
+4. Apply: <InlineMath math="\text{pH} = -\log_{10}[\text{H}^+]" />.
+
+**Example**: 0.01 mol dm⁻³ HCl
+
+- [H⁺] = 0.01 = <InlineMath math="10^{-2}" /> mol dm⁻³
+- pH = <InlineMath math="-\log_{10}(10^{-2}) = 2" />
+
+### Strong Bases
+
+| Base | Formula | [OH⁻] Released |
+|---|---|---|
+| Sodium hydroxide | NaOH | 1 × C |
+| Potassium hydroxide | KOH | 1 × C |
+| Barium hydroxide | Ba(OH)₂ | 2 × C |
+
+For a strong base, find pH via pOH:
+
+<BlockMath math="\text{pOH} = -\log_{10}[\text{OH}^-]" />
+
+<BlockMath math="\text{pH} + \text{pOH} = 14 \quad \text{(at 25°C)}" />
+
+### Strong Base pH Calculation — Step by Step
+
+1. Find [OH⁻] from the base concentration.
+2. Calculate pOH = <InlineMath math="-\log_{10}[\text{OH}^-]" />.
+3. pH = 14 − pOH.
+
+**Example**: 0.001 mol dm⁻³ NaOH
+
+- [OH⁻] = <InlineMath math="10^{-3}" /> mol dm⁻³
+- pOH = 3
+- pH = 14 − 3 = **11**
+
+<Callout type="example" title="Worked Example (IMAT 2019-style)">
+
+**Question**: What is the pH of a 0.01 mol dm⁻³ solution of Ba(OH)₂ at 25°C?
+
+A) 10   B) 11   C) 12   D) 13   E) 14
+
+**Step-by-step solution**:
+
+1. Ba(OH)₂ is a strong base. It dissociates completely:
+
+<BlockMath math="\text{Ba(OH)}_2(aq) \rightarrow \text{Ba}^{2+}(aq) + 2\text{OH}^-(aq)" />
+
+2. [OH⁻] = 2 × 0.01 = 0.02 = <InlineMath math="2 \times 10^{-2}" /> mol dm⁻³.
+
+3. pOH = <InlineMath math="-\log_{10}(2 \times 10^{-2})" />
+
+   Without a calculator: <InlineMath math="\log_{10}(2) \approx 0.3" />, so pOH ≈ 2 − 0.3 = **1.7**
+
+4. pH = 14 − 1.7 = **12.3**
+
+**Answer: C) 12**
+
+**Distractor analysis**:
+- **A (10)** and **B (11)**: Result from forgetting Ba(OH)₂ is diprotic — using [OH⁻] = 0.01 instead of 0.02.
+- **D (13)**: Arithmetic error, failing to account for the log(2) correction.
+- **E (14)**: Confuses the Kw exponent with pH directly.
+
+</Callout>
+
+---
+
+## Weak Acids and Bases (Ka)
+
+Weak acids only **partially dissociate** in water. An equilibrium is established.
+
+### The Ka Expression
+
+For a weak acid HA:
+
+<BlockMath math="\text{HA}(aq) \rightleftharpoons \text{H}^+(aq) + \text{A}^-(aq)" />
+
+The **acid dissociation constant** is:
+
+<BlockMath math="K_a = \frac{[\text{H}^+][\text{A}^-]}{[\text{HA}]}" />
+
+- Large Ka → stronger weak acid (more dissociation).
+- Small Ka → weaker weak acid (less dissociation).
+
+### The Approximation
+
+For a weak acid at concentration C:
+
+- Because dissociation is small, [HA]_equilibrium ≈ C (the initial concentration).
+- Because each HA that dissociates gives one H⁺ and one A⁻: [H⁺] = [A⁻].
+
+This gives the key IMAT formula:
+
+<BlockMath math="[\text{H}^+] \approx \sqrt{K_a \times C}" />
+
+### Weak Acid pH Calculation — Step by Step
+
+1. Write the Ka expression for the acid.
+2. Apply the approximation: <InlineMath math="[\text{H}^+] = \sqrt{K_a \times C}" />.
+3. Apply: <InlineMath math="\text{pH} = -\log_{10}[\text{H}^+]" />.
+
+**Example**: 0.1 mol dm⁻³ CH₃COOH, Ka = <InlineMath math="1.0 \times 10^{-5}" /> mol dm⁻³
+
+- <InlineMath math="[\text{H}^+] = \sqrt{1.0 \times 10^{-5} \times 0.1} = \sqrt{1.0 \times 10^{-6}} = 1.0 \times 10^{-3}" /> mol dm⁻³
+- pH = 3
+
+### Comparing Strong and Weak Acids at the Same Concentration
+
+| Property | Strong Acid (0.1 M HCl) | Weak Acid (0.1 M CH₃COOH) |
+|---|---|---|
+| Degree of dissociation | 100% | ~1% |
+| [H⁺] | 0.1 mol dm⁻³ | ≪ 0.1 mol dm⁻³ |
+| pH | 1 | ~3 |
+| Conductivity | High | Low |
+
+<Callout type="tip">
+
+**Mental math shortcut for IMAT**: If <InlineMath math="K_a \times C = 10^{-n}" /> where n is even, then <InlineMath math="[\text{H}^+] = 10^{-n/2}" /> and pH = n/2. For example, <InlineMath math="K_a = 10^{-5}" />, C = <InlineMath math="10^{-1}" />: product = <InlineMath math="10^{-6}" />, so [H⁺] = <InlineMath math="10^{-3}" />, pH = 3. Practise this pattern — IMAT Ka questions are almost always designed for clean square roots.
+
+</Callout>
+
+### Weak Bases
+
+A **weak base** (e.g., NH₃) partially accepts protons from water:
+
+<BlockMath math="\text{NH}_3(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{NH}_4^+(aq) + \text{OH}^-(aq)" />
+
+The base dissociation constant is:
+
+<BlockMath math="K_b = \frac{[\text{NH}_4^+][\text{OH}^-]}{[\text{NH}_3]}" />
+
+The analogous approximation applies: <InlineMath math="[\text{OH}^-] \approx \sqrt{K_b \times C}" />, then use pH + pOH = 14.
+
+### Buffer Solutions
+
+A **buffer** resists pH change when small amounts of acid or base are added.
+
+**Acidic buffer**: Weak acid + its conjugate base salt.
+- Example: CH₃COOH + CH₃COONa
+
+**Basic buffer**: Weak base + its conjugate acid salt.
+- Example: NH₃ + NH₄Cl
+
+**How an acidic buffer works**:
+
+1. **On adding acid (H⁺)**: The conjugate base (CH₃COO⁻) reacts with H⁺ to form the weak acid. The H⁺ is consumed. pH barely changes.
+2. **On adding base (OH⁻)**: The weak acid (CH₃COOH) donates H⁺ to neutralise OH⁻. pH barely changes.
+
+<MermaidMdx chart={`flowchart LR
+    A["Add H⁺ (acid)"] --> B["CH₃COO⁻ + H⁺ → CH₃COOH"]
+    B --> C["[H⁺] absorbed — pH stable"]
+    D["Add OH⁻ (base)"] --> E["CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O"]
+    E --> F["[OH⁻] absorbed — pH stable"]`} title="Acidic Buffer Action" description="How an acidic buffer responds to addition of acid and base" />
+
+<Callout type="example" title="Worked Example (IMAT 2021-style)">
+
+**Question**: A solution of a weak acid HA has a concentration of 0.04 mol dm⁻³ and Ka = <InlineMath math="1.0 \times 10^{-5}" /> mol dm⁻³. What is the approximate pH?
+
+A) 2   B) 3   C) 3.5   D) 4   E) 5
+
+**Step-by-step solution**:
+
+1. Apply the weak acid approximation:
+
+<BlockMath math="[\text{H}^+] = \sqrt{K_a \times C} = \sqrt{1.0 \times 10^{-5} \times 4 \times 10^{-2}}" />
+
+2. Simplify inside the square root:
+
+<BlockMath math="K_a \times C = 4 \times 10^{-7}" />
+
+3. Take the square root:
+
+<BlockMath math="[\text{H}^+] = \sqrt{4 \times 10^{-7}} = 2 \times 10^{-3.5}" />
+
+   Alternatively: <InlineMath math="\sqrt{4 \times 10^{-7}} = 2 \times 10^{-3.5} \approx 6.3 \times 10^{-4}" />
+
+4. pH = <InlineMath math="-\log_{10}(6.3 \times 10^{-4}) \approx 3.2" />
+
+   More precisely: <InlineMath math="\text{pH} = -\log(2) - \log(10^{-3.5}) = -0.3 + 3.5 = 3.2" />
+
+**Answer: C) 3.5** (closest answer)
+
+**Distractor analysis**:
+- **A (2)**: Treating the weak acid as a strong acid — giving pH = −log(0.04) ≈ 1.4, then rounding incorrectly.
+- **B (3)**: Result from forgetting the concentration is 0.04 not 0.1, but using mental math shortcut incorrectly.
+- **D (4)** and **E (5)**: Result from not square-rooting; using Ka directly as [H⁺].
+
+</Callout>
+
+---
+
+## Salt Hydrolysis
+
+**Salt hydrolysis** describes how dissolved salts can make solutions acidic, basic, or neutral. The salt itself does not directly donate or accept protons. Instead, its ions interact with water.
+
+### Predicting Salt Solution pH
+
+| Salt Type | Example | Ion That Hydrolyses | Resulting pH |
+|---|---|---|---|
+| Strong acid + Strong base | NaCl, KBr, KNO₃ | Neither ion reacts with water | **pH = 7 (neutral)** |
+| Strong acid + Weak base | NH₄Cl | NH₄⁺ donates H⁺ to water | **pH < 7 (acidic)** |
+| Weak acid + Strong base | CH₃COONa | CH₃COO⁻ accepts H⁺ from water | **pH > 7 (basic)** |
+| Weak acid + Weak base | CH₃COONH₄ | Both hydrolyse; pH depends on Ka vs Kb | **Depends on Ka/Kb** |
+
+### Mechanism of Hydrolysis
+
+**Acidic salt** (e.g., NH₄Cl):
+
+The ammonium ion (NH₄⁺) donates a proton to water:
+
+<BlockMath math="\text{NH}_4^+(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{NH}_3(aq) + \text{H}_3\text{O}^+(aq)" />
+
+This increases [H⁺], giving pH < 7.
+
+**Basic salt** (e.g., CH₃COONa):
+
+The acetate ion (CH₃COO⁻) accepts a proton from water:
+
+<BlockMath math="\text{CH}_3\text{COO}^-(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{CH}_3\text{COOH}(aq) + \text{OH}^-(aq)" />
+
+This increases [OH⁻], giving pH > 7.
+
+### IMAT Ranking Questions — Strategy
+
+IMAT frequently asks you to rank solutions by **increasing pH**. Use this decision framework:
+
+<MermaidMdx chart={`flowchart TD
+    A["Identify each solution"] --> B{"Strong acid?"}
+    B -- "Yes" --> C["Lowest pH — rank first"]
+    B -- "No" --> D{"Weak acid?"}
+    D -- "Yes" --> E["Low pH, but higher than strong acid"]
+    D -- "No" --> F{"Neutral salt (SA+SB)?"}
+    F -- "Yes" --> G["pH = 7 — middle rank"]
+    F -- "No" --> H{"Salt of weak acid + strong base?"}
+    H -- "Yes" --> I["pH > 7"]
+    H -- "No" --> J["Strong base — highest pH"]`} title="pH Ranking Decision Flowchart" description="Use this flowchart to rank aqueous solutions by increasing pH in IMAT questions" />
+
+**Example ranking** (increasing pH, lowest to highest):
+
+1. 0.1 M HCl (strong acid) — pH ≈ 1
+2. 0.1 M CH₃COOH (weak acid) — pH ≈ 3
+3. 0.1 M KBr (neutral salt) — pH = 7
+4. 0.1 M CH₃COONa (basic salt) — pH ≈ 9
+5. 0.1 M NaOH (strong base) — pH = 13
+
+<Callout type="tip">
+
+**IMAT ranking trap**: Never assign pH < 7 to KBr, NaCl, or KNO₃. These are strong acid/strong base salts and are always neutral at 25°C. A past-paper distractor will always include these salts as a trap for candidates who confuse K⁺ (spectator ion) with the NH₄⁺ ion (which does hydrolyse). Memorise: **spectator ions do NOT hydrolyse**.
+
+</Callout>

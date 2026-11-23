@@ -1,0 +1,272 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Solutions and Concentration",
+  description: "Focuses on aqueous solutions, solubility, and the different ways to express concentration, including molarity and dilution calculations.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Chemical Reactions & Stoichiometry",
+};
+
+<Callout type="success" title="Key Definitions">
+
+- **Solution**: A homogeneous mixture of a **solute** dissolved in a **solvent**.
+- **Molarity (M)**: Moles of solute per litre of solution. Units: <InlineMath math="\text{mol dm}^{-3}" /> or mol/L.
+- **Dilution**: Decreasing concentration by adding more solvent. Moles of solute do **not** change.
+- **Dissociation**: The separation of an ionic compound into its constituent ions upon dissolving.
+- **Mole**: The amount of substance containing exactly <InlineMath math="6.02 \times 10^{23}" /> entities.
+
+</Callout>
+
+---
+
+## Aqueous Solutions
+
+An **aqueous solution** forms when a solute dissolves in water. Water is the **solvent**; the dissolved substance is the **solute**.
+
+Water is a polar solvent. It stabilises ions through **ion-dipole interactions**. This is why ionic compounds dissociate readily in water.
+
+### Key Vocabulary
+
+| Term | Definition |
+|---|---|
+| **Solute** | The substance being dissolved |
+| **Solvent** | The substance doing the dissolving (water in aqueous systems) |
+| **Solution** | The homogeneous mixture formed |
+| **Aqueous (aq)** | State symbol indicating dissolved in water |
+
+### Dissociation of Ionic Compounds
+
+When an ionic solid dissolves, it separates into free ions. Each ion is surrounded by water molecules — this is called **hydration**.
+
+Example: sodium sulfate dissolving in water:
+
+<BlockMath math="Na_2SO_4(s) \rightarrow 2Na^+(aq) + SO_4^{2-}(aq)" />
+
+**The stoichiometric ratio matters.** One formula unit of <InlineMath math="Na_2SO_4" /> produces **two** <InlineMath math="Na^+" /> ions and **one** <InlineMath math="SO_4^{2-}" /> ion.
+
+<MermaidMdx chart={`flowchart LR
+  A["Na₂SO₄(s)\nIonic solid"] -->|"Dissolves in H₂O"| B["Na⁺(aq)\n×2 per formula unit"]
+  A -->|"Dissolves in H₂O"| C["SO₄²⁻(aq)\n×1 per formula unit"]`} title="Dissociation of Na₂SO₄ in Water" description="One formula unit of Na₂SO₄ produces two Na⁺ ions and one SO₄²⁻ ion in aqueous solution." />
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Never** assume a 1:1 ratio between formula units and each ion type. Always check the subscript in the formula.
+- <InlineMath math="Na_2SO_4" /> gives **[Na⁺] = 2 × [Na₂SO₄]**, NOT 1×. This is a very common IMAT trap.
+- Strong electrolytes dissociate **completely**. Weak electrolytes only partially dissociate.
+
+</Callout>
+
+---
+
+## Molarity (Molar Concentration)
+
+**Molarity** is the standard unit of concentration used in IMAT calculations.
+
+<BlockMath math="M = \frac{n}{V}" />
+
+Where:
+- <InlineMath math="M" /> = molarity (<InlineMath math="\text{mol dm}^{-3}" />)
+- <InlineMath math="n" /> = moles of solute (mol)
+- <InlineMath math="V" /> = volume of solution in **litres** (L or dm³)
+
+### The Three Rearrangements
+
+Always identify which variable you are solving for:
+
+| Find | Formula | Watch Out |
+|---|---|---|
+| Molarity (M) | <InlineMath math="M = n / V" /> | V must be in **litres** |
+| Moles (n) | <InlineMath math="n = M \times V" /> | Convert mL → L first |
+| Volume (V) | <InlineMath math="V = n / M" /> | Answer in L; multiply ×1000 for mL |
+
+### Converting Volume Units
+
+This is the **most common arithmetic error** in IMAT concentration questions.
+
+<BlockMath math="V(\text{L}) = \frac{V(\text{mL})}{1000}" />
+
+- 250 mL → 0.250 L
+- 500 mL → 0.500 L
+- 100 mL → 0.100 L
+
+### Step-by-Step: Finding Molarity from Mass
+
+1. Write down the mass of solute given (in grams).
+2. Find the molar mass of the solute (g/mol).
+3. Calculate moles: <InlineMath math="n = \text{mass} / M_r" />
+4. Convert volume to litres.
+5. Apply <InlineMath math="M = n / V" />.
+
+<Callout type="example" title="Worked Example (IMAT-Style)">
+
+**Question:** 5.85 g of NaCl is dissolved in water to make 500 mL of solution. What is the molarity of the solution?
+
+A) 0.1 mol/L  
+B) 0.2 mol/L  
+C) 1.0 mol/L  
+D) 2.0 mol/L  
+E) 0.4 mol/L
+
+**Step 1:** Find molar mass of NaCl.
+<InlineMath math="M_r(\text{NaCl}) = 23 + 35.5 = 58.5 \text{ g/mol}" />
+
+**Step 2:** Calculate moles of NaCl.
+<BlockMath math="n = \frac{5.85}{58.5} = 0.100 \text{ mol}" />
+
+**Step 3:** Convert volume.
+<InlineMath math="500 \text{ mL} = 0.500 \text{ L}" />
+
+**Step 4:** Calculate molarity.
+<BlockMath math="M = \frac{0.100}{0.500} = 0.200 \text{ mol dm}^{-3}" />
+
+**Answer: B) 0.2 mol/L**
+
+**Distractor Analysis:**
+- **A (0.1):** Error from using 1 L instead of 0.500 L.
+- **C (1.0):** Error from using 100 mL (0.1 L) instead of 500 mL.
+- **D (2.0):** moles doubled by incorrectly using 58.5/2 as molar mass.
+
+</Callout>
+
+<Callout type="tip">
+
+**IMAT Examiner Tip:** The volume unit trap (mL vs L) appears in nearly every dilution and molarity calculation on past IMAT papers. Before substituting into any formula, **always write V = ___ L** explicitly. This single habit eliminates the most common error type in this section.
+
+</Callout>
+
+---
+
+## Dilution Calculations
+
+**Dilution** means adding more solvent to reduce concentration. The amount of solute (moles) stays constant.
+
+Since <InlineMath math="n = M \times V" />, and moles don't change:
+
+<BlockMath math="M_1 V_1 = M_2 V_2" />
+
+Where:
+- <InlineMath math="M_1, V_1" /> = initial (concentrated) molarity and volume
+- <InlineMath math="M_2, V_2" /> = final (dilute) molarity and volume
+
+### Step-by-Step: Dilution Problems
+
+1. Identify which two values are given and which is unknown.
+2. Ensure **both volumes are in the same unit** (preferably litres).
+3. Rearrange <InlineMath math="M_1 V_1 = M_2 V_2" /> for the unknown.
+4. Substitute and solve.
+5. Check: the final molarity must be **lower** than the initial molarity.
+
+### Common Dilution Rearrangements
+
+| Find | Rearranged Formula |
+|---|---|
+| <InlineMath math="M_2" /> | <InlineMath math="M_2 = M_1 V_1 / V_2" /> |
+| <InlineMath math="V_2" /> (final total volume) | <InlineMath math="V_2 = M_1 V_1 / M_2" /> |
+| <InlineMath math="V_1" /> (volume of stock to take) | <InlineMath math="V_1 = M_2 V_2 / M_1" /> |
+
+<Callout type="warning" title="Common Mistakes">
+
+- <InlineMath math="V_2" /> is the **total final volume**, not the volume of solvent **added**. If you need volume of solvent added, calculate <InlineMath math="V_2 - V_1" />.
+- Both volumes must be in the **same unit** before substituting. You do NOT need to convert to litres — but they must match each other (both in mL or both in L).
+- Confusing "volume of stock solution taken" (<InlineMath math="V_1" />) with "volume of water added" (<InlineMath math="V_2 - V_1" />) is a classic IMAT distractor.
+
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-Style)">
+
+**Question:** A student takes 25.0 mL of a 4.00 mol/L HCl solution and dilutes it to a total volume of 200 mL. What is the final concentration of HCl?
+
+A) 0.125 mol/L  
+B) 0.500 mol/L  
+C) 0.320 mol/L  
+D) 32.0 mol/L  
+E) 3.50 mol/L
+
+**Step 1:** Write down knowns.
+<InlineMath math="M_1 = 4.00 \text{ mol/L},\quad V_1 = 25.0 \text{ mL},\quad V_2 = 200 \text{ mL}" />
+
+**Step 2:** Units match (both mL), so substitute directly.
+<BlockMath math="M_2 = \frac{M_1 V_1}{V_2} = \frac{4.00 \times 25.0}{200} = \frac{100}{200} = 0.500 \text{ mol/L}" />
+
+**Answer: B) 0.500 mol/L**
+
+**Distractor Analysis:**
+- **A (0.125):** Used <InlineMath math="V_2 = 800" /> mL (multiplied by 4 instead of the correct ratio).
+- **C (0.320):** Error from subtracting volumes: <InlineMath math="200 - 25 = 175" /> mL used as denominator.
+- **D (32.0):** Inverted the formula: divided <InlineMath math="V_2" /> by <InlineMath math="V_1" /> instead of the reverse.
+
+</Callout>
+
+<Callout type="tip">
+
+**IMAT Examiner Tip:** Past IMAT papers frequently ask for the volume of a **stock solution** needed to prepare a dilute solution of specific concentration and volume. Always use <InlineMath math="V_1 = M_2 V_2 / M_1" /> and check that <InlineMath math="V_1 < V_2" />. If your answer gives <InlineMath math="V_1 > V_2" />, you have made an error.
+
+</Callout>
+
+---
+
+## Moles of Ions in Solution
+
+When an ionic compound dissolves, each ion has its own concentration. You must use the **dissociation equation** to find ion concentrations.
+
+### General Method
+
+1. Write the balanced dissociation equation with state symbols.
+2. Identify the **stoichiometric coefficient** of the ion of interest.
+3. Multiply the compound's molarity by that coefficient.
+
+<BlockMath math="[\text{ion}] = \text{coefficient} \times [\text{compound}]" />
+
+### Common Ionic Compounds: Dissociation Table
+
+| Compound | Dissociation Equation | <InlineMath math="[\text{cation}]" /> | <InlineMath math="[\text{anion}]" /> |
+|---|---|---|---|
+| NaCl | <InlineMath math="NaCl \rightarrow Na^+ + Cl^-" /> | <InlineMath math="1 \times M" /> | <InlineMath math="1 \times M" /> |
+| <InlineMath math="Na_2SO_4" /> | <InlineMath math="Na_2SO_4 \rightarrow 2Na^+ + SO_4^{2-}" /> | <InlineMath math="2 \times M" /> | <InlineMath math="1 \times M" /> |
+| <InlineMath math="CaCl_2" /> | <InlineMath math="CaCl_2 \rightarrow Ca^{2+} + 2Cl^-" /> | <InlineMath math="1 \times M" /> | <InlineMath math="2 \times M" /> |
+| <InlineMath math="AlCl_3" /> | <InlineMath math="AlCl_3 \rightarrow Al^{3+} + 3Cl^-" /> | <InlineMath math="1 \times M" /> | <InlineMath math="3 \times M" /> |
+| <InlineMath math="MgSO_4" /> | <InlineMath math="MgSO_4 \rightarrow Mg^{2+} + SO_4^{2-}" /> | <InlineMath math="1 \times M" /> | <InlineMath math="1 \times M" /> |
+
+### Worked Example: Ion Concentration
+
+For a **1.2 mol/L** solution of <InlineMath math="Na_2SO_4(aq)" />:
+
+<BlockMath math="Na_2SO_4(s) \rightarrow 2Na^+(aq) + SO_4^{2-}(aq)" />
+
+- <InlineMath math="[Na^+] = 2 \times 1.2 = 2.4 \text{ mol dm}^{-3}" />
+- <InlineMath math="[SO_4^{2-}] = 1 \times 1.2 = 1.2 \text{ mol dm}^{-3}" />
+
+### Calculating Moles of a Specific Ion
+
+To find **moles** of a specific ion in a given volume:
+
+1. Find ion concentration using the coefficient method above.
+2. Apply <InlineMath math="n = M \times V" /> (with V in litres).
+
+**Example:** Moles of <InlineMath math="Na^+" /> in 250 mL of 1.2 mol/L <InlineMath math="Na_2SO_4" />:
+
+<BlockMath math="n(Na^+) = 2.4 \times 0.250 = 0.600 \text{ mol}" />
+
+<MermaidMdx chart={`flowchart TD
+  A["Ionic Compound\n e.g. Na₂SO₄ at concentration M"] --> B["Write balanced\n dissociation equation"]
+  B --> C["Identify stoichiometric\n coefficient of target ion"]
+  C --> D["Ion concentration =\n coefficient × M"]
+  D --> E["Moles of ion =\n Ion concentration × V(L)"]`} title="Ion Concentration Calculation Flowchart" description="Step-by-step process for calculating the moles of a specific ion in solution from the compound molarity." />
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Forgetting the coefficient**: Saying <InlineMath math="[Na^+] = 1.2" /> mol/L in a 1.2 mol/L <InlineMath math="Na_2SO_4" /> solution is the **single most common error** in this section on IMAT past papers. The correct answer is 2.4 mol/L.
+- **Using mL instead of L** when calculating moles with <InlineMath math="n = M \times V" />. Always divide mL by 1000 before multiplying.
+- Confusing the **number of ions per formula unit** with the **charge** on the ion. These are different things: <InlineMath math="CaCl_2" /> gives 2 chloride ions per formula unit, regardless of the −1 charge on each.
+- In percentage yield: **never** divide theoretical yield by actual yield. The formula is <InlineMath math="\% \text{ yield} = (\text{actual} / \text{theoretical}) \times 100" />.
+
+</Callout>
+
+<Callout type="tip">
+
+**IMAT Examiner Tip — Ion Questions:** IMAT regularly gives a salt formula like <InlineMath math="Al_2(SO_4)_3" /> and asks for the concentration of a specific ion. Write the dissociation equation **first**, always. For <InlineMath math="Al_2(SO_4)_3 \rightarrow 2Al^{3+} + 3SO_4^{2-}" />, a 0.5 mol/L solution gives <InlineMath math="[Al^{3+}] = 1.0" /> mol/L and <InlineMath math="[SO_4^{2-}] = 1.5" /> mol/L. The subscript in the formula **is** the coefficient in the dissociation equation.
+
+</Callout>

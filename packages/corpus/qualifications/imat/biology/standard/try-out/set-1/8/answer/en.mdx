@@ -1,0 +1,30 @@
+export const metadata = { title: "Solution to Question 17", authors: [{ name: "SME Clone" }], date: "03/21/2026" };
+
+
+
+Colour blindness is an X-linked recessive disorder. Let's denote the allele for normal vision as <InlineMath math="X^R"  /> (dominant) and the allele for colour blindness as <InlineMath math="X^r"  /> (recessive).
+
+For a daughter to be colour-blind, she must have the genotype <InlineMath math="X^rX^r"  />. This means she must inherit one <InlineMath math="X^r"  /> allele from her mother and one <InlineMath math="X^r"  /> allele from her father.
+
+This has a critical implication: **the father must have a colour-blindness allele (<InlineMath math="X^r"  />) to pass on to his daughter.** A father's genotype is XY, so he must have the genotype <InlineMath math="X^rY"  /> (i.e., be colour-blind himself) to have a colour-blind daughter.
+
+Let's analyze each family:
+
+*   **Family 1:**
+    *   Mother: <InlineMath math="X^RX^r"  /> (carrier)
+    *   Father: <InlineMath math="X^RY"  /> (normal vision)
+    *   The father can only pass his <InlineMath math="X^R"  /> allele to a daughter. Therefore, a colour-blind daughter (<InlineMath math="X^rX^r"  />) is **impossible**.
+
+*   **Family 2:**
+    *   Mother: <InlineMath math="X^rX^r"  /> (colour-blind)
+    *   Father: <InlineMath math="X^RY"  /> (normal vision)
+    *   Similar to family 1, the father can only pass on <InlineMath math="X^R"  />. A colour-blind daughter is **impossible**. (All daughters would be carriers, <InlineMath math="X^RX^r"  />).
+
+*   **Family 3:**
+    *   Mother: <InlineMath math="X^RX^r"  /> (carrier)
+    *   Father: <InlineMath math="X^rY"  /> (colour-blind)
+    *   The mother has a 50% chance of passing on the <InlineMath math="X^r"  /> allele.
+    *   The father will always pass his <InlineMath math="X^r"  /> allele to any daughter.
+    *   Therefore, there is a 50% chance that a daughter from this couple will have the genotype <InlineMath math="X^rX^r"  /> and be colour-blind. A colour-blind daughter is **possible**.
+
+Only family 3 can have a colour-blind daughter.

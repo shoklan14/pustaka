@@ -1,0 +1,278 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Atomic Structure",
+  description: "Examines the composition of atoms in terms of protons, neutrons, and electrons, including atomic and mass numbers, isotopes, and electron configurations.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Fundamentals of Chemistry",
+};
+
+Atomic structure forms the foundation of all chemistry on the IMAT. Every question on periodicity, bonding, and reactivity traces back to this topic.
+
+<Callout type="success" title="Key Definitions">
+- **Atomic Number (Z)**: The number of protons in the nucleus; uniquely identifies an element.
+- **Mass Number (A)**: Total number of protons + neutrons in the nucleus.
+- **Isotope**: Atoms of the same element with the same Z but a different number of neutrons (different A).
+- **Relative Atomic Mass (Ar)**: The weighted average mass of all naturally occurring isotopes of an element, relative to 1/12th the mass of a carbon-12 atom.
+- **First Ionisation Energy**: Minimum energy to remove one mole of electrons from one mole of gaseous atoms, forming one mole of gaseous 1+ ions.
+- **Electronegativity**: The ability of an atom to attract bonding electrons in a covalent bond toward itself.
+- **Hydrogen Bond**: A strong dipole-dipole attraction between H (bonded to N, O, or F) and a lone pair on another N, O, or F atom.
+</Callout>
+
+---
+
+## Fundamental Particles
+
+All atoms contain three **subatomic particles**. They differ in charge, mass, and location.
+
+| Particle | Relative Charge | Relative Mass | Location |
+|---|---|---|---|
+| Proton | +1 | 1 | Nucleus |
+| Neutron | 0 | 1 | Nucleus |
+| Electron | −1 | ~1/1836 (≈ 0) | Shells around nucleus |
+
+Protons and neutrons are bound together in the dense central **nucleus**. Electrons occupy **energy shells** (also called energy levels) around the nucleus.
+
+The mass of an electron is negligible. It does **not** contribute to the mass number.
+
+<Callout type="warning" title="Common Mistakes">
+- Do NOT include electrons when calculating mass number. Only protons and neutrons count.
+- Do NOT confuse **mass number** (a whole integer count of nucleons) with **relative atomic mass** (a decimal weighted average).
+- When calculating electrons in an **ion**, always adjust for the charge: a 2+ ion has **lost** 2 electrons; a 3− ion has **gained** 3 electrons.
+- The Aufbau order requires 4s to fill **before** 3d. Many candidates incorrectly write 3d before 4s.
+- Lone pairs in VSEPR repel **more strongly** than bonding pairs. Forgetting this leads to wrong bond angles.
+- A molecule with polar bonds is **not always polar** overall — check for symmetry (e.g., <InlineMath math="CCl_4" /> is non-polar despite four polar C–Cl bonds).
+</Callout>
+
+---
+
+## Atomic & Mass Numbers
+
+The **atomic number (Z)** is the number of protons in an atom's nucleus. It defines the element.
+
+The **mass number (A)** is the total count of protons and neutrons (collectively called **nucleons**).
+
+<BlockMath math="A = Z + N" />
+
+where N = number of neutrons.
+
+An atom is represented in standard notation as:
+
+<BlockMath math="{}^{A}_{Z}\text{X}" />
+
+For example, sodium is written as <InlineMath math="{}^{23}_{11}\text{Na}" />.
+
+### Calculating Subatomic Particles
+
+Follow these four steps for any atom or ion:
+
+1. Read Z from the periodic table (= number of protons).
+2. Calculate neutrons: <InlineMath math="N = A - Z" />.
+3. For a **neutral atom**: electrons = Z.
+4. For an **ion**: electrons = Z − (charge).
+
+### Ions: Gaining and Losing Electrons
+
+- A **cation** (positive ion) has **lost** electrons. e.g., <InlineMath math="Na^+" /> has 11 − 1 = 10 electrons.
+- An **anion** (negative ion) has **gained** electrons. e.g., <InlineMath math="Cl^-" /> has 17 + 1 = 18 electrons.
+
+The general formula for electrons in an ion is:
+
+<BlockMath math="\text{Electrons} = Z - \text{ionic charge}" />
+
+Note: treat the charge as a signed integer (e.g., for a 2− ion, charge = −2, so electrons = Z − (−2) = Z + 2).
+
+<Callout type="example" title="Worked Example (IMAT 2019 Style)">
+**Question:** How many electrons does a <InlineMath math="{}^{56}_{26}Fe^{3+}" /> ion contain?
+
+**Options:** A) 23  B) 26  C) 29  D) 56  E) 53
+
+**Step-by-step solution:**
+
+1. Identify Z: Iron has Z = 26, so 26 protons.
+2. The ion has a 3+ charge, meaning it has **lost 3 electrons**.
+3. Electrons = Z − charge = 26 − 3 = **23**.
+
+**Answer: A) 23**
+
+**Distractor analysis:**
+- Option B (26) — incorrectly uses proton number without adjusting for charge.
+- Option C (29) — incorrectly adds 3 instead of subtracting (treats 3+ as if electrons were gained).
+- Option D (56) — confuses mass number for electron count.
+</Callout>
+
+---
+
+## Isotopes & Relative Atomic Mass
+
+**Isotopes** are atoms of the same element that have the same atomic number (Z) but a different mass number (A). They differ only in the number of **neutrons**.
+
+| Property | Same or Different in Isotopes? |
+|---|---|
+| Number of protons (Z) | **Same** |
+| Number of neutrons (N) | **Different** |
+| Number of electrons | **Same** (in neutral atoms) |
+| Chemical properties | **Same** (identical electron config) |
+| Physical properties | **Different** (different mass) |
+
+Isotopes have **identical chemical behaviour** because chemical reactions depend on electron configuration, not neutron count.
+
+### Calculating Relative Atomic Mass
+
+The **relative atomic mass (Ar)** is the weighted average of all isotope masses. Use this formula:
+
+<BlockMath math="A_r = \sum \left( \frac{\% \text{ abundance}}{100} \times \text{isotope mass} \right)" />
+
+### Worked Calculation: Chlorine
+
+Chlorine has two main isotopes: <InlineMath math="{}^{35}Cl" /> (75%) and <InlineMath math="{}^{37}Cl" /> (25%).
+
+<BlockMath math="A_r = \left(\frac{75}{100} \times 35\right) + \left(\frac{25}{100} \times 37\right) = 26.25 + 9.25 = 35.5" />
+
+This matches the periodic table value of 35.5 for chlorine.
+
+<Callout type="tip">
+IMAT questions often give you isotope abundances and ask you to calculate Ar, or give you Ar and two isotopes and ask you to find the abundance. For the reverse calculation, let the abundance of one isotope = x, and the other = (1 − x). Set up one equation and solve for x. This trick solves the question in under 60 seconds.
+</Callout>
+
+---
+
+## Electron Configuration
+
+Electrons occupy **shells** (energy levels) around the nucleus. Shells are divided into **subshells** (s, p, d, f). Subshells contain individual **orbitals**, each holding a maximum of 2 electrons.
+
+| Subshell | Number of Orbitals | Maximum Electrons |
+|---|---|---|
+| s | 1 | 2 |
+| p | 3 | 6 |
+| d | 5 | 10 |
+| f | 7 | 14 |
+
+### Principles of Electron Filling
+
+Three rules govern how electrons fill orbitals. All three must be applied simultaneously.
+
+**1. Aufbau Principle**
+Electrons fill the **lowest available energy subshell** first.
+
+The correct filling order is:
+
+<BlockMath math="1s \rightarrow 2s \rightarrow 2p \rightarrow 3s \rightarrow 3p \rightarrow 4s \rightarrow 3d \rightarrow 4p \rightarrow 5s \rightarrow 4d..." />
+
+Note the critical crossover: **4s fills before 3d**. This is tested repeatedly on IMAT.
+
+**2. Pauli Exclusion Principle**
+Each orbital holds a **maximum of two electrons**. These two electrons must have **opposite spins** (represented as ↑↓).
+
+**3. Hund's Rule of Maximum Multiplicity**
+When filling orbitals of the same subshell (e.g., three p-orbitals), electrons occupy **separate orbitals with parallel spins** before any pairing occurs.
+
+For example, carbon (Z = 6) has configuration <InlineMath math="1s^2 2s^2 2p^2" />. The two 2p electrons occupy **two separate** 2p orbitals, not one orbital paired.
+
+<MermaidMdx chart={`flowchart LR
+  A["1s (fill first)"] --> B["2s"]
+  B --> C["2p"]
+  C --> D["3s"]
+  D --> E["3p"]
+  E --> F["4s (fills BEFORE 3d)"]
+  F --> G["3d"]
+  G --> H["4p"]`} title="Aufbau Filling Order" description="The order in which subshells are filled with electrons, showing the key 4s before 3d crossover." />
+
+<Callout type="tip">
+Use this mnemonic for the Aufbau order: **"1s 2s 2p 3s 3p — then 4s jumps ahead of 3d."** The IMAT has repeatedly tested whether students place 4s before or after 3d. It always fills **before** 3d but empties **before** 3d when forming transition metal cations.
+</Callout>
+
+### Representing Electron Configurations
+
+There are two accepted ways to write electron configurations.
+
+**Full notation:** List every subshell explicitly.
+
+For sodium (Z = 11):
+
+<BlockMath math="1s^2\ 2s^2\ 2p^6\ 3s^1" />
+
+**Shorthand (noble gas) notation:** Replace the inner electron core with the symbol of the preceding noble gas in square brackets.
+
+For sodium (Z = 11), the preceding noble gas is neon [Ne] = <InlineMath math="1s^2 2s^2 2p^6" />:
+
+<BlockMath math="[Ne]\ 3s^1" />
+
+### Electron Configurations of Common Elements (Z = 1–18)
+
+| Element | Z | Full Electron Configuration |
+|---|---|---|
+| H | 1 | <InlineMath math="1s^1" /> |
+| He | 2 | <InlineMath math="1s^2" /> |
+| Li | 3 | <InlineMath math="1s^2\ 2s^1" /> |
+| C | 6 | <InlineMath math="1s^2\ 2s^2\ 2p^2" /> |
+| N | 7 | <InlineMath math="1s^2\ 2s^2\ 2p^3" /> |
+| O | 8 | <InlineMath math="1s^2\ 2s^2\ 2p^4" /> |
+| Ne | 10 | <InlineMath math="1s^2\ 2s^2\ 2p^6" /> |
+| Na | 11 | <InlineMath math="[Ne]\ 3s^1" /> |
+| Mg | 12 | <InlineMath math="[Ne]\ 3s^2" /> |
+| Al | 13 | <InlineMath math="[Ne]\ 3s^2\ 3p^1" /> |
+| Cl | 17 | <InlineMath math="[Ne]\ 3s^2\ 3p^5" /> |
+| Ar | 18 | <InlineMath math="[Ne]\ 3s^2\ 3p^6" /> |
+
+### Electron Configurations of Ions
+
+To write the configuration of an **ion**, first write the neutral atom's configuration, then adjust the electron count.
+
+**Cations** (lost electrons): Remove electrons from the **outermost shell** first.
+
+For <InlineMath math="Fe^{3+}" /> (Z = 26):
+
+- Neutral Fe: <InlineMath math="[Ar]\ 4s^2\ 3d^6" />
+- Remove 3 electrons from 4s first, then 3d: <InlineMath math="[Ar]\ 3d^5" />
+
+**Anions** (gained electrons): Add electrons to the next available orbital.
+
+For <InlineMath math="O^{2-}" /> (Z = 8):
+
+- Neutral O: <InlineMath math="1s^2\ 2s^2\ 2p^4" />
+- Add 2 electrons to complete 2p: <InlineMath math="1s^2\ 2s^2\ 2p^6" />
+
+This is isoelectronic with neon.
+
+<Callout type="tip">
+The IMAT regularly asks which species are **isoelectronic** (same number of electrons, same configuration). Common isoelectronic sets: <InlineMath math="Na^+" />, <InlineMath math="Mg^{2+}" />, <InlineMath math="Al^{3+}" />, <InlineMath math="F^-" />, <InlineMath math="O^{2-}" />, <InlineMath math="N^{3-}" /> — all have 10 electrons and the configuration <InlineMath math="1s^2\ 2s^2\ 2p^6" />.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT 2022 Style)">
+**Question:** Which of the following gives the correct electron configuration for a <InlineMath math="Cl^-" /> ion?
+
+**Options:**
+- A) <InlineMath math="1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^5" />
+- B) <InlineMath math="1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^6\ 4s^1" />
+- C) <InlineMath math="1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^6" />
+- D) <InlineMath math="1s^2\ 2s^2\ 2p^5\ 3s^2\ 3p^6" />
+- E) <InlineMath math="1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^4" />
+
+**Step-by-step solution:**
+
+1. Chlorine has Z = 17. Neutral Cl configuration: <InlineMath math="1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^5" /> (17 electrons total).
+2. <InlineMath math="Cl^-" /> has gained 1 electron → 18 electrons total.
+3. The extra electron fills the remaining 3p orbital: <InlineMath math="1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^6" />.
+4. This is isoelectronic with argon (Ar, Z = 18).
+
+**Answer: C)**
+
+**Distractor analysis:**
+- Option A is the neutral Cl atom — the most common wrong answer from forgetting to add the gained electron.
+- Option B incorrectly places the extra electron in 4s, violating the Aufbau principle since 3p is not yet full.
+- Option D incorrectly places 5 electrons in 2p instead of the 3p subshell.
+</Callout>
+
+---
+
+<Callout type="warning" title="Common Mistakes">
+- **Mass number vs Ar**: Mass number (A) is always a whole number. Relative atomic mass (Ar) is a decimal weighted average. Never substitute one for the other.
+- **Electron count in ions**: Always apply the signed charge. For <InlineMath math="S^{2-}" />, electrons = 16 + 2 = 18. Many candidates subtract instead of adding.
+- **4s before 3d**: The 4s subshell fills before 3d (Aufbau principle). When transition metal cations form, electrons are removed from 4s **first**, not 3d.
+- **Hund's rule neglect**: In the 2p subshell, three electrons occupy three separate orbitals — they do not pair up in one orbital first. Getting this wrong affects configurations for N, O, C, and transition metals.
+- **Isotopes and chemical properties**: Isotopes have **identical** chemical properties. Their physical properties (melting point, boiling point, density) differ because of mass differences.
+</Callout>

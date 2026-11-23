@@ -1,0 +1,315 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "The Periodic Table",
+  description: "Explores the organization of the periodic table and the trends in physical and chemical properties of elements, such as atomic radius, ionization energy, and electronegativity.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Fundamentals of Chemistry",
+};
+
+The periodic table arranges all known elements in order of increasing **atomic number (Z)**. It is the single most tested reference framework in IMAT chemistry questions.
+
+<Callout type="success" title="Key Definitions">
+- **Atomic Number (Z)**: The number of protons in the nucleus. Uniquely identifies every element.
+- **Mass Number (A)**: The total number of protons and neutrons in the nucleus.
+- **Isotope**: Atoms of the same element with identical proton count but a different neutron count.
+- **First Ionisation Energy**: The minimum energy to remove one mole of electrons from one mole of gaseous atoms, forming one mole of gaseous 1+ ions.
+- **Electronegativity**: The ability of an atom to attract the bonding electron pair in a covalent bond.
+- **Electron Affinity**: The energy change when one mole of electrons is added to one mole of gaseous atoms.
+- **Hydrogen Bond**: A strong dipole–dipole attraction between H (bonded to N, O, or F) and a lone pair on another N, O, or F atom.
+</Callout>
+
+---
+
+## Structure of the Periodic Table
+
+Elements are arranged in order of increasing **Z**. Each new **period** (row) begins when a new principal energy level starts filling. Each **group** (column) contains elements with the same number of **valence electrons**.
+
+### Periods and Energy Levels
+
+| Period | Principal Energy Level (n) | Example Elements |
+|--------|---------------------------|-----------------|
+| 1 | n = 1 | H, He |
+| 2 | n = 2 | Li → Ne |
+| 3 | n = 3 | Na → Ar |
+| 4 | n = 4 | K → Kr |
+
+The period number directly tells you the outermost shell being filled. This is critical for writing electron configurations.
+
+### Groups and Valence Electrons
+
+| Group | Valence Electrons | Block |
+|-------|-----------------|-------|
+| 1 | 1 | s-block |
+| 2 | 2 | s-block |
+| 13–18 | 3–8 | p-block |
+| 3–12 | Variable | d-block (Transition metals) |
+
+Groups 1, 2, and 13–18 are the **main group** elements. Groups 3–12 are the **transition elements** (d-block).
+
+### Electron Configuration Rules
+
+Follow these three rules in order:
+
+1. **Aufbau Principle**: Fill subshells from lowest to highest energy.
+2. **Pauli Exclusion Principle**: Each orbital holds a maximum of two electrons with opposite spins.
+3. **Hund's Rule**: Within a subshell, electrons occupy separate orbitals before pairing.
+
+The filling order for the first 36 elements is:
+
+<BlockMath math="1s \rightarrow 2s \rightarrow 2p \rightarrow 3s \rightarrow 3p \rightarrow 4s \rightarrow 3d \rightarrow 4p" />
+
+<Callout type="warning" title="Common Mistake: 4s Fills Before 3d">
+The **4s subshell fills before 3d**. Potassium (Z = 19) is [Ar] 4s¹, not [Ar] 3d¹. This is one of the most frequently missed points in IMAT electron configuration questions. When ions form, however, 4s electrons are lost **first** before 3d electrons.
+</Callout>
+
+### Subatomic Particles: Atoms vs Ions
+
+For a neutral atom:
+
+<BlockMath math="\text{Protons} = Z, \quad \text{Neutrons} = A - Z, \quad \text{Electrons} = Z" />
+
+For an **ion**, adjust the electron count by the charge:
+
+| Species | Protons | Electrons | Charge |
+|---------|---------|-----------|--------|
+| Na (Z=11) | 11 | 11 | 0 |
+| Na⁺ | 11 | 10 | +1 |
+| Cl (Z=17) | 17 | 17 | 0 |
+| Cl⁻ | 17 | 18 | −1 |
+
+A **positive ion (cation)** has fewer electrons than protons. A **negative ion (anion)** has more electrons than protons.
+
+### Isotopes and Relative Atomic Mass
+
+**Isotopes** have the same Z but different A. They have identical chemical properties but different masses.
+
+**Relative atomic mass** (<InlineMath math="A_r" />) is the weighted mean mass of all naturally occurring isotopes. It is **not** the same as mass number.
+
+<BlockMath math="A_r = \frac{\sum (\text{isotope mass} \times \text{abundance\%})}{100}" />
+
+<Callout type="warning" title="Common Mistakes">
+- **Mass number ≠ Relative atomic mass.** Mass number is always a whole integer. Relative atomic mass is often a decimal (e.g., Cl = 35.5).
+- **Electrons in ions**: always adjust from Z, not from A. Candidates frequently use A instead of Z.
+- **Confusing intermolecular forces with intramolecular bonds**: breaking a covalent bond (intramolecular) requires far more energy than overcoming van der Waals forces (intermolecular). Boiling point reflects intermolecular forces only.
+- **Lone pair repulsion in VSEPR**: lone pairs repel more strongly than bonding pairs. NH₃ has a bond angle of 107°, not 109.5°.
+- **Polar bonds ≠ polar molecule**: CCl₄ has four polar C–Cl bonds but is non-polar overall due to symmetrical geometry.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT 2019-style)">
+**Question:** How many electrons does the ion <InlineMath math="Fe^{3+}" /> contain? (Fe, Z = 26)
+
+**A)** 29  **B)** 26  **C)** 23  **D)** 24  **E)** 30
+
+**Step-by-step solution:**
+
+1. Identify Z for Fe: Z = 26. A neutral Fe atom has **26 electrons**.
+2. The ion is Fe³⁺: a 3+ charge means **3 electrons have been removed**.
+3. Electrons in Fe³⁺ = 26 − 3 = **23**.
+
+**Answer: C) 23**
+
+**Distractor analysis:**
+- **A) 29**: Adds 3 electrons instead of removing them (common sign error).
+- **B) 26**: Ignores the ionic charge entirely.
+- **D) 24**: Removes only 2 electrons (confuses Fe²⁺ with Fe³⁺).
+- **E) 30**: Adds 4 electrons — no logical basis; included to trap guessers.
+</Callout>
+
+---
+
+## Periodic Trends
+
+All four major trends can be explained using two competing factors: **nuclear charge** and **electron shielding**.
+
+<MermaidMdx chart={`flowchart LR
+  A["Increasing Nuclear Charge\n(across a period)"] --> B["Stronger pull on electrons"]
+  B --> C["Smaller atomic radius"]
+  B --> D["Higher ionisation energy"]
+  B --> E["Higher electronegativity"]
+  F["Increasing Electron Shells\n(down a group)"] --> G["More shielding, greater distance"]
+  G --> H["Larger atomic radius"]
+  G --> I["Lower ionisation energy"]
+  G --> J["Lower electronegativity"]`} title="Factors Controlling Periodic Trends" description="Nuclear charge and shielding drive all four major periodic trends" />
+
+---
+
+### Atomic Radius
+
+**Atomic radius** is the distance from the nucleus to the outermost electron shell.
+
+| Direction | Trend | Reason |
+|-----------|-------|--------|
+| Across a period (→) | **Decreases** | Z increases; more protons pull the same-shell electrons closer |
+| Down a group (↓) | **Increases** | New electron shells added; outermost electrons are further from the nucleus |
+
+**Key comparison for IMAT ranking questions:**
+
+- Largest atomic radius in Period 2: **Li** (far left)
+- Smallest atomic radius in Period 2: **F** (far right, excluding noble gas)
+- Na has a larger atomic radius than Li: extra shell added (n = 3 vs n = 2)
+
+<Callout type="tip">
+IMAT frequently asks you to rank elements by atomic radius. Remember: **across a period, radius decreases**. The element furthest left in the same period always has the largest radius. Down a group, the element at the bottom has the largest radius.
+</Callout>
+
+---
+
+### First Ionisation Energy
+
+**First ionisation energy (IE₁)** is defined by this equation:
+
+<BlockMath math="X_{(g)} \rightarrow X^{+}_{(g)} + e^{-}" />
+
+The process is always endothermic (energy must be supplied).
+
+| Direction | Trend | Reason |
+|-----------|-------|--------|
+| Across a period (→) | **Generally increases** | Higher Z; electrons held more tightly in the same shell |
+| Down a group (↓) | **Decreases** | More shielding; outermost electrons further from nucleus and easier to remove |
+| Noble gases | **Highest IE₁ in their period** | Full outer shell; very stable electron configuration |
+
+### Critical Exceptions to the General Trend
+
+IMAT examiners specifically test **two exceptions** within Period 2 and Period 3:
+
+**Exception 1: Group 2 → Group 13 (e.g., Mg → Al)**
+
+IE₁ of Al is **lower** than Mg, despite Al having higher Z.
+
+- Mg: [Ne] 3s² — the 3s² electrons are in a lower-energy, more penetrating s subshell.
+- Al: [Ne] 3s² 3p¹ — the 3p¹ electron is in a higher-energy p subshell, further from the nucleus.
+- The 3p electron is easier to remove than the 3s electron.
+
+**Exception 2: Group 15 → Group 16 (e.g., N → O)**
+
+IE₁ of O is **lower** than N, despite O having higher Z.
+
+- N: [He] 2s² 2p³ — each 2p electron is in its own orbital (no pairing); minimal repulsion.
+- O: [He] 2s² 2p⁴ — one 2p orbital has two paired electrons; electron–electron repulsion makes it easier to remove one electron from O.
+
+<MermaidMdx chart={`flowchart LR
+  A["Li"] --> B["Be"] --> C["B"] --> D["C"] --> E["N"] --> F["O"] --> G["F"] --> H["Ne"]
+  style C fill:#ffcccc,stroke:#cc0000
+  style F fill:#ffcccc,stroke:#cc0000`} title="IE₁ Across Period 2: Exceptions at B and O" description="General increase with dips at B (Group 13) and O (Group 16)" />
+
+<Callout type="tip">
+The two exceptions tested in IMAT are: **IE₁(Al) less than IE₁(Mg)** and **IE₁(O) less than IE₁(N)**. Remember "**MAG-NAB-ON**": Mg above Al, N above O — these two pairs always break the general trend. Expect a ranking or "which has the higher IE₁" question on these pairs.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT 2021-style)">
+**Question:** Which of the following correctly ranks the elements in order of increasing first ionisation energy?
+
+**A)** Na < Mg < Al < Si  
+**B)** Na < Al < Mg < Si  
+**C)** Si < Al < Mg < Na  
+**D)** Al < Na < Si < Mg  
+**E)** Na < Mg < Si < Al  
+
+**Step-by-step solution:**
+
+1. General trend across Period 3: IE₁ increases from Na to Ar.
+2. The expected order is Na < Mg < Al < Si.
+3. **Exception**: Al (Group 13) has a lower IE₁ than Mg (Group 2). The 3p¹ electron in Al is easier to remove than the 3s² electrons in Mg.
+4. Correct order: **Na < Al < Mg < Si**.
+
+**Answer: B) Na < Al < Mg < Si**
+
+**Distractor analysis:**
+- **A)** Na < Mg < Al < Si: Ignores the Mg/Al exception — the most common trap.
+- **C)** Reverses the entire trend (decreasing order — confuses with atomic radius).
+- **D) and E)**: Internally inconsistent with both the general trend and the exception.
+</Callout>
+
+---
+
+### Electronegativity & Electron Affinity
+
+**Electronegativity** measures the power of an atom to attract a shared bonding pair of electrons. It is measured on the **Pauling scale**.
+
+| Direction | Trend | Reason |
+|-----------|-------|--------|
+| Across a period (→) | **Increases** | Higher Z attracts bonding electrons more strongly |
+| Down a group (↓) | **Decreases** | Increased shielding; bonding electrons attracted less |
+
+The most electronegative element is **fluorine (F)**, with a Pauling value of 4.0.
+
+| Element | Pauling Electronegativity |
+|---------|--------------------------|
+| F | 4.0 (highest) |
+| O | 3.5 |
+| N | 3.0 |
+| Cl | 3.0 |
+| H | 2.1 |
+| Na | 0.9 |
+
+### Bond Polarity vs Molecular Polarity
+
+A **polar covalent bond** forms when two atoms with different electronegativities share electrons. The more electronegative atom gains a partial negative charge (<InlineMath math="\delta^-" />).
+
+**Bond polarity does not always mean molecular polarity.** Molecular polarity depends on geometry.
+
+| Molecule | Polar Bonds? | Geometry | Overall Dipole? |
+|----------|-------------|----------|----------------|
+| HCl | Yes | Linear | Yes — polar |
+| H₂O | Yes | Bent (V-shaped) | Yes — polar |
+| CO₂ | Yes | Linear (symmetric) | No — non-polar |
+| CCl₄ | Yes | Tetrahedral (symmetric) | No — non-polar |
+| NH₃ | Yes | Trigonal pyramidal | Yes — polar |
+
+<Callout type="warning" title="Common Mistake: CCl₄ Is Non-Polar">
+CCl₄ has four polar C–Cl bonds. However, the tetrahedral geometry is perfectly symmetrical. The four bond dipoles cancel out. **CCl₄ is non-polar overall.** IMAT has tested this exact molecule.
+</Callout>
+
+### Electron Affinity
+
+**Electron affinity (EA)** is the energy change when one mole of electrons is added to one mole of gaseous atoms:
+
+<BlockMath math="X_{(g)} + e^{-} \rightarrow X^{-}_{(g)}" />
+
+- EA generally becomes **more exothermic** (more negative) across a period.
+- Group 17 (halogens) have the most exothermic electron affinities — they are one electron away from a full outer shell.
+- Noble gases have **positive** EA values (endothermic) — adding an electron forces it into the next energy level.
+
+<Callout type="tip">
+IMAT may confuse EA with IE₁. Remember: **IE₁ always requires energy input (endothermic)**. EA is usually **exothermic** for non-metals. Noble gas EA is endothermic — never spontaneous.
+</Callout>
+
+---
+
+### Metallic Character
+
+**Metallic character** describes the tendency of an element to **lose electrons** and form positive ions (cations).
+
+| Direction | Trend | Reason |
+|-----------|-------|--------|
+| Across a period (→) | **Decreases** | Higher Z holds electrons more tightly; harder to lose |
+| Down a group (↓) | **Increases** | More shielding and greater atomic radius; electrons easier to lose |
+
+This mirrors the inverse of the ionisation energy trend.
+
+| Property | Left → Right (Period) | Top → Bottom (Group) |
+|----------|-----------------------|----------------------|
+| Atomic Radius | Decreases | Increases |
+| First IE₁ | Increases (with exceptions) | Decreases |
+| Electronegativity | Increases | Decreases |
+| Metallic Character | Decreases | Increases |
+
+The most metallic element is **caesium (Cs)** (excluding radioactive francium). The least metallic (most non-metallic) is **fluorine (F)**.
+
+<MermaidMdx chart={`flowchart TD
+  A["Across a Period →"] --> B["Atomic Radius ↓"]
+  A --> C["IE₁ ↑ (generally)"]
+  A --> D["Electronegativity ↑"]
+  A --> E["Metallic Character ↓"]
+  F["Down a Group ↓"] --> G["Atomic Radius ↑"]
+  F --> H["IE₁ ↓"]
+  F --> I["Electronegativity ↓"]
+  F --> J["Metallic Character ↑"]`} title="Summary of All Periodic Trends" description="Direction of change for all four major properties across a period and down a group" />
+
+<Callout type="tip">
+Use this memory rule for IMAT trend ranking questions: **"Fluorine is the extreme."** F has the smallest atomic radius, highest electronegativity, and highest electron affinity of all elements. When asked which element has the highest of these properties, F is almost always the answer. The exception: F does NOT have the highest IE₁ — that belongs to He (noble gas) in its period, but F has the highest among Period 2 non-noble-gas elements.
+</Callout>

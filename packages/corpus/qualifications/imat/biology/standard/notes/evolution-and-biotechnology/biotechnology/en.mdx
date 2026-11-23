@@ -1,0 +1,313 @@
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Biotechnology",
+  description: "An introduction to the techniques and applications of modern biotechnology, focusing on recombinant DNA technology.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Evolution and Biotechnology",
+};
+
+<Callout type="success" title="Key Definitions">
+- **Biotechnology**: The manipulation of organisms or their components to make useful products.
+- **Recombinant DNA**: A DNA molecule formed by joining DNA from two or more different sources.
+- **Restriction enzyme**: A protein that cuts DNA at a specific, short recognition sequence.
+- **Vector**: A DNA molecule used to carry a foreign gene into a host cell.
+- **Plasmid**: A small, circular DNA molecule found in bacteria, separate from the chromosomal DNA.
+- **PCR (Polymerase Chain Reaction)**: A technique that rapidly copies a specific segment of DNA, producing millions of identical copies.
+- **Gel electrophoresis**: A technique that separates DNA fragments by size using an electric current.
+</Callout>
+
+---
+
+## Recombinant DNA Technology
+
+**Recombinant DNA technology** is the process of combining DNA from different sources into a single, new DNA molecule. The resulting organism or cell is called a **genetically modified organism (GMO)** or **transgenic organism**.
+
+Three tools make this possible: restriction enzymes, vectors (usually plasmids), and a host cell (usually a bacterium).
+
+### Restriction Enzymes
+
+A **restriction enzyme** is a molecular "scissors." Each enzyme recognises a specific short DNA sequence, called a **recognition site**, and cuts the DNA there.
+
+Most restriction enzymes cut in a staggered pattern. This leaves short, single-stranded overhangs called **sticky ends**.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "How Restriction Enzymes Work",
+  "nodes": [
+    {"id": "n1", "label": "Double-stranded DNA", "category": "molecule", "description": "Original DNA molecule containing the target gene"},
+    {"id": "n2", "label": "Recognition site identified", "category": "process", "description": "Restriction enzyme binds to specific 4–8 base-pair sequence"},
+    {"id": "n3", "label": "DNA cut (staggered)", "category": "process", "description": "Enzyme cleaves both strands at staggered positions"},
+    {"id": "n4", "label": "Sticky ends produced", "category": "output", "description": "Short single-stranded overhangs remain on each fragment"},
+    {"id": "n5", "label": "Ready for ligation", "category": "output", "description": "Sticky ends can bind to complementary sticky ends from another DNA source"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "restriction enzyme added", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "enzyme cuts", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "produces", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "enables", "direction": "forward"}
+  ]
+}} />
+
+Key facts about restriction enzymes:
+
+- They cut at **specific recognition sequences** (usually 4–8 base pairs long).
+- The **same enzyme** must be used to cut both the target DNA and the vector. This ensures matching sticky ends.
+- Sticky ends are complementary to each other by base pairing (A–T, G–C).
+- **DNA ligase** is the enzyme that seals the sticky ends together, forming a continuous molecule.
+
+<Callout type="tip">
+The combination of restriction enzyme + DNA ligase is the core of recombinant DNA technology. The restriction enzyme cuts; DNA ligase joins. If an IMAT question asks which enzyme *seals* the recombinant molecule, the answer is always **DNA ligase** — not a restriction enzyme.
+</Callout>
+
+---
+
+### Plasmids as Vectors
+
+A **plasmid** is a small, circular DNA molecule found naturally in bacteria. It replicates independently from the bacterial chromosome.
+
+Plasmids are used as **vectors** — vehicles that carry a foreign (target) gene into a host cell.
+
+Why plasmids make good vectors:
+
+- They are small and easy to manipulate in the lab.
+- They can be taken up by bacterial cells through **transformation**.
+- When bacteria replicate, the plasmid replicates too — copying the foreign gene along with it.
+- They often carry **antibiotic resistance genes** that allow scientists to identify bacteria that have successfully taken up the plasmid.
+
+---
+
+### Gene Cloning
+
+**Gene cloning** produces many identical copies of a gene by inserting it into a host organism that replicates rapidly (usually *E. coli* bacteria).
+
+Here are the steps in order:
+
+1. **Identify the target gene** in the donor organism's DNA.
+2. **Cut the target gene** from the donor DNA using a restriction enzyme. This produces sticky ends.
+3. **Cut the plasmid** with the *same* restriction enzyme. The plasmid now has matching sticky ends.
+4. **Mix the gene and plasmid** together. The complementary sticky ends bind by hydrogen bonding.
+5. **Add DNA ligase** to seal the sugar–phosphate backbone. The plasmid is now recombinant.
+6. **Transform bacteria**: mix the recombinant plasmid with bacterial cells. Some bacteria take up the plasmid.
+7. **Select transformed bacteria** using antibiotic resistance markers to find those carrying the recombinant plasmid.
+8. **Culture the bacteria**. As they divide, the plasmid (and the foreign gene) is copied millions of times.
+
+**Net result of gene cloning:**
+- Millions of identical copies of the target gene
+- The bacteria act as "living factories" to express the gene and produce the protein it codes for (e.g., human insulin)
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Gene Cloning: Step-by-Step",
+  "nodes": [
+    {"id": "n1", "label": "Donor DNA", "category": "molecule", "description": "Contains the target gene of interest"},
+    {"id": "n2", "label": "Cut with restriction enzyme", "category": "process", "description": "Same enzyme used on both donor DNA and plasmid"},
+    {"id": "n3", "label": "Bacterial plasmid", "category": "molecule", "description": "Circular DNA cut open with same restriction enzyme"},
+    {"id": "n4", "label": "Sticky ends join", "category": "process", "description": "Complementary sticky ends of gene and plasmid hybridise"},
+    {"id": "n5", "label": "DNA ligase seals", "category": "process", "description": "Covalent bonds form in the sugar-phosphate backbone"},
+    {"id": "n6", "label": "Recombinant plasmid", "category": "molecule", "description": "Plasmid now contains the foreign gene"},
+    {"id": "n7", "label": "Transformation into E. coli", "category": "process", "description": "Bacteria take up the recombinant plasmid"},
+    {"id": "n8", "label": "Bacteria cultured", "category": "process", "description": "Bacteria divide; plasmid and gene are copied each time"},
+    {"id": "n9", "label": "Millions of gene copies", "category": "output", "description": "Target gene cloned; protein can be harvested"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "cut by restriction enzyme", "direction": "forward"},
+    {"from": "n3", "to": "n2", "relationship": "cut by same restriction enzyme", "direction": "forward"},
+    {"from": "n2", "to": "n4", "relationship": "sticky ends produced", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "base pairing holds", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "produces", "direction": "forward"},
+    {"from": "n6", "to": "n7", "relationship": "inserted into", "direction": "forward"},
+    {"from": "n7", "to": "n8", "relationship": "bacteria selected and grown", "direction": "forward"},
+    {"from": "n8", "to": "n9", "relationship": "repeated division produces", "direction": "forward"}
+  ]
+}} />
+
+<Callout type="example" title="Worked Example — IMAT Style (Recombinant DNA)">
+**Question:** A scientist wants to insert a human gene into a bacterial plasmid. She cuts both the human DNA and the plasmid with the restriction enzyme EcoRI. Which of the following correctly explains why the same restriction enzyme must be used for both?
+
+A) EcoRI is the only enzyme that works on bacterial DNA.
+B) Using the same enzyme produces complementary sticky ends on both the gene and the plasmid.
+C) Using the same enzyme prevents DNA ligase from working.
+D) EcoRI removes the antibiotic resistance gene from the plasmid.
+E) The same enzyme ensures both fragments are the same length.
+
+**Step 1:** Recall what restriction enzymes do. They cut at specific recognition sequences, leaving sticky ends.
+
+**Step 2:** For the sticky ends of the gene and the plasmid to be complementary (and therefore pair up by hydrogen bonding), they must have been produced by cuts at the *same* recognition sequence.
+
+**Step 3:** Only the same restriction enzyme creates matching, complementary sticky ends on both fragments.
+
+**Answer: B**
+
+- A is wrong: restriction enzymes are not specific to bacterial vs. human DNA; they recognise specific sequences regardless of source.
+- C is wrong: matching sticky ends are exactly what allows DNA ligase to work.
+- D is wrong: EcoRI cuts at its own recognition sequence, not specifically at antibiotic resistance genes.
+- E is wrong: fragment length is determined by where recognition sites occur, not by which enzyme is used.
+</Callout>
+
+---
+
+## Applications of Biotechnology
+
+### Polymerase Chain Reaction (PCR)
+
+**PCR** is a technique used to amplify a specific segment of DNA. Starting from even a tiny sample, PCR produces millions of identical copies of the target DNA sequence.
+
+PCR takes place in a machine called a **thermal cycler**, which automatically changes the temperature at each step.
+
+**Three components are needed:**
+- The **template DNA** (the sample containing the target sequence)
+- **Primers** — short, single-stranded DNA sequences that are complementary to the ends of the target region
+- **DNA polymerase** — a heat-stable enzyme (usually *Taq* polymerase) that builds the new DNA strand
+
+**The PCR cycle — three steps, repeated 25–40 times:**
+
+1. **Denaturation (~95°C):** The double-stranded DNA is heated. The hydrogen bonds between base pairs break. The two strands separate.
+2. **Annealing (~50–65°C):** The temperature is lowered. The primers bind (anneal) to their complementary sequences on each single strand.
+3. **Extension (~72°C):** DNA polymerase extends each primer, building a new complementary strand. The target region is now copied.
+
+After each full cycle, the number of copies **doubles**. After 30 cycles, one original copy produces over **1 billion** copies.
+
+**Inputs / Outputs summary:**
+- Input: 1 copy of target DNA + primers + DNA polymerase + free nucleotides
+- Output: Millions of identical copies of the target DNA segment
+
+<ReactFlowDiagram chart={{
+  "diagramType": "cycle",
+  "subject": "biology",
+  "title": "PCR Cycle",
+  "nodes": [
+    {"id": "n1", "label": "Denaturation (95°C)", "category": "process", "description": "Heat breaks hydrogen bonds; double strand separates into two single strands"},
+    {"id": "n2", "label": "Annealing (~55°C)", "category": "process", "description": "Primers bind to complementary sequences at each end of the target region"},
+    {"id": "n3", "label": "Extension (72°C)", "category": "process", "description": "Taq DNA polymerase adds nucleotides; new complementary strand built from each primer"},
+    {"id": "n4", "label": "Two double-stranded copies", "category": "output", "description": "Number of copies doubles; cycle repeats — 30 cycles → ~1 billion copies"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "temperature lowered", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "temperature raised to 72°C", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "new strands completed", "direction": "forward"},
+    {"from": "n4", "to": "n1", "relationship": "cycle repeats", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "note", "label": "Heat-stable Taq polymerase survives 95°C", "attachedTo": "n1"},
+    {"type": "note", "label": "Primers define which region is copied", "attachedTo": "n2"}
+  ]
+}} />
+
+<Callout type="warning">
+Do not confuse the role of **primers** and **DNA polymerase** in PCR. Primers *define* the target region and provide a starting point. DNA polymerase *builds* the new strand. PCR cannot work without both.
+</Callout>
+
+<Callout type="tip">
+PCR is the most likely biotechnology application to appear on the IMAT. Focus on the three-step cycle (denature → anneal → extend) and the temperature for each step. Remember: *Taq* polymerase is heat-stable — this is why it is not destroyed during the 95°C denaturation step.
+</Callout>
+
+---
+
+### Gel Electrophoresis
+
+**Gel electrophoresis** separates DNA fragments by size. It uses an electric current to pull DNA through a gel matrix.
+
+**Key principle:** DNA has a **negative charge** (due to phosphate groups in the backbone). In an electric field, DNA migrates **towards the positive electrode** (the anode).
+
+**Steps of gel electrophoresis:**
+
+1. **Load the gel:** DNA samples are placed into wells cut into an agarose gel. A loading dye and a size marker (DNA ladder) are added to reference wells.
+2. **Apply electric current:** The gel is submerged in a buffer solution. An electric current is switched on.
+3. **DNA migrates:** Negatively charged DNA moves through the gel towards the positive electrode.
+4. **Size-based separation:** Smaller fragments move faster and travel further. Larger fragments are slowed by the gel matrix and stay closer to the wells.
+5. **Visualise bands:** The gel is stained (e.g., with ethidium bromide) and viewed under UV light. DNA appears as distinct bands.
+
+**Inputs / Outputs summary:**
+- Input: DNA sample + agarose gel + electric current
+- Output: Separated bands of DNA fragments, ordered by size (small at bottom, large at top)
+
+| Position in gel | Fragment size |
+|---|---|
+| Far from wells (bottom) | Small fragments |
+| Close to wells (top) | Large fragments |
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Gel Electrophoresis",
+  "nodes": [
+    {"id": "n1", "label": "DNA loaded into wells", "category": "process", "description": "Wells cut at negative end of gel; samples pipetted in"},
+    {"id": "n2", "label": "Electric current applied", "category": "process", "description": "Negative electrode at well end; positive electrode at far end"},
+    {"id": "n3", "label": "DNA migrates through gel", "category": "process", "description": "Negative charge on DNA attracts it toward positive electrode"},
+    {"id": "n4", "label": "Size-based separation", "category": "process", "description": "Small fragments travel further; large fragments stay near wells"},
+    {"id": "n5", "label": "Staining and visualisation", "category": "output", "description": "Bands visible under UV light; compared to DNA ladder for size"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "current switched on", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "charge attracts DNA", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "gel resistance separates by size", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "current stopped, gel stained", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "note", "label": "DNA is negatively charged → moves toward positive end", "attachedTo": "n3"},
+    {"type": "note", "label": "Smaller = faster = further from wells", "attachedTo": "n4"}
+  ]
+}} />
+
+<Callout type="warning" title="Common Mistakes">
+- **DNA moves toward the positive electrode — not the negative.** DNA carries a negative charge, so it is *attracted* to the positive end. This is a very common error.
+- **Smaller fragments travel further**, not larger ones. Think of it this way: a small car moves faster through traffic than a large lorry.
+- **Confusing PCR with gel electrophoresis.** PCR *makes* copies of DNA. Gel electrophoresis *separates* DNA by size. They are different techniques, often used together.
+- **Thinking mutations are purposeful.** Mutations arise randomly. They do not occur "because" an organism needs them.
+- **Thinking individuals evolve.** Individuals do not evolve during their lifetimes. *Populations* evolve over generations as allele frequencies change.
+- **Confusing natural selection with evolution.** Natural selection is one *mechanism* of evolution, not the same thing as evolution itself.
+</Callout>
+
+---
+
+### Genetically Modified Organisms (GMOs)
+
+A **genetically modified organism (GMO)** contains a gene (or genes) from another organism, inserted using recombinant DNA technology.
+
+Common examples include:
+
+- **GM bacteria** producing human insulin: The human insulin gene is inserted into *E. coli*. The bacteria express the gene and produce insulin for diabetic patients.
+- **GM crops**: Genes for pest resistance (e.g., Bt toxin gene from bacteria) or herbicide tolerance are inserted into crop plants such as maize or soya.
+- **Golden Rice**: Engineered to produce beta-carotene (a precursor to vitamin A) to address vitamin A deficiency.
+
+The same basic steps apply to all GMOs:
+
+1. Identify and isolate the target gene.
+2. Insert it into a vector (plasmid or viral vector).
+3. Introduce the vector into the host organism.
+4. Select and culture transformed organisms.
+5. Confirm gene expression (the organism produces the desired protein).
+
+<Callout type="example" title="Worked Example — IMAT Style (Gel Electrophoresis + PCR)">
+**Question:** A forensic scientist uses PCR to amplify DNA from a crime scene sample, then analyses the product by gel electrophoresis. The gel shows that a particular DNA band has migrated the greatest distance from the well. What does this indicate?
+
+A) This fragment is the largest and carries the most positive charge.
+B) This fragment is the smallest and migrated fastest through the gel.
+C) This fragment contains the most adenine–thymine base pairs.
+D) This fragment was amplified the most times by PCR.
+E) This fragment is the largest and was slowed least by the gel.
+
+**Step 1:** Recall that in gel electrophoresis, all DNA fragments carry a **negative charge**. They all move toward the positive electrode. Charge does not differ between fragments.
+
+**Step 2:** Recall that the gel matrix acts as a sieve. **Smaller fragments** pass through more easily, moving **further** from the well in a given time.
+
+**Step 3:** The fragment that has travelled the **greatest distance** from the well is the **smallest** fragment — it moved fastest because it encountered least resistance in the gel.
+
+**Answer: B**
+
+- A is wrong: DNA carries a *negative* charge, not positive. Fragment size and charge are not related in the way described.
+- C is wrong: Base-pair composition does not determine migration distance in standard gel electrophoresis.
+- D is wrong: PCR amplification creates many copies of a target region, but all copies are the same size. The number of copies affects band *brightness*, not migration distance.
+- E is wrong: This describes a *large* fragment — the opposite. Large fragments travel *less* far.
+</Callout>
+
+---
+
+<Callout type="tip">
+Biotechnology accounts for roughly **3.2% of past IMAT papers**. Questions that have appeared focus on conceptual understanding: why the same restriction enzyme is used for cutting, the direction DNA travels in gel electrophoresis, and the steps of PCR. You do not need to memorise specific enzyme names (beyond knowing restriction enzymes and DNA ligase). A clear understanding of the logic behind each technique is sufficient.
+</Callout>

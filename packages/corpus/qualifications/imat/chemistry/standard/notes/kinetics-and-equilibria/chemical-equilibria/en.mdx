@@ -1,0 +1,257 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Chemical Equilibria",
+  description: "Explains the concept of dynamic equilibrium in reversible reactions and how Le Châtelier's principle is used to predict the effect of changes in conditions.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Kinetics & Equilibria",
+};
+
+A **reversible reaction** can proceed in both the forward and reverse directions. In a closed system, these reactions reach a state of **dynamic equilibrium**.
+
+<Callout type="success" title="Key Definitions">
+
+- **Activation Energy (Ea)**: The minimum energy reacting particles must possess for a collision to result in a reaction.
+- **Catalyst**: A substance that increases reaction rate by providing an alternative pathway with a lower activation energy. It is not consumed in the reaction.
+- **Dynamic Equilibrium**: The state where the rate of the forward reaction equals the rate of the reverse reaction in a closed system. Concentrations of reactants and products remain constant.
+- **Le Châtelier's Principle**: If a change is applied to a system at equilibrium, the system shifts to counteract that change.
+
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+
+- A **catalyst does NOT shift the equilibrium position**. It only increases the rate at which equilibrium is reached. IMAT distractors frequently claim it shifts equilibrium to the right.
+- Temperature increase does **not** always shift equilibrium to the right. The direction depends on whether the forward reaction is exothermic or endothermic.
+- Pressure changes only apply to **gaseous** equilibria **and** only when there is a **different number of moles of gas** on each side.
+- Changing concentration or pressure **does NOT change the value of Kc**. Only a change in temperature changes Kc.
+
+</Callout>
+
+## Dynamic Equilibrium
+
+A reversible reaction proceeds in both directions simultaneously. The double-headed arrow (<InlineMath math="\rightleftharpoons" />) denotes a reversible reaction.
+
+Dynamic equilibrium is reached in a **closed system** when two conditions are both met:
+
+1. The rate of the **forward reaction** equals the rate of the **reverse reaction**.
+2. The **concentrations** of all reactants and products remain **constant** (but not necessarily equal).
+
+<MermaidMdx chart={`flowchart LR
+  A["Reactants\n(high concentration)"] -->|"Forward rate increases"| B["Equilibrium\nState"]
+  C["Products\n(low concentration)"] -->|"Reverse rate increases"| B
+  B -->|"Forward rate = Reverse rate\nConcentrations constant"| D["Dynamic Equilibrium\nReached"]`} title="Reaching Dynamic Equilibrium" description="As reactant concentration falls and product concentration rises, both rates converge until equilibrium is reached." />
+
+<Callout type="tip">
+
+IMAT questions ask you to identify the characteristics of dynamic equilibrium. The key word is **dynamic** — the reaction has **not stopped**. Both forward and reverse reactions continue at equal rates. A common distractor states that concentrations are equal at equilibrium — they are **constant**, not necessarily equal.
+
+</Callout>
+
+## The Equilibrium Constant (Kc)
+
+**Kc** is the equilibrium constant expressed in terms of molar concentrations. It has a fixed value at a given temperature.
+
+For the general reversible reaction:
+
+<BlockMath math="aA_{(aq)} + bB_{(aq)} \rightleftharpoons cC_{(aq)} + dD_{(aq)}" />
+
+The expression for Kc is:
+
+<BlockMath math="K_c = \frac{[C]^c[D]^d}{[A]^a[B]^b}" />
+
+- Square brackets denote **molar concentration** in mol dm⁻³.
+- Exponents match the **stoichiometric coefficients** in the balanced equation.
+- **Pure solids and pure liquids** are NOT included in the Kc expression.
+
+### Interpreting the Value of Kc
+
+| Kc Value | Meaning | Equilibrium Position |
+|---|---|---|
+| Kc **>> 1** (e.g. Kc = 10⁵) | Products strongly favoured | Far to the **right** |
+| Kc **≈ 1** | Roughly equal amounts | In the **middle** |
+| Kc **&lt;&lt; 1** (e.g. Kc = 10⁻⁵) | Reactants strongly favoured | Far to the **left** |
+
+### What Changes the Value of Kc?
+
+| Factor Changed | Effect on Kc |
+|---|---|
+| Concentration | **No change** |
+| Pressure | **No change** |
+| Catalyst added | **No change** |
+| Temperature increased | **Changes** (increases or decreases) |
+
+<Callout type="tip">
+
+**Temperature is the ONLY factor that changes Kc.** This is one of the most frequently tested facts in IMAT equilibrium questions. If a question states that conditions change but asks whether Kc changes, check whether temperature was altered.
+
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-Style — Kc Expression)">
+
+**Question:** The following equilibrium exists in aqueous solution:
+
+<BlockMath math="N_2O_{4(g)} \rightleftharpoons 2NO_{2(g)}" />
+
+Which expression correctly represents Kc for this reaction?
+
+**A.** <InlineMath math="K_c = \frac{[NO_2]}{[N_2O_4]}" />
+
+**B.** <InlineMath math="K_c = \frac{[NO_2]^2}{[N_2O_4]}" />
+
+**C.** <InlineMath math="K_c = \frac{[N_2O_4]}{[NO_2]^2}" />
+
+**D.** <InlineMath math="K_c = \frac{2[NO_2]}{[N_2O_4]}" />
+
+**Step-by-step solution:**
+
+1. Identify products: <InlineMath math="NO_2" /> with coefficient **2**.
+2. Identify reactants: <InlineMath math="N_2O_4" /> with coefficient **1**.
+3. Apply the Kc formula: products over reactants, raised to their stoichiometric powers.
+4. <InlineMath math="K_c = \frac{[NO_2]^2}{[N_2O_4]^1}" />
+
+**Answer: B**
+
+**Distractor analysis:**
+- **A** omits the power of 2 for <InlineMath math="NO_2" /> — the most common error.
+- **C** inverts the fraction (reactants over products).
+- **D** uses the coefficient as a multiplier, not an exponent — a classic algebraic confusion trap.
+
+</Callout>
+
+## Le Châtelier's Principle
+
+**Le Châtelier's Principle** states: if a stress is applied to a system at equilibrium, the system will shift its position to **oppose** (counteract) that stress.
+
+A "stress" can be:
+- A change in **concentration**
+- A change in **pressure** (gases only)
+- A change in **temperature**
+
+<MermaidMdx chart={`flowchart TD
+  A["System at Equilibrium"] --> B{"Change Applied?"}
+  B -->|"Concentration"| C["Shift to use up added substance\nor replace removed substance"]
+  B -->|"Pressure"| D["Shift towards fewer moles of gas\n(if pressure increased)"]
+  B -->|"Temperature"| E["Shift in endothermic direction\n(if temperature increased)"]
+  C --> F["New Equilibrium Position\nKc unchanged"]
+  D --> F
+  E --> G["New Equilibrium Position\nKc CHANGES"]`} title="Le Châtelier's Principle — Decision Flowchart" description="Predicting the direction of equilibrium shift based on the type of change applied." />
+
+### Effect of Concentration
+
+Increasing the concentration of a **reactant** shifts equilibrium to the **right**.
+
+Increasing the concentration of a **product** shifts equilibrium to the **left**.
+
+| Action | Equilibrium Shift | Reason |
+|---|---|---|
+| Add more reactant | Right (→) | System removes excess reactant |
+| Remove reactant | Left (←) | System replaces removed reactant |
+| Add more product | Left (←) | System removes excess product |
+| Remove product | Right (→) | System replaces removed product |
+
+- Kc is **unchanged** by concentration changes.
+- Concentrations adjust, but the **ratio** defined by Kc is restored.
+
+### Effect of Pressure
+
+Pressure changes only affect equilibria involving **gases**.
+
+Pressure changes only produce a shift if there is a **different number of moles of gas** on each side.
+
+| Pressure Change | Equilibrium Shift | Reason |
+|---|---|---|
+| Increase pressure | Towards **fewer** moles of gas | Reduces volume occupied |
+| Decrease pressure | Towards **more** moles of gas | Expands to fill space |
+| Equal moles each side | **No shift** | No net effect on position |
+
+**Example:**
+
+<BlockMath math="N_2_{(g)} + 3H_2_{(g)} \rightleftharpoons 2NH_3_{(g)}" />
+
+- Left side: 1 + 3 = **4 moles of gas**
+- Right side: **2 moles of gas**
+- Increasing pressure → shifts **right** (towards 2 moles)
+
+<Callout type="tip">
+
+Always count moles of **gas** only. If a solid or liquid is present, ignore those species when counting moles for pressure calculations. IMAT past papers have tested equilibria with mixed states — only gas-phase species count.
+
+</Callout>
+
+### Effect of Temperature
+
+Temperature changes affect **both** the equilibrium position **and** the value of **Kc**.
+
+To apply Le Châtelier's principle for temperature:
+
+1. Identify whether the **forward reaction** is exothermic (<InlineMath math="\Delta H < 0" />) or endothermic (<InlineMath math="\Delta H > 0" />).
+2. Think of heat as a **product** (exothermic) or a **reactant** (endothermic).
+3. Increasing temperature adds heat → equilibrium shifts to **use up** that heat.
+
+| Forward Reaction | Temperature Increase | Equilibrium Shift | Effect on Kc |
+|---|---|---|---|
+| Exothermic (<InlineMath math="\Delta H < 0" />) | Increase T | **Left** (←) | **Decreases** |
+| Exothermic (<InlineMath math="\Delta H < 0" />) | Decrease T | **Right** (→) | **Increases** |
+| Endothermic (<InlineMath math="\Delta H > 0" />) | Increase T | **Right** (→) | **Increases** |
+| Endothermic (<InlineMath math="\Delta H > 0" />) | Decrease T | **Left** (←) | **Decreases** |
+
+**Memory rule:**
+- Exothermic forward reaction: higher T → Kc **decreases** (products less favoured).
+- Endothermic forward reaction: higher T → Kc **increases** (products more favoured).
+
+**Example — Haber Process:**
+
+<BlockMath math="N_2_{(g)} + 3H_2_{(g)} \rightleftharpoons 2NH_3_{(g)} \quad \Delta H = -92 \text{ kJ mol}^{-1}" />
+
+- Forward reaction is **exothermic**.
+- Increasing temperature shifts equilibrium **left** → less <InlineMath math="NH_3" /> produced.
+- Kc **decreases** with increasing temperature.
+- A compromise temperature (~450°C) is used industrially to maintain an acceptable rate.
+
+| Condition Changed | Shift | Kc Change |
+|---|---|---|
+| Increase T | Left (←) | Decreases |
+| Decrease T | Right (→) | Increases |
+| Increase P | Right (→) | No change |
+| Add catalyst (Fe) | No shift | No change |
+
+<Callout type="tip">
+
+The Haber Process is a classic IMAT exam context for Le Châtelier questions. Know that the iron catalyst **does not** change the position of equilibrium or Kc — it only speeds up the rate at which equilibrium is reached. This distinction between **rate** and **position** is a guaranteed distractor in IMAT MCQs.
+
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-Style — Le Châtelier & Kc)">
+
+**Question:** Consider the following equilibrium:
+
+<BlockMath math="2SO_{2(g)} + O_{2(g)} \rightleftharpoons 2SO_{3(g)} \quad \Delta H = -196 \text{ kJ mol}^{-1}" />
+
+Which of the following changes will **increase** the yield of <InlineMath math="SO_3" /> **and** increase the value of Kc?
+
+**A.** Increase temperature  
+**B.** Decrease temperature  
+**C.** Increase pressure  
+**D.** Add a vanadium(V) oxide catalyst  
+
+**Step-by-step solution:**
+
+1. Forward reaction is **exothermic** (<InlineMath math="\Delta H = -196 \text{ kJ mol}^{-1}" />).
+2. To increase yield of <InlineMath math="SO_3" />: shift equilibrium **right**.
+3. To shift right for an exothermic reaction: **decrease temperature**.
+4. Decreasing temperature also **increases Kc** (products become more favoured).
+5. Check other options:
+   - **A**: Increase T → shifts left, decreases Kc. ✗
+   - **C**: Increase P → shifts right (3 mol gas → 2 mol gas), but **does NOT change Kc**. ✗
+   - **D**: Catalyst → no shift, no Kc change. ✗
+
+**Answer: B**
+
+**Distractor analysis:**
+- Option **C** is a classic trap — pressure does shift the equilibrium right, increasing yield, but it does **not** change Kc. The question specifically asks for both yield increase **and** Kc increase.
+- Option **D** is the most common error — candidates incorrectly believe catalysts shift equilibrium position.
+
+</Callout>

@@ -1,0 +1,34 @@
+export const metadata = { title: "Solution to Question 12", authors: [{ name: "SME Clone" }], date: "03/21/2026" };
+
+
+
+To determine which pair of enzymes cannot function together, we need to find a pair whose functional pH ranges do not overlap. An enzyme's functional range is between its minimum and maximum pH values.
+
+Let's check the pH ranges for each pair:
+
+*   **A) Y and W:**
+    *   Enzyme Y range: pH 3.9 to 7.2
+    *   Enzyme W range: pH 8.0 to 12.1
+    *   There is no overlap between these two ranges. The highest pH for Y (7.2) is lower than the lowest pH for W (8.0). Therefore, they **cannot** function together.
+
+*   **B) W and Q:**
+    *   Enzyme W range: pH 8.0 to 12.1
+    *   Enzyme Q range: pH 1.3 to 9.5
+    *   The overlapping range is from pH 8.0 to 9.5. They can function together.
+
+*   **C) X and Y:**
+    *   Enzyme X range: pH 6.4 to 8.2
+    *   Enzyme Y range: pH 3.9 to 7.2
+    *   The overlapping range is from pH 6.4 to 7.2. They can function together.
+
+*   **D) Y and Z:**
+    *   Enzyme Y range: pH 3.9 to 7.2
+    *   Enzyme Z range: pH 4.0 to 8.5
+    *   The overlapping range is from pH 4.0 to 7.2. They can function together.
+
+*   **E) X and Z:**
+    *   Enzyme X range: pH 6.4 to 8.2
+    *   Enzyme Z range: pH 4.0 to 8.5
+    *   The overlapping range is from pH 6.4 to 8.2. They can function together.
+
+The only pair with no overlapping functional pH range is Y and W.

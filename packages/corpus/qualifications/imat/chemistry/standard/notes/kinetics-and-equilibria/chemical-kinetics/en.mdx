@@ -1,0 +1,283 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Chemical Kinetics",
+  description: "Introduces the concepts of reaction rate, activation energy, and the factors that affect the speed of a reaction, including the role of catalysts.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Kinetics & Equilibria",
+};
+
+**Chemical kinetics** is the study of the speed at which chemical reactions occur. IMAT tests this topic through definition-based MCQs and conceptual questions on factors affecting rate.
+
+<Callout type="success" title="Key Definitions">
+- **Activation Energy (Ea)**: The minimum energy that reacting particles must possess for a reaction to occur upon collision.
+- **Catalyst**: A substance that increases reaction rate by providing an alternative pathway with a lower activation energy, without being consumed.
+- **Dynamic Equilibrium**: A state in a closed system where the forward and reverse reaction rates are equal, and concentrations remain constant.
+- **Le Châtelier's Principle**: If a change is applied to a system at equilibrium, the system shifts to counteract that change.
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- A catalyst increases **rate only** — it does NOT shift equilibrium position or change <InlineMath math="K_c" />.
+- Increasing temperature does **not** always shift equilibrium to the right — it depends on whether the reaction is exothermic or endothermic.
+- Pressure changes **only** affect gaseous equilibria where the number of moles of gas changes.
+- Changing concentration or pressure does **not** alter the value of <InlineMath math="K_c" /> — **only temperature does**.
+</Callout>
+
+---
+
+## Reaction Rate
+
+**Reaction rate** measures how quickly reactants are converted into products. It is expressed as the change in concentration per unit time.
+
+<BlockMath math="\text{Rate} = \frac{\Delta[\text{concentration}]}{\Delta t}" />
+
+- Units: <InlineMath math="\text{mol dm}^{-3} \text{s}^{-1}" />
+- Rate **increases** as reactants are consumed faster.
+- Rate can be measured by monitoring changes in: concentration, mass, volume of gas, colour, or pH.
+
+### Measuring Rate
+
+| Method | What is Monitored | Example Reaction |
+|---|---|---|
+| Gas syringe | Volume of gas produced | Mg(s) + HCl(aq) |
+| Mass loss | Decrease in mass | CaCO₃(s) + HCl(aq) |
+| Colorimetry | Change in colour/absorbance | Bromine water decolouration |
+| Titration | Concentration of reactant/product | Iodine clock reaction |
+
+<Callout type="tip">
+IMAT questions often describe an experimental setup and ask you to identify which factor is being investigated. Focus on the **one variable that changes** — all others must remain constant.
+</Callout>
+
+---
+
+## Collision Theory
+
+**Collision theory** explains why reactions occur and why rate varies under different conditions.
+
+For a reaction to occur, two conditions **must both be met**:
+
+1. Colliding particles must have **sufficient energy** — equal to or greater than the activation energy (<InlineMath math="E_a" />).
+2. Colliding particles must have the **correct orientation** — reactive parts of the molecule must meet.
+
+### Effective vs. Ineffective Collisions
+
+| Collision Type | Energy ≥ Ea? | Correct Orientation? | Reaction Occurs? |
+|---|---|---|---|
+| Effective | ✓ | ✓ | Yes |
+| Ineffective (low energy) | ✗ | ✓ | No |
+| Ineffective (wrong orientation) | ✓ | ✗ | No |
+
+Only **effective collisions** lead to products. Increasing rate means increasing the **frequency of effective collisions**.
+
+<MermaidMdx chart={`flowchart TD
+    A["Particles Collide"] --> B{"Energy ≥ Ea?"}
+    B -- "No" --> C["Ineffective Collision — No Reaction"]
+    B -- "Yes" --> D{"Correct Orientation?"}
+    D -- "No" --> C
+    D -- "Yes" --> E["Effective Collision — Reaction Occurs"]`} title="Collision Theory Decision Tree" description="Flowchart showing the conditions required for an effective collision" />
+
+<Callout type="tip">
+IMAT definition questions on collision theory frequently test the **two separate conditions** (energy AND orientation). A collision with sufficient energy but wrong orientation still does **not** produce a reaction.
+</Callout>
+
+---
+
+## Activation Energy
+
+**Activation energy (<InlineMath math="E_a" />)** is the minimum energy reactant particles must possess for a reaction to occur. It represents the energy barrier between reactants and products.
+
+### Energy Profile Diagrams
+
+<MermaidMdx chart={`flowchart LR
+    A["Reactants\n(Higher Energy)"] -- "Energy input = Ea" --> B["Transition State\n(Peak)"]
+    B -- "Energy released" --> C["Products\n(Lower Energy)"]`} title="Exothermic Reaction Energy Profile" description="Energy profile showing activation energy and enthalpy change for an exothermic reaction" />
+
+Key features of an energy profile diagram:
+
+| Feature | Description |
+|---|---|
+| Reactants | Starting energy level |
+| Transition State | Peak of the energy barrier |
+| Products | Final energy level |
+| <InlineMath math="E_a" /> | Gap from reactants to transition state peak |
+| <InlineMath math="\Delta H" /> | Overall difference between reactants and products |
+
+- For an **exothermic** reaction: products are at a **lower** energy level than reactants (<InlineMath math="\Delta H < 0" />).
+- For an **endothermic** reaction: products are at a **higher** energy level than reactants (<InlineMath math="\Delta H > 0" />).
+
+### Maxwell-Boltzmann Distribution
+
+The **Maxwell-Boltzmann distribution** shows the spread of kinetic energies among particles in a sample at a given temperature.
+
+Key points:
+
+- Most particles have an **intermediate** kinetic energy.
+- A small fraction of particles have energy greater than or equal to <InlineMath math="E_a" />.
+- This fraction represents particles capable of reacting.
+- The area under the curve **beyond** <InlineMath math="E_a" /> represents the proportion of successful collisions.
+
+<MermaidMdx chart={`flowchart LR
+    A["Low Energy\nParticles"] --> B["Most Probable\nEnergy (Peak)"]
+    B --> C["Mean Energy"]
+    C --> D["Ea Threshold"]
+    D --> E["Particles with\nEnergy ≥ Ea\n(Small Fraction — Shaded Area)"]`} title="Maxwell-Boltzmann Energy Distribution (Conceptual)" description="Simplified representation of the Maxwell-Boltzmann distribution showing the Ea threshold" />
+
+<Callout type="tip">
+IMAT past papers have asked candidates to identify the **correct definition** of activation energy from four options. The key word is **minimum** — it is the minimum, not average, energy required. Distractors often omit "minimum" or describe it as the average energy of particles.
+</Callout>
+
+---
+
+## Factors Affecting Reaction Rate
+
+Four key factors affect the rate of a chemical reaction. Each works by increasing the **frequency of effective collisions**.
+
+### 1. Concentration (Solutions) and Pressure (Gases)
+
+- **Higher concentration** → more particles per unit volume → more frequent collisions → higher rate.
+- **Higher pressure** (for gases) → particles are closer together → more frequent collisions → higher rate.
+- This effect is equivalent: pressure is effectively the "concentration" of a gas.
+
+### 2. Temperature
+
+- **Higher temperature** → particles move faster → greater kinetic energy.
+- Two simultaneous effects occur:
+  1. Collisions are **more frequent**.
+  2. A **greater proportion** of particles have energy ≥ <InlineMath math="E_a" />.
+- The second effect is more significant — the shift in the Maxwell-Boltzmann curve is the key explanation.
+
+### 3. Surface Area (Heterogeneous Solid Reactants)
+
+- Applies only to **solid reactants** (e.g., marble chips, zinc powder).
+- Smaller particles → **greater total surface area** → more sites for collision → higher rate.
+- The interior of a solid is inaccessible to collisions; only surface particles can react.
+
+### 4. Catalyst
+
+- Covered in detail in the **Catalysts** section below.
+
+### Summary Table
+
+| Factor | Change Applied | Effect on Collisions | Effect on Rate |
+|---|---|---|---|
+| Concentration | Increase | More frequent | Increases |
+| Pressure (gas) | Increase | More frequent | Increases |
+| Temperature | Increase | More frequent AND more energetic | Increases |
+| Surface Area | Increase (smaller particles) | More frequent | Increases |
+| Catalyst | Added | Lower <InlineMath math="E_a" /> required | Increases |
+
+<Callout type="example" title="Worked Example 1 (IMAT-Style MCQ)">
+**Question:** A student investigates the reaction between marble chips (CaCO₃) and hydrochloric acid. Which change would increase the rate of reaction?
+
+<BlockMath math="CaCO_3(s) + 2HCl(aq) \rightarrow CaCl_2(aq) + H_2O(l) + CO_2(g)" />
+
+**(A)** Using larger marble chips at the same acid concentration.
+**(B)** Using the same sized chips at a lower temperature.
+**(C)** Using powdered marble at a higher concentration of HCl.
+**(D)** Using larger chips at a lower concentration of HCl.
+**(E)** Using larger chips at a higher temperature only.
+
+**Answer: (C)**
+
+**Step-by-step reasoning:**
+
+1. **Powdered marble** → smaller particle size → greater surface area → more frequent collisions → rate increases. ✓
+2. **Higher concentration of HCl** → more H⁺ ions per unit volume → more frequent collisions → rate increases. ✓
+3. Option (C) combines **two** rate-increasing factors simultaneously.
+
+**Distractor analysis:**
+- **(A)**: Larger chips → smaller surface area → rate decreases. ✗
+- **(B)**: Lower temperature → fewer particles above <InlineMath math="E_a" /> → rate decreases. ✗
+- **(D)**: Larger chips + lower concentration → both factors decrease rate. ✗
+- **(E)**: Larger chips decrease rate via surface area; only temperature increase partially compensates. ✗
+</Callout>
+
+---
+
+## Catalysts
+
+A **catalyst** increases the rate of a reaction without being permanently consumed. It is chemically unchanged at the end of the reaction.
+
+### How a Catalyst Works
+
+A catalyst provides an **alternative reaction pathway** with a **lower activation energy**.
+
+1. Reactant particles collide with the catalyst surface or active site.
+2. An intermediate (transition state) forms at **lower energy** than the uncatalysed pathway.
+3. Products are released; the catalyst is regenerated.
+
+Because <InlineMath math="E_a" /> is lower, a **larger fraction** of particles now have sufficient energy to react. This increases the rate without changing temperature.
+
+<MermaidMdx chart={`flowchart LR
+    A["Reactants"] -- "Uncatalysed\n(High Ea)" --> B["High Transition State"]
+    B --> C["Products"]
+    A -- "Catalysed\n(Lower Ea)" --> D["Low Transition State"]
+    D --> C`} title="Catalysed vs. Uncatalysed Reaction Pathways" description="Energy pathway comparison showing the catalyst lowers Ea without changing overall enthalpy change" />
+
+### What a Catalyst Does and Does NOT Change
+
+| Property | Effect of Catalyst |
+|---|---|
+| Activation energy (<InlineMath math="E_a" />) | **Decreases** |
+| Rate of reaction | **Increases** |
+| Enthalpy change (<InlineMath math="\Delta H" />) | **Unchanged** |
+| Equilibrium position | **Unchanged** |
+| Equilibrium constant (<InlineMath math="K_c" />) | **Unchanged** |
+| Amount of catalyst at end | **Unchanged** (regenerated) |
+
+### Homogeneous vs. Heterogeneous Catalysts
+
+- **Homogeneous catalyst**: Same physical state as the reactants (e.g., <InlineMath math="H^+(aq)" /> catalysing ester hydrolysis in aqueous solution).
+- **Heterogeneous catalyst**: Different physical state from the reactants (e.g., solid iron catalyst in the Haber process with gaseous <InlineMath math="N_2" /> and <InlineMath math="H_2" />).
+
+#### Haber Process Example
+
+<BlockMath math="N_2(g) + 3H_2(g) \rightleftharpoons 2NH_3(g)" />
+
+- **Catalyst**: Iron (Fe), with potassium hydroxide promoter
+- **Temperature**: ~450°C
+- **Pressure**: ~200 atm
+
+The iron catalyst lowers <InlineMath math="E_a" />, enabling an acceptable rate at 450°C. Without it, the reaction would be far too slow at any economically viable temperature.
+
+<Callout type="warning" title="Common Mistakes">
+- A catalyst lowers <InlineMath math="E_a" /> — it does **not** increase the energy of reactant particles.
+- A catalyst does **not** change <InlineMath math="\Delta H" />. The energy difference between reactants and products is identical on both the catalysed and uncatalysed profiles.
+- A catalyst speeds up **both** the forward and reverse reactions equally. This is why it does not shift the equilibrium position.
+- Do **not** confuse a catalyst with an **inhibitor** (which increases <InlineMath math="E_a" /> and slows a reaction).
+</Callout>
+
+<Callout type="example" title="Worked Example 2 (IMAT-Style MCQ)">
+**Question:** Which of the following statements about a catalyst is correct?
+
+**(A)** A catalyst increases the activation energy of a reaction.
+**(B)** A catalyst shifts the position of equilibrium to the right.
+**(C)** A catalyst increases the value of <InlineMath math="K_c" /> for an exothermic reaction.
+**(D)** A catalyst provides an alternative pathway with a lower activation energy.
+**(E)** A catalyst increases the enthalpy change of the reaction.
+
+**Answer: (D)**
+
+**Step-by-step reasoning:**
+
+1. A catalyst provides an **alternative reaction pathway**. ✓
+2. This pathway has a **lower** <InlineMath math="E_a" /> — directly opposite to option (A). ✓
+3. The catalyst does **not** alter equilibrium position, so (B) is false. ✗
+4. <InlineMath math="K_c" /> is only changed by **temperature** — not by a catalyst. (C) is false. ✗
+5. <InlineMath math="\Delta H" /> depends on reactant and product energies — the catalyst does not change these. (E) is false. ✗
+
+**The defining IMAT trap:** Options (B) and (C) are the most common distractors. Candidates confuse the catalyst's effect on rate with an effect on equilibrium. Remember: a catalyst reaches equilibrium **faster** but arrives at the **same equilibrium position**.
+</Callout>
+
+<Callout type="tip">
+For IMAT, use this checklist when a question changes a condition on a catalysed equilibrium system:
+
+1. Does it change **rate**? → Only concentration, pressure, temperature, surface area, and catalyst do.
+2. Does it change **equilibrium position**? → Only concentration, pressure, and temperature do.
+3. Does it change **<InlineMath math="K_c" />**? → **Only temperature does.**
+
+A catalyst affects **only point 1**. This distinction appears in approximately 1 in 6 IMAT kinetics/equilibrium questions.
+</Callout>

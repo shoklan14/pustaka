@@ -1,0 +1,237 @@
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Evolution and Natural Selection",
+  description: "Covers the core principles of evolutionary theory, including natural and artificial selection, and the genetic basis of evolutionary change.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Evolution and Biotechnology",
+};
+
+<Callout type="success" title="Key Definitions">
+- **Evolution**: The change in the genetic composition of a population from generation to generation; descent with modification from ancestral species.
+- **Natural Selection**: A process where individuals with certain inherited traits survive and reproduce at higher rates than others because of those traits.
+- **Mutation**: A change in the DNA sequence of an organism; the ultimate source of all new genetic variation.
+- **Germline mutation**: A mutation occurring in reproductive cells (sperm or egg); the only type passed on to offspring.
+- **Artificial Selection**: Humans deliberately choose which individuals breed, selecting for desirable traits over generations.
+- **Biotechnology**: The manipulation of organisms or their components to make useful products.
+</Callout>
+
+---
+
+## Theories of Evolution
+
+**Evolution** is the change in heritable characteristics of a population over successive generations. It is not something that happens to an individual. Populations evolve; individuals do not.
+
+### Darwin's Theory of Natural Selection
+
+Charles Darwin proposed that evolution is driven by **natural selection**. His theory rests on four key observations about the natural world.
+
+1. **Overproduction**: Organisms produce more offspring than can possibly survive.
+2. **Variation**: Individuals within a population differ from one another in their traits.
+3. **Heritability**: Many of those differences are passed from parent to offspring.
+4. **Differential survival**: Individuals whose traits suit the environment survive longer and reproduce more.
+5. **Adaptation**: Over many generations, favourable traits become more common in the population.
+
+The key idea is that **nature "selects"** which traits persist. Traits that improve survival or reproduction increase in frequency over time.
+
+<Callout type="warning">
+Natural selection is **not** the same as evolution. Natural selection is one **mechanism** that drives evolution. Evolution is the broader result — the change in a population's genetic make-up over time.
+</Callout>
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Darwin's Natural Selection — Step by Step",
+  "nodes": [
+    {"id": "n1", "label": "Overproduction", "category": "condition", "description": "More offspring are born than can survive"},
+    {"id": "n2", "label": "Variation", "category": "condition", "description": "Individuals differ in heritable traits"},
+    {"id": "n3", "label": "Struggle for survival", "category": "process", "description": "Limited resources mean not all survive"},
+    {"id": "n4", "label": "Differential reproduction", "category": "process", "description": "Better-adapted individuals survive and reproduce more"},
+    {"id": "n5", "label": "Inheritance of favourable traits", "category": "process", "description": "Offspring inherit advantageous traits"},
+    {"id": "n6", "label": "Adaptation over generations", "category": "outcome", "description": "Favourable traits increase in frequency in the population"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n3", "relationship": "leads to", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "combined with", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "results in", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "leads to", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "produces", "direction": "forward"}
+  ],
+  "annotations": []
+}} />
+
+<Callout type="tip">
+The three non-negotiable conditions for natural selection are: **variation**, **heritability**, and **differential reproduction**. If any one of these is absent, natural selection cannot operate. This distinction has appeared in conceptual questions across multiple IMAT papers.
+</Callout>
+
+---
+
+## The Genetic Basis of Evolution
+
+Evolution requires heritable change. That means the changes must be written into the **DNA** of a population. This section explains where that change comes from.
+
+### Mutations as the Source of Variation
+
+A **mutation** is any change in the DNA sequence of a cell. Mutations are the **ultimate source** of all new genetic variation.
+
+Key facts about mutations:
+
+- Mutations arise **randomly** — they do not occur "on purpose" in response to what the environment needs.
+- Most mutations are **neutral or harmful**; a small proportion may be beneficial.
+- Only mutations that occur in **germline cells** (sperm and egg cells) can be passed to offspring.
+- Somatic (body cell) mutations affect only the individual and are **not inherited**.
+
+<Callout type="warning" title="Common Mistakes">
+- **Individuals evolve during their lifetime** — FALSE. Only populations evolve, over generations.
+- **Mutations arise in response to environmental pressure** — FALSE. Mutations are random. The environment only selects which ones persist.
+- **All mutations are harmful** — FALSE. Most are neutral; some can be beneficial in the right environment.
+- **Somatic mutations drive evolution** — FALSE. Only germline mutations are heritable and therefore evolutionarily significant.
+</Callout>
+
+### Heredity and Environment
+
+Mutations alone do not drive evolution. The mutation must be **heritable** and then tested by the environment.
+
+- **Heredity** ensures that offspring resemble their parents. Favourable mutations are passed on.
+- **Environment** acts as the filter. It determines which variants survive and reproduce.
+- A mutation that is beneficial in one environment may be neutral or harmful in another.
+
+| Factor | Role in Evolution |
+|---|---|
+| Mutation | Creates new genetic variants (raw material) |
+| Heredity | Passes variants from parent to offspring |
+| Natural Selection | Filters variants — favourable ones persist |
+| Environment | Sets the "selection pressure" (what counts as favourable) |
+
+<Callout type="tip">
+The IMAT has tested the concept that **a mutation must occur in the germline to be evolutionarily significant**. This is the single most frequently tested idea from this subtopic. Memorise it exactly as stated.
+</Callout>
+
+---
+
+## Natural and Artificial Selection
+
+Both natural and artificial selection change the genetic composition of a population over time. They differ only in **who does the selecting**.
+
+### The Process of Natural Selection
+
+Natural selection works through the environment. Here is the full sequence:
+
+1. A population contains individuals with **different inherited traits** (due to past mutations and sexual reproduction).
+2. The environment presents a **selection pressure** — a factor that affects survival (e.g., a predator, a disease, a food shortage).
+3. Individuals with traits that help them cope with that pressure **survive and reproduce more**.
+4. Those individuals pass their **favourable alleles** on to their offspring.
+5. In the next generation, the favourable allele is **more common** in the population.
+6. Repeated over many generations, this causes the population to become **better adapted** to its environment.
+
+**Key point**: Natural selection does not create new traits. It simply changes **how common** existing variants are.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "cycle",
+  "subject": "biology",
+  "title": "Natural Selection Over Generations",
+  "nodes": [
+    {"id": "n1", "label": "Genetic variation in population", "category": "starting_condition", "description": "Individuals carry different alleles due to mutation and recombination"},
+    {"id": "n2", "label": "Environmental selection pressure", "category": "process", "description": "e.g. predation, disease, competition for food"},
+    {"id": "n3", "label": "Differential survival & reproduction", "category": "process", "description": "Individuals with favourable traits reproduce more"},
+    {"id": "n4", "label": "Favourable alleles passed to offspring", "category": "process", "description": "Germline inheritance ensures traits are heritable"},
+    {"id": "n5", "label": "Change in allele frequency", "category": "outcome", "description": "Favourable allele becomes more common in next generation"},
+    {"id": "n6", "label": "Population better adapted over time", "category": "outcome", "description": "Repeated over many generations → adaptation"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "exposed to", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "causes", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "leads to", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "results in", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "accumulates as", "direction": "forward"},
+    {"from": "n6", "to": "n1", "relationship": "new population has variation for next cycle", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "note", "label": "Mutation adds NEW variants at this stage", "attachedTo": "n1"}
+  ]
+}} />
+
+### Artificial Selection (Selective Breeding)
+
+**Artificial selection** (also called selective breeding) is when **humans** choose which individuals reproduce. The goal is to increase the frequency of desirable traits in a population.
+
+The steps are:
+
+1. Identify individuals in a population that show a **desired trait** (e.g., high milk yield in cattle).
+2. Allow **only those individuals** to breed with each other.
+3. Offspring that show the desired trait most strongly are selected for the **next round** of breeding.
+4. Repeat over many generations until the trait is reliably expressed in the population.
+
+**Examples of artificial selection:**
+
+- **Dogs**: All modern breeds were selected from wolves over thousands of years.
+- **Crop plants**: Modern wheat produces far more grain than wild ancestors due to selective breeding.
+- **Cattle**: Dairy breeds selected for high milk production; beef breeds for muscle mass.
+
+| Feature | Natural Selection | Artificial Selection |
+|---|---|---|
+| Who selects? | The environment | Humans |
+| Goal | Survival in the environment | Human-defined desirable traits |
+| Speed | Slow (thousands of generations) | Fast (decades to centuries) |
+| Direction | Unpredictable — set by environment | Directed — set by humans |
+
+<Callout type="tip">
+Artificial selection and natural selection share the same underlying mechanism: **heritable variation + differential reproduction = change in allele frequency**. The only difference is what applies the selection pressure.
+</Callout>
+
+---
+
+<Callout type="example" title="Worked Example 1 — Natural Selection Conditions">
+**Question**: A small island population of mice includes individuals with brown fur and individuals with white fur. A new predator arrives that hunts by sight in open grassland. Which of the following is a **necessary condition** for natural selection to change the fur colour of the mouse population over time?
+
+A) The predator must be able to detect both brown and white mice equally.
+
+B) The fur colour difference must be caused by a heritable genetic difference.
+
+C) White-furred mice must outnumber brown-furred mice in the original population.
+
+D) The mice must be able to change their fur colour in response to the environment.
+
+E) The predator must hunt during the day only.
+
+**Step 1**: Identify the three conditions for natural selection: **variation**, **heritability**, and **differential survival/reproduction**.
+
+**Step 2**: Check each option.
+- A is incorrect — if the predator detects both equally, there is no differential survival, so this actually prevents natural selection.
+- **B is correct** — fur colour must be heritable (passed from parent to offspring via genes) for natural selection to shift the population's genetic make-up. If it isn't heritable, the change dies with the individual.
+- C is incorrect — the starting frequency of each variant does not determine whether natural selection can occur.
+- D is incorrect — individual organisms do not change their traits in response to the environment. This is a classic Lamarckian error.
+- E is incorrect — time of hunting is irrelevant to the mechanism of natural selection.
+
+**Answer: B**
+</Callout>
+
+<Callout type="example" title="Worked Example 2 — Germline vs Somatic Mutations">
+**Question**: A skin cell in a human develops a mutation in the gene controlling cell division. A sperm cell in the same individual also develops a different mutation in the same gene. Which statement is correct regarding the evolutionary significance of these mutations?
+
+A) Both mutations are evolutionarily significant because they affect the same gene.
+
+B) The skin cell mutation is evolutionarily significant because skin cells divide frequently.
+
+C) Neither mutation is evolutionarily significant because both are harmful.
+
+D) Only the sperm cell mutation is evolutionarily significant because it can be passed to offspring.
+
+E) Both mutations are evolutionarily significant if the individual survives.
+
+**Step 1**: Recall the rule — for a mutation to be **evolutionarily significant**, it must occur in **germline cells** (sperm or egg). Only germline mutations can be inherited by offspring.
+
+**Step 2**: Classify each mutation.
+- The skin cell mutation is a **somatic mutation**. It affects only that individual's body cells. It cannot be passed to offspring. It has no evolutionary significance.
+- The sperm cell mutation is a **germline mutation**. It can be passed to offspring. It is evolutionarily significant.
+
+**Step 3**: Eliminate wrong answers.
+- A is incorrect — the gene affected does not determine heritability; the cell type does.
+- B is incorrect — frequency of division is irrelevant to evolutionary significance.
+- C is incorrect — whether a mutation is harmful does not determine whether it is evolutionarily significant.
+- E is incorrect — survival of the individual does not make somatic mutations heritable.
+
+**Answer: D**
+</Callout>

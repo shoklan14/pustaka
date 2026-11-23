@@ -1,0 +1,362 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Biochemistry and Water",
+  description: "Explores the fundamental chemical principles of life, focusing on the unique properties of water and the role of weak interactions in biological systems.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "The Chemistry of Life",
+};
+
+<Callout type="success" title="Key Definitions">
+- **Polarity**: An uneven distribution of electrical charge across a molecule, creating partial positive and negative ends.
+- **Hydrogen bond**: A weak attraction between a slightly positive hydrogen atom and a slightly negative atom (usually oxygen or nitrogen) on a nearby molecule.
+- **Cohesion**: The attraction between molecules of the same substance.
+- **Adhesion**: The attraction between molecules of different substances.
+- **Specific heat capacity**: The amount of energy needed to raise the temperature of 1 kg of a substance by 1°C.
+- **Latent heat of vaporisation**: The energy required to convert a liquid into a gas without changing its temperature.
+- **Buffer**: A solution that resists changes in pH when small amounts of acid or base are added.
+- **Homeostasis**: The maintenance of a stable internal environment within an organism, despite external fluctuations.
+- **Denaturation**: The process in which a protein loses its three-dimensional shape due to extreme heat or pH, causing loss of function.
+- **Enzyme**: A biological catalyst, typically a protein, that speeds up a biochemical reaction by lowering its activation energy.
+- **Polymer**: A large molecule made of many repeating units called monomers, linked together.
+</Callout>
+
+## The Unique Properties of Water
+
+Water is arguably the most important molecule in biology. It makes up around 70% of the human body and is the medium in which almost all biochemical reactions occur.
+
+### Polarity and Hydrogen Bonding
+
+A water molecule (<InlineMath math="H_2O"  />) consists of one oxygen atom bonded to two hydrogen atoms. The key to all of water's special properties is its **polarity**.
+
+Here is why water is polar:
+
+1. Oxygen is much more electronegative than hydrogen.
+2. This means oxygen pulls the shared electrons closer to itself.
+3. The oxygen end of the molecule gains a slight negative charge (<InlineMath math="\delta-" />).
+4. Each hydrogen end gains a slight positive charge (<InlineMath math="\delta+" />).
+5. The molecule is bent (not linear), so the charges do not cancel out.
+6. This creates a **permanent dipole** across the molecule.
+
+Because water molecules are polar, they attract each other. The <InlineMath math="\delta+" /> hydrogen of one molecule is attracted to the <InlineMath math="\delta-" /> oxygen of another. This attraction is a **hydrogen bond**.
+
+**Key facts about hydrogen bonds in water:**
+- Each water molecule can form up to **4 hydrogen bonds** at once.
+- Hydrogen bonds are individually **weak** — they break and reform constantly.
+- Collectively, they give water many of its unique properties.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "radial_system",
+  "subject": "biology",
+  "title": "Hydrogen Bonding in Water",
+  "nodes": [
+    {"id": "n1", "label": "Central H₂O", "category": "molecule", "description": "Central water molecule with δ- oxygen and δ+ hydrogens"},
+    {"id": "n2", "label": "H₂O (above)", "category": "molecule", "description": "Neighbouring water molecule"},
+    {"id": "n3", "label": "H₂O (below)", "category": "molecule", "description": "Neighbouring water molecule"},
+    {"id": "n4", "label": "H₂O (left)", "category": "molecule", "description": "Neighbouring water molecule"},
+    {"id": "n5", "label": "H₂O (right)", "category": "molecule", "description": "Neighbouring water molecule"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "hydrogen bond", "direction": "bidirectional"},
+    {"from": "n1", "to": "n3", "relationship": "hydrogen bond", "direction": "bidirectional"},
+    {"from": "n1", "to": "n4", "relationship": "hydrogen bond", "direction": "bidirectional"},
+    {"from": "n1", "to": "n5", "relationship": "hydrogen bond", "direction": "bidirectional"}
+  ],
+  "annotations": [
+    {"type": "label", "label": "Up to 4 H-bonds per molecule", "attachedTo": "n1"}
+  ]
+}} />
+
+<Callout type="tip">
+Questions on water polarity appear in roughly 1 in every 10 IMAT papers. A reliable trick: draw the water molecule in your head. The bent shape is the reason it is polar — a linear molecule would have charges that cancel.
+</Callout>
+
+### Cohesion, Adhesion, and Surface Tension
+
+Hydrogen bonds between water molecules produce two crucial forces.
+
+**Cohesion** is the attraction between water molecules themselves.
+- It gives water high **surface tension** — a "skin-like" layer at the surface.
+- It allows water to be pulled up through xylem vessels in plants (**transpiration stream**).
+
+**Adhesion** is the attraction between water molecules and other surfaces.
+- Water sticks to the walls of xylem vessels (adhesion to cellulose).
+- This helps water travel up against gravity through narrow tubes (**capillary action**).
+
+| Property | Cause | Biological Example |
+|---|---|---|
+| Cohesion | H-bonds between water molecules | Water transport in xylem |
+| Adhesion | H-bonds between water and other molecules | Capillary action in xylem |
+| Surface tension | Cohesion at the water surface | Pond skaters walking on water |
+
+### High Specific Heat Capacity and Latent Heat of Vaporisation
+
+Water absorbs a large amount of heat before its temperature rises. This is its **high specific heat capacity**.
+
+Why does this happen?
+1. When heat energy is added to water, most energy is used to break hydrogen bonds.
+2. Little energy is left over to increase the kinetic energy of the molecules.
+3. Kinetic energy determines temperature — so temperature rises slowly.
+
+**Biological significance:**
+- Aquatic environments stay at a stable temperature. This protects organisms living in water from sudden thermal changes.
+- Body fluids (e.g., blood, cytoplasm) resist rapid temperature swings, supporting **homeostasis**.
+
+Water also has a **high latent heat of vaporisation**. This means a large amount of energy is needed to evaporate water — to turn liquid water into water vapour.
+
+**Biological significance:**
+- When water evaporates from the skin as sweat, it carries a large amount of heat away with it.
+- This is an efficient cooling mechanism for mammals.
+- Similarly, plants lose heat via **transpiration** from leaf surfaces.
+
+<Callout type="warning">
+Do not confuse specific heat capacity with latent heat of vaporisation. Specific heat capacity is about **raising temperature**. Latent heat of vaporisation is about **changing state** (liquid → gas) with no temperature change.
+</Callout>
+
+### Water as a Universal Solvent
+
+Water is called the **universal solvent** because it can dissolve more substances than any other liquid.
+
+Here is how it dissolves an ionic compound (e.g., salt, <InlineMath math="NaCl"  />):
+
+1. The <InlineMath math="\delta-" /> oxygen of water is attracted to the positive <InlineMath math="Na^+"  /> ions.
+2. The <InlineMath math="\delta+" /> hydrogen of water is attracted to the negative <InlineMath math="Cl^-"  /> ions.
+3. Water molecules surround and separate the ions.
+4. The ions become **hydrated** (surrounded by a shell of water molecules).
+5. The substance is now dissolved — it is the **solute** in an aqueous **solution**.
+
+Water can also dissolve **polar molecules** (e.g., glucose, amino acids) because their partial charges interact with water molecules in the same way.
+
+**Why this matters for biology:**
+- Ions and polar molecules can be transported in blood plasma and cytoplasm.
+- Metabolic reactions occur in aqueous solution.
+- Nutrients and waste products dissolve in water for transport across membranes.
+
+**Substances that do NOT dissolve in water:**
+- Non-polar molecules (e.g., lipids) cannot interact with water's partial charges.
+- These are described as **hydrophobic** ("water-fearing").
+
+<Callout type="example" title="Worked Example — IMAT Style (Definition / Recall)">
+**Question:** Which of the following best explains why water is described as a "universal solvent"?
+
+A) Water has a very high boiling point, so it remains liquid across a wide temperature range.
+B) Water molecules are non-polar and can interact with all types of molecules.
+C) The partial charges on water molecules allow it to attract and surround both positive and negative ions.
+D) Water forms covalent bonds with solute molecules, holding them in solution.
+E) Water has a low density, allowing solutes to float within it.
+
+**Step 1:** Identify what a universal solvent means — a liquid that dissolves many substances.
+
+**Step 2:** Recall that water dissolves ionic/polar substances because of its partial charges (δ+ and δ−).
+
+**Step 3:** Check each option:
+- A is about boiling point — unrelated to dissolving ability. ✗
+- B is wrong — water IS polar, not non-polar. ✗
+- C correctly describes the electrostatic attraction between water's partial charges and ions. ✓
+- D is wrong — water forms hydrogen bonds, not covalent bonds, with solutes. ✗
+- E is wrong — density has nothing to do with dissolving. ✗
+
+**Answer: C**
+</Callout>
+
+## The Importance of Weak Interactions
+
+Individual **weak interactions** are far less strong than covalent bonds. However, hundreds or thousands of them acting together hold biological molecules in precise three-dimensional shapes. This is central to how proteins and DNA function.
+
+### Hydrogen Bonds in Biological Molecules
+
+Hydrogen bonds are not unique to water. They form wherever a <InlineMath math="\delta+" /> hydrogen atom on one molecule is near a <InlineMath math="\delta-" /> oxygen or nitrogen on another.
+
+**Where hydrogen bonds are critical:**
+
+- **DNA double helix:** The two strands are held together by hydrogen bonds between complementary bases (A–T: 2 H-bonds; G–C: 3 H-bonds). This allows strands to be separated for replication and transcription.
+- **Protein secondary structure:** Hydrogen bonds between the C=O and N–H groups of the peptide backbone create **alpha helices** and **beta pleated sheets**.
+- **Enzyme–substrate interactions:** H-bonds contribute to the precise fit between an enzyme's active site and its substrate.
+
+<Callout type="tip">
+G–C base pairs have 3 hydrogen bonds; A–T base pairs have 2. DNA with a higher G–C content is more stable at high temperatures. This has appeared as a reasoning question in IMAT-style papers.
+</Callout>
+
+### Ionic Bonds in Aqueous Environments
+
+An **ionic bond** (also called an electrostatic interaction) forms between oppositely charged groups.
+
+In proteins:
+- Some R-groups (side chains) of amino acids carry a positive charge (e.g., lysine, arginine).
+- Others carry a negative charge (e.g., aspartate, glutamate).
+- Opposite charges attract, helping to stabilise the protein's **tertiary structure**.
+
+**Important note:** In aqueous solution, ionic bonds between free ions are weaker than in dry salts, because water molecules compete to surround the ions. However, inside a folded protein (away from water), ionic bonds can be quite strong.
+
+### Van der Waals Forces
+
+**Van der Waals forces** are the weakest of all intermolecular interactions. They arise from temporary, random fluctuations in electron distribution around any molecule.
+
+1. At any moment, electrons may be slightly unevenly distributed in a molecule.
+2. This creates a tiny, temporary dipole.
+3. This temporary dipole induces a dipole in a neighbouring molecule.
+4. The two temporary dipoles attract each other.
+
+**Key points:**
+- Van der Waals forces only act over very short distances.
+- A single van der Waals interaction is negligible.
+- When many non-polar groups are packed closely together (e.g., inside a folded protein), thousands of van der Waals forces act together and provide significant stability.
+
+### Hydrophobic Interactions and Protein Folding
+
+**Hydrophobic interactions** are not true bonds. They are the tendency of non-polar groups to cluster away from water.
+
+Here is what happens when a protein folds in an aqueous environment:
+
+1. The protein chain contains a mix of polar (hydrophilic) and non-polar (hydrophobic) R-groups.
+2. Non-polar R-groups are repelled by the surrounding water molecules.
+3. These non-polar groups cluster together in the interior of the protein.
+4. This minimises their contact with water.
+5. Polar R-groups remain on the outside, facing the aqueous environment.
+6. This folding produces the precise **tertiary structure** of the protein.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Protein Folding: Role of Weak Interactions",
+  "nodes": [
+    {"id": "n1", "label": "Linear polypeptide chain", "category": "structure", "description": "Sequence of amino acids — primary structure"},
+    {"id": "n2", "label": "Secondary structure forms", "category": "structure", "description": "H-bonds between backbone groups → alpha helices and beta sheets"},
+    {"id": "n3", "label": "Tertiary structure forms", "category": "structure", "description": "Hydrophobic R-groups fold inward; H-bonds, ionic bonds, van der Waals between R-groups"},
+    {"id": "n4", "label": "Functional 3D protein", "category": "structure", "description": "Correct active site shape; ready to bind substrate or perform structural role"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "hydrogen bonds form along backbone", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "hydrophobic interactions, ionic bonds, van der Waals", "direction": "forward"},
+    {"from": "n3", "to": "n4", "relationship": "stable 3D shape achieved", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "warning", "label": "Denaturation reverses n3 → n1 by breaking weak interactions", "attachedTo": "n3"}
+  ]
+}} />
+
+**Why this matters:**
+- If the temperature rises too high, or pH changes, these weak interactions break.
+- The protein unfolds — this is **denaturation**.
+- The protein loses its shape and can no longer function (e.g., an enzyme can no longer bind its substrate).
+
+<Callout type="warning" title="Common Mistakes">
+- **Confusing condensation and hydrolysis:** Condensation (dehydration synthesis) joins monomers together and releases water. Hydrolysis breaks polymers apart by adding water. These are opposite reactions.
+- **Thinking lipids are polymers:** Lipids are NOT true polymers. They are not made of repeating monomer units. Do not refer to fatty acids as "monomers of lipids" in an exam answer.
+- **Thinking enzymes are used up:** Enzymes are catalysts. They are not consumed during a reaction. They are released unchanged and can catalyse the same reaction again.
+- **Misreading enzyme inhibition graphs:** Competitive inhibitors increase the apparent Km (more substrate needed) but do not change Vmax. Non-competitive inhibitors lower Vmax but do not change Km.
+- **Confusing starch, glycogen, and cellulose:** All are made of glucose, but their linkages differ. Starch (energy store in plants), glycogen (energy store in animals/fungi), cellulose (structural in plant cell walls — β-1,4 glycosidic bonds make it indigestible to most animals).
+</Callout>
+
+## Acids, Bases, and Biological Buffers
+
+Enzymes and other proteins only function within a narrow pH range. Small changes in pH can disrupt the weak interactions that maintain protein structure. This is why the body tightly regulates pH.
+
+### The pH Scale and its Logarithmic Nature
+
+**pH** is a measure of the concentration of hydrogen ions (<InlineMath math="H^+"  />) in a solution.
+
+<BlockMath math="\text{pH} = -\log_{10}[\text{H}^+]" />
+
+Key points about the pH scale:
+
+- The scale runs from **0 to 14**.
+- **pH 7** is neutral (pure water at 25°C).
+- **pH < 7** is acidic (more H⁺ ions).
+- **pH > 7** is alkaline/basic (fewer H⁺ ions).
+- The scale is **logarithmic**: a change of 1 pH unit means a 10× change in H⁺ concentration.
+
+**Example:** pH 5 has **10 times more** H⁺ ions than pH 6, and **100 times more** than pH 7.
+
+| pH | [H⁺] (mol/L) | Description |
+|---|---|---|
+| 1 | 0.1 | Strongly acidic (stomach acid) |
+| 7 | 0.0000001 | Neutral (pure water) |
+| 7.4 | ~0.00000004 | Human blood (normal) |
+| 14 | 0.00000000000001 | Strongly alkaline |
+
+**An acid** is a substance that donates H⁺ ions when dissolved in water.
+**A base** is a substance that accepts H⁺ ions (or donates OH⁻ ions).
+
+### The Bicarbonate Buffer System in Blood
+
+Human blood must be maintained at **pH 7.35–7.45**. Even small deviations are dangerous. The **bicarbonate buffer system** maintains this narrow range.
+
+The system works through the following equilibrium:
+
+<BlockMath math="CO_2 + H_2O \rightleftharpoons H_2CO_3 \rightleftharpoons H^+ + HCO_3^-"  />
+
+Here is how it responds to changes in pH:
+
+**If pH drops (too acidic — too many H⁺ ions):**
+
+1. Excess H⁺ ions are present in the blood.
+2. H⁺ combines with <InlineMath math="HCO_3^-"  /> (bicarbonate ions).
+3. This produces <InlineMath math="H_2CO_3"  /> (carbonic acid).
+4. Carbonic acid rapidly breaks down into <InlineMath math="CO_2"  /> and <InlineMath math="H_2O"  />.
+5. <InlineMath math="CO_2"  /> is exhaled by the lungs.
+6. H⁺ concentration falls, and pH rises back to normal.
+
+**If pH rises (too alkaline — too few H⁺ ions):**
+
+1. Carbonic acid (<InlineMath math="H_2CO_3"  />) donates H⁺ ions.
+2. H⁺ concentration rises.
+3. pH falls back to normal.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "reaction_chain",
+  "subject": "biology",
+  "title": "Bicarbonate Buffer System in Blood",
+  "nodes": [
+    {"id": "n1", "label": "CO₂ + H₂O", "category": "reactant", "description": "Carbon dioxide dissolved in blood plasma"},
+    {"id": "n2", "label": "H₂CO₃", "category": "intermediate", "description": "Carbonic acid — unstable intermediate"},
+    {"id": "n3", "label": "H⁺ + HCO₃⁻", "category": "product", "description": "Hydrogen ion and bicarbonate ion"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "catalysed by carbonic anhydrase", "direction": "bidirectional"},
+    {"from": "n2", "to": "n3", "relationship": "dissociation", "direction": "bidirectional"}
+  ],
+  "annotations": [
+    {"type": "output", "label": "If pH drops: equilibrium shifts left → CO₂ exhaled", "attachedTo": "n1"},
+    {"type": "output", "label": "If pH rises: H₂CO₃ donates H⁺ → pH falls", "attachedTo": "n2"}
+  ]
+}} />
+
+**Why buffer systems are important:**
+- Enzymes have an **optimum pH**. Outside this range, weak interactions in the active site are disrupted.
+- Extreme pH changes cause **denaturation** of proteins.
+- The bicarbonate system is the primary buffer in blood. The lungs and kidneys also help regulate pH over longer timescales.
+
+<Callout type="example" title="Worked Example — IMAT Style (Buffers and pH)">
+**Question:** A patient is hyperventilating (breathing too fast). Which of the following best describes the effect on blood pH and why?
+
+A) Blood pH decreases, because CO₂ accumulates in the blood.
+B) Blood pH increases, because excess CO₂ is exhaled, reducing H⁺ concentration.
+C) Blood pH stays the same, because the bicarbonate buffer fully compensates.
+D) Blood pH decreases, because bicarbonate ions are lost through the kidneys.
+E) Blood pH increases, because more oxygen enters the blood, reducing acidity.
+
+**Step 1:** Recall the bicarbonate equilibrium: <InlineMath math="CO_2 + H_2O \rightleftharpoons H_2CO_3 \rightleftharpoons H^+ + HCO_3^-"  />
+
+**Step 2:** Hyperventilation means the lungs are removing CO₂ faster than normal.
+
+**Step 3:** Removing CO₂ shifts the equilibrium to the left. Less H₂CO₃ forms, so fewer H⁺ ions are produced.
+
+**Step 4:** Fewer H⁺ ions means lower H⁺ concentration, which means **pH rises** (more alkaline). This is called **respiratory alkalosis**.
+
+**Step 5:** Check options:
+- A is wrong — CO₂ is being removed, not accumulating. ✗
+- B correctly states pH increases because CO₂ is exhaled and H⁺ falls. ✓
+- C is wrong — rapid hyperventilation can overwhelm the buffer. ✗
+- D is wrong — this describes a renal mechanism, not relevant here. ✗
+- E is wrong — oxygen does not directly affect H⁺ concentration. ✗
+
+**Answer: B**
+</Callout>
+
+<Callout type="tip">
+The bicarbonate buffer system is tested frequently in the context of physiology as well as chemistry. Remember: more CO₂ in blood → more H⁺ → lower pH (acidosis). Less CO₂ in blood → fewer H⁺ → higher pH (alkalosis). This logic appears in both respiratory and renal physiology questions.
+</Callout>

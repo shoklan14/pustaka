@@ -1,0 +1,234 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Properties of Organic Compounds",
+  description: "Discusses the physical and chemical properties of different organic families, such as acidity and basicity.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Organic Chemistry",
+};
+
+The physical and chemical properties of organic compounds are directly determined by their **functional groups**. IMAT questions frequently test boiling point trends, hydrogen bonding, solubility, and acid-base behaviour of different organic families.
+
+<Callout type="success" title="Key Definitions">
+- **Structural Isomers**: Compounds with the same molecular formula but different atomic arrangements.
+- **Functional Group**: A specific atom or bond arrangement responsible for a molecule's characteristic reactions.
+- **Hydrocarbon**: An organic compound containing only carbon and hydrogen atoms.
+- **Hydrogen Bond**: An intermolecular attraction between a δ+ H atom bonded to N, O, or F, and a lone pair on another N, O, or F atom.
+- **Van der Waals Forces**: Weak, temporary dipole-induced dipole intermolecular attractions present in all organic molecules.
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- Confusing **amides** (contain C=O and N-H; neutral) with **amines** (no C=O; basic). These are not interchangeable.
+- Thinking **ethers** contain a C=O bond. They do not. Ethers have a C–O–C linkage only.
+- Mistaking an **aldehyde** (terminal C=O, always at end of chain) for a **ketone** (internal C=O, flanked by two carbons).
+- Forgetting that **amides are neutral** despite containing nitrogen. The lone pair is delocalized into the C=O.
+- Confusing **structural isomers** (same formula, different connectivity) with **stereoisomers** (same connectivity, different spatial arrangement).
+- Counting hydrogen atoms incorrectly from a **skeletal formula** — remember each line-end and vertex is a carbon; fill remaining bonds with H.
+</Callout>
+
+---
+
+## Physical Properties
+
+### Boiling Point Trends
+
+**Boiling point** depends on the strength of the intermolecular forces that must be overcome.
+
+**Van der Waals forces** increase with molecular size. Longer carbon chains = more electrons = stronger temporary dipoles.
+
+| Alkane | Molecular Formula | Boiling Point (°C) |
+|---|---|---|
+| Methane | <InlineMath math="CH_4" /> | −162 |
+| Butane | <InlineMath math="C_4H_{10}" /> | −1 |
+| Octane | <InlineMath math="C_8H_{18}" /> | +126 |
+
+**Rule:** Boiling point increases as chain length increases within the same homologous series.
+
+**Branched isomers** have lower boiling points than their straight-chain counterparts. Branching reduces the surface area available for Van der Waals contact.
+
+### Hydrogen Bonding and Boiling Points
+
+**Hydrogen bonds** are stronger than Van der Waals forces alone. They require significantly more energy to break.
+
+A hydrogen bond forms when:
+1. A hydrogen atom is covalently bonded to N, O, or F.
+2. That H atom is attracted to a lone pair on a neighbouring N, O, or F atom.
+
+The following functional groups can form hydrogen bonds:
+
+| Functional Group | Family | H-Bond Donor? | H-Bond Acceptor? |
+|---|---|---|---|
+| –OH | Alcohols | ✓ Yes | ✓ Yes |
+| –COOH | Carboxylic acids | ✓ Yes | ✓ Yes |
+| –NH₂ / –NH– | Amines | ✓ Yes | ✓ Yes |
+| –CONH– | Amides | ✓ Yes | ✓ Yes |
+| C=O | Aldehydes / Ketones | ✗ No | ✓ Yes |
+| C–O–C | Ethers | ✗ No | ✓ Yes (weak) |
+| C–H only | Alkanes | ✗ No | ✗ No |
+
+**Key consequence:** Alcohols, carboxylic acids, amines, and amides have significantly higher boiling points than alkanes of similar molecular mass.
+
+**Example:** Ethanol (<InlineMath math="M_r = 46" />) boils at 78 °C. Propane (<InlineMath math="M_r = 44" />) boils at −42 °C. The difference is entirely due to hydrogen bonding in ethanol.
+
+Carboxylic acids have especially high boiling points. They form **dimers** in the liquid phase via two simultaneous hydrogen bonds between two –COOH groups.
+
+<MermaidMdx chart={`flowchart LR
+  A["Alkanes\n(Van der Waals only)\nLowest BP"] --> B["Ethers / Aldehydes / Ketones\n(Dipole-dipole + VdW)\nMedium BP"]
+  B --> C["Alcohols / Amines\n(H-bonds as donor & acceptor)\nHigher BP"]
+  C --> D["Carboxylic Acids / Amides\n(Strong H-bonds + dimerisation)\nHighest BP"]`} title="Relative Boiling Point Hierarchy by Functional Group" description="How intermolecular forces determine boiling point across organic families" />
+
+<Callout type="tip">
+IMAT frequently asks you to rank compounds by boiling point. Always identify the functional group first, then apply: carboxylic acid > amide > alcohol ≈ amine > ketone/aldehyde > ether > alkane (for similar molecular masses).
+</Callout>
+
+### Solubility in Water
+
+**Solubility** depends on the ability of a molecule to form hydrogen bonds with water molecules.
+
+**General rule:** "Like dissolves like." Polar functional groups increase water solubility.
+
+| Family | Solubility in Water | Reason |
+|---|---|---|
+| Short-chain alcohols (C1–C4) | Soluble | –OH forms H-bonds with water |
+| Long-chain alcohols (C5+) | Insoluble / limited | Non-polar alkyl chain dominates |
+| Short-chain carboxylic acids (C1–C4) | Soluble | –COOH is both H-bond donor and acceptor |
+| Long-chain carboxylic acids | Insoluble | Large hydrophobic chain |
+| Alkanes | Insoluble | No polar groups; cannot H-bond with water |
+| Amines (small) | Soluble | N–H forms H-bonds with water |
+
+**Key IMAT trap:** Longer chain = less soluble, regardless of the functional group present. The hydrophobic carbon chain disrupts the hydrogen bonding network of water.
+
+---
+
+## Acidity and Basicity
+
+### Carboxylic Acids — Weak Acids
+
+**Carboxylic acids** are **weak acids**. They partially dissociate in water.
+
+The –COOH group donates a proton (<InlineMath math="H^+" />) from the hydroxyl oxygen to water:
+
+<BlockMath math="CH_3COOH_{(aq)} + H_2O_{(l)} \rightleftharpoons CH_3COO^-_{(aq)} + H_3O^+_{(aq)}" />
+
+1. The O–H bond in –COOH is polar. The oxygen is highly electronegative.
+2. The proton is donated to a water molecule.
+3. The resulting **carboxylate ion** (<InlineMath math="CH_3COO^-" />) is **stabilized by resonance delocalization** of the negative charge across both oxygen atoms.
+4. This delocalization makes the carboxylate ion relatively stable, which is why carboxylic acids are more acidic than alcohols.
+
+**Alcohols are not acidic** under normal conditions. The O–H in an alcohol does not dissociate readily because the resulting alkoxide ion (<InlineMath math="RO^-" />) is not resonance-stabilized.
+
+### Phenols — Weakly Acidic
+
+**Phenols** contain an –OH group directly attached to a benzene ring.
+
+1. The benzene ring delocalizes the lone pairs of the oxygen into the ring.
+2. This withdraws electron density from the O–H bond, weakening it.
+3. The resulting **phenoxide ion** is stabilized by delocalization into the ring.
+4. Phenol is therefore more acidic than an alcohol, but less acidic than a carboxylic acid.
+
+**IMAT application:** Paracetamol contains a phenol –OH group on the benzene ring. This group is weakly acidic. This is a direct past-paper angle.
+
+**Acidity ranking:**
+
+<BlockMath math="\text{Carboxylic Acid} > \text{Phenol} > \text{Alcohol}" />
+
+### Amines — Weak Bases
+
+**Amines** are **weak bases**. They accept a proton using the lone pair on the nitrogen atom.
+
+<BlockMath math="CH_3NH_{2(aq)} + H_2O_{(l)} \rightleftharpoons CH_3NH_3^+_{(aq)} + OH^-_{(aq)}" />
+
+The mechanism step-by-step:
+1. The nitrogen atom in the amine has a **lone pair of electrons**.
+2. This lone pair acts as a **Lewis base** (electron pair donor).
+3. The lone pair attacks an H⁺ from water (Brønsted-Lowry base behaviour).
+4. A bond forms between N and H⁺, producing an **alkylammonium ion** and releasing OH⁻.
+
+The basicity of amines depends on the availability of the lone pair:
+- **Alkyl amines** (e.g., methylamine) are slightly stronger bases than ammonia. Alkyl groups donate electron density toward N, making the lone pair more available.
+- **Arylamines** (e.g., aniline, phenylamine) are weaker bases. The lone pair is partially delocalized into the benzene ring, reducing its availability for protonation.
+
+### Amides — Neutral
+
+**Amides** contain both a C=O (carbonyl) group and an N–H group. Despite having nitrogen, amides are **neutral**.
+
+The reason:
+1. The lone pair on the nitrogen atom is **delocalized into the adjacent C=O π system**.
+2. This creates partial double bond character in the C–N bond.
+3. The lone pair is therefore **unavailable** to accept a proton.
+4. Amides do NOT act as bases under normal aqueous conditions.
+
+**This is a critical IMAT distinction:**
+
+| Nitrogen-containing group | Family | Basic? | Reason |
+|---|---|---|---|
+| –NH₂ (free) | Amine | ✓ Yes | Lone pair available on N |
+| –CONH– / –CONH₂ | Amide | ✗ No | Lone pair delocalized into C=O |
+| –NH– in ring (non-aromatic) | Secondary amine | ✓ Yes | Lone pair available on N |
+
+<MermaidMdx chart={`flowchart TD
+  A["Organic Compound with N or O"] --> B{"Is there an\nN atom?"}
+  B -- Yes --> C{"Is N in an\namide group\nCONH?"}
+  C -- Yes --> D["NEUTRAL\nLone pair delocalized\ninto C=O"]
+  C -- No --> E["BASIC (weak)\nAmino group\naccepts H⁺"]
+  B -- No --> F{"Is there\n–COOH group?"}
+  F -- Yes --> G["ACIDIC (weak)\nDonates H⁺\nfrom –OH"]
+  F -- No --> H{"Is –OH on\nbenzene ring?"}
+  H -- Yes --> I["WEAKLY ACIDIC\nPhenol\nDelocalized into ring"]
+  H -- No --> J["NEUTRAL\n(Alcohol / Ether / Alkane)"]`} title="Acid-Base Classification Flowchart for Organic Functional Groups" description="Decision tree for classifying organic compounds as acidic, basic, or neutral" />
+
+<Callout type="tip">
+On IMAT, when asked whether a compound is acidic or basic, locate the nitrogen and oxygen atoms first. If N is in a –CONH– group → neutral. If N is in –NH₂ → basic. If O is in –COOH → acidic. If O is in phenol –OH directly on ring → weakly acidic.
+</Callout>
+
+---
+
+<Callout type="example" title="Worked Example 1 (IMAT-Style)">
+**Question:** Which of the following compounds has the highest boiling point?
+
+- A. Butane (<InlineMath math="C_4H_{10}" />)
+- B. Diethyl ether (<InlineMath math="C_4H_{10}O" />, C–O–C linkage)
+- C. Butan-1-ol (<InlineMath math="C_4H_9OH" />)
+- D. Butanal (<InlineMath math="C_4H_8O" />, aldehyde)
+- E. All have the same boiling point
+
+**Step-by-step solution:**
+
+1. Identify intermolecular forces for each compound.
+2. **Butane**: Van der Waals only. Lowest BP of the group.
+3. **Diethyl ether**: Has a C–O–C group. Polar, weak dipole-dipole + VdW. Can accept H-bonds from water but cannot donate. BP moderate (~35 °C).
+4. **Butanal**: Has C=O (aldehyde). Polar carbonyl. Dipole-dipole + VdW. Cannot donate H-bonds. BP ~76 °C.
+5. **Butan-1-ol**: Has –OH group. Forms **hydrogen bonds** as both donor and acceptor. Significantly higher BP (~118 °C).
+
+**Answer: C — Butan-1-ol.**
+
+**Distractor analysis:**
+- Option B is a classic IMAT trap. Diethyl ether has the same molecular formula as butan-1-ol (<InlineMath math="C_4H_{10}O" />). However, the ether C–O–C linkage **cannot donate H-bonds**, so its BP (~35 °C) is far lower than butan-1-ol's (~118 °C).
+- Option D tricks students who confuse a polar C=O with H-bonding. Aldehydes cannot H-bond donate; BP is lower than alcohols.
+</Callout>
+
+<Callout type="example" title="Worked Example 2 (IMAT-Style)">
+**Question:** Paracetamol has the structure shown below (4-acetamidophenol). Which statement about paracetamol is correct?
+
+- A. The nitrogen atom makes paracetamol a weak base.
+- B. The compound contains an ether functional group.
+- C. The –OH group on the benzene ring makes the compound weakly acidic.
+- D. The compound contains a ketone group.
+- E. Paracetamol is a strong acid.
+
+**Step-by-step solution:**
+
+1. Identify functional groups in paracetamol: a **phenol** (–OH on benzene ring), an **amide** (–NHCOCH₃, i.e., –CO–NH–), and a **benzene ring**.
+2. **Option A:** The N is part of an **amide** group (–CONHCH₃). The lone pair is delocalized into the C=O. N does NOT act as a base. ✗ Incorrect.
+3. **Option B:** There is no C–O–C ether linkage. The oxygen present is part of a phenol –OH or amide C=O. ✗ Incorrect.
+4. **Option C:** The –OH is directly attached to the benzene ring = **phenol**. Phenols are **weakly acidic** due to delocalization of the phenoxide ion. ✓ Correct.
+5. **Option D:** A ketone has C=O flanked by two carbon atoms. The C=O in paracetamol is an **amide** carbonyl (flanked by N and C). ✗ Incorrect.
+6. **Option E:** Carboxylic acids are weak acids; phenols are even weaker. Paracetamol is definitely not a strong acid. ✗ Incorrect.
+
+**Answer: C.**
+
+**Key lesson:** Always trace the exact bonding environment of every functional group. The amide carbonyl and phenol –OH are both tested directly in IMAT questions on paracetamol and similar drug molecules.
+</Callout>

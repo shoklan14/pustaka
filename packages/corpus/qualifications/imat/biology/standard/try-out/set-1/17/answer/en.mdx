@@ -1,0 +1,34 @@
+export const metadata = { title: "Solution to Question 26", authors: [{ name: "SME Clone" }], date: "03/21/2026" };
+
+
+
+Let's break down the problem step-by-step.
+
+1.  **Find the total number of nucleotides and sugars:**
+    *   In a DNA backbone, each nucleotide has one phosphate group.
+    *   Since there are 12 phosphates, there must be a total of 12 nucleotides in the double-stranded fragment.
+    *   Each nucleotide also contains one deoxyribose sugar.
+    *   Therefore, the number of **deoxyribose sugars is 12**.
+
+2.  **Determine the number of each base:**
+    *   The fragment is double-stranded. Adenine (A) pairs with Thymine (T), and Guanine (G) pairs with Cytosine (C).
+    *   We are given that there are 2 Adenines (A). By Chargaff's rules, the number of A must equal the number of T. So, there are 2 Thymines (T).
+    *   The total number of nucleotides is 12. The number of G + C nucleotides is the total minus the number of A + T nucleotides: 12 - (A + T) = 12 - (2 + 2) = 8.
+    *   Since G pairs with C, the number of G must equal the number of C. So, G = C = 8 / 2 = 4.
+    *   Base composition: A=2, T=2, G=4, C=4.
+
+3.  **Calculate the total number of purine bases:**
+    *   The purine bases are Adenine (A) and Guanine (G).
+    *   Total purines = (Number of A) + (Number of G) = 2 + 4 = 6.
+    *   So, the number of **purine bases is 6**.
+
+4.  **Calculate the total number of hydrogen bonds:**
+    *   Adenine-Thymine (A-T) pairs are held together by 2 hydrogen bonds.
+    *   Guanine-Cytosine (G-C) pairs are held together by 3 hydrogen bonds.
+    *   Total H-bonds = (Number of A-T pairs × 2) + (Number of G-C pairs × 3)
+    *   The number of A-T pairs is 2. The number of G-C pairs is 4.
+    *   Total H-bonds = (2 × 2) + (4 × 3) = 4 + 12 = 16.
+    *   So, the number of **hydrogen bonds is 16**.
+
+The question asks for the number of purine bases, deoxyribose sugars, and hydrogen bonds, in that order.
+The result is: **6, 12, 16**.

@@ -1,0 +1,407 @@
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "The Cell Cycle",
+  description: "An examination of the phases of the eukaryotic cell cycle, including the processes of mitosis and meiosis and their significance.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Cell Biology",
+};
+
+<Callout type="success" title="Key Definitions">
+- **Organelle**: A specialised subunit within a cell that has a specific function.
+- **Homologous Chromosomes**: A matching pair of chromosomes — one from each parent — carrying genes for the same traits at the same positions.
+- **Diploid (2n)**: A cell with two full sets of chromosomes (one set from each parent). In humans, 2n = 46.
+- **Haploid (n)**: A cell with only one set of chromosomes. In humans, n = 23.
+- **Sister Chromatids**: Two identical copies of a chromosome, joined at the centromere, produced after DNA replication.
+- **Crossing Over**: The exchange of genetic material between homologous chromosomes during Prophase I of meiosis.
+- **Selective Permeability**: The ability of a membrane to control which substances pass through it.
+</Callout>
+
+## Phases of the Eukaryotic Cell Cycle
+
+The **cell cycle** is the complete sequence of events a cell goes through from its formation to its own division. It has two main phases: **Interphase** and the **Mitotic (M) phase**.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "cycle",
+  "subject": "biology",
+  "title": "The Eukaryotic Cell Cycle",
+  "nodes": [
+    {"id": "g1", "label": "G1 Phase", "category": "process", "description": "Cell grows; organelles increase in number"},
+    {"id": "s", "label": "S Phase", "category": "process", "description": "DNA replication occurs; chromosomes duplicated"},
+    {"id": "g2", "label": "G2 Phase", "category": "process", "description": "Cell continues to grow; checks DNA replication"},
+    {"id": "m", "label": "M Phase", "category": "process", "description": "Mitosis or meiosis + cytokinesis"},
+    {"id": "interphase", "label": "Interphase", "category": "group", "description": "G1 + S + G2 combined"}
+  ],
+  "edges": [
+    {"from": "g1", "to": "s", "relationship": "followed by", "direction": "forward"},
+    {"from": "s", "to": "g2", "relationship": "followed by", "direction": "forward"},
+    {"from": "g2", "to": "m", "relationship": "followed by", "direction": "forward"},
+    {"from": "m", "to": "g1", "relationship": "daughter cell begins", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "label", "label": "Interphase (G1 + S + G2)", "attachedTo": "g1"},
+    {"type": "output", "label": "DNA fully replicated", "attachedTo": "s"},
+    {"type": "output", "label": "2 daughter cells produced", "attachedTo": "m"}
+  ]
+}} />
+
+### Interphase (G1, S, G2)
+
+Interphase is the longest part of the cell cycle. The cell prepares for division during this phase.
+
+**G1 (Gap 1) Phase:**
+1. The cell increases in size.
+2. New organelles are made.
+3. Proteins are synthesised.
+
+**S (Synthesis) Phase:**
+1. DNA replication occurs.
+2. Each chromosome is copied to form two **sister chromatids** joined at the **centromere**.
+3. The DNA content of the cell doubles.
+
+**G2 (Gap 2) Phase:**
+1. The cell continues to grow.
+2. The cell checks that DNA has been copied correctly.
+3. Structures needed for cell division (e.g. the spindle) begin to form.
+
+**Summary of Interphase:**
+- Starts with: 1 copy of each chromosome (unreplicated)
+- Ends with: Each chromosome duplicated into 2 sister chromatids
+- DNA content: Doubled by the end of S phase
+
+<Callout type="tip">
+The S phase was directly relevant to a 2023 question asking which stage of the cell cycle involves DNA synthesis. The answer is always the S phase of Interphase — not mitosis itself.
+</Callout>
+
+### The Mitotic (M) Phase
+
+The M phase follows Interphase. It has two parts:
+
+1. **Nuclear division** — either mitosis or meiosis, where chromosomes are separated.
+2. **Cytokinesis** — the cytoplasm divides to form two (or more) separate cells.
+
+---
+
+## Mitosis: Somatic Cell Division
+
+**Mitosis** is nuclear division in somatic (body) cells. It produces two daughter cells that are genetically identical to the parent cell.
+
+- Parent cell is **diploid (2n)**
+- Both daughter cells are **diploid (2n)**
+- Both daughter cells are genetically **identical** to the parent
+
+### Prophase, Metaphase, Anaphase, Telophase
+
+Use the mnemonic **PMAT** to remember the order.
+
+**Prophase:**
+1. Chromosomes condense and become visible under a microscope.
+2. The **nuclear envelope** breaks down.
+3. Spindle fibres begin to form from **centrioles** (in animal cells).
+4. Each chromosome consists of 2 sister chromatids joined at the centromere.
+
+**Metaphase:**
+1. Spindle fibres attach to the centromere of each chromosome.
+2. Chromosomes are pulled to the **equator** (middle) of the cell.
+3. This alignment is called the **metaphase plate**.
+
+**Anaphase:**
+1. The spindle fibres **shorten**.
+2. Sister chromatids are pulled apart toward opposite poles of the cell.
+3. Each pole now has a full set of chromosomes.
+
+**Telophase:**
+1. Chromosomes reach the poles and begin to **decondense**.
+2. A new **nuclear envelope** forms around each set of chromosomes.
+3. Two nuclei are now present in one cell.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Stages of Mitosis",
+  "nodes": [
+    {"id": "prophase", "label": "Prophase", "category": "process", "description": "Chromosomes condense; nuclear envelope breaks down; spindle forms"},
+    {"id": "metaphase", "label": "Metaphase", "category": "process", "description": "Chromosomes align at the equator on the metaphase plate"},
+    {"id": "anaphase", "label": "Anaphase", "category": "process", "description": "Sister chromatids pulled to opposite poles by spindle fibres"},
+    {"id": "telophase", "label": "Telophase", "category": "process", "description": "Nuclear envelopes reform; chromosomes decondense"},
+    {"id": "cytokinesis", "label": "Cytokinesis", "category": "process", "description": "Cytoplasm divides; two daughter cells formed"}
+  ],
+  "edges": [
+    {"from": "prophase", "to": "metaphase", "relationship": "followed by", "direction": "forward"},
+    {"from": "metaphase", "to": "anaphase", "relationship": "followed by", "direction": "forward"},
+    {"from": "anaphase", "to": "telophase", "relationship": "followed by", "direction": "forward"},
+    {"from": "telophase", "to": "cytokinesis", "relationship": "followed by", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "output", "label": "2 identical diploid cells", "attachedTo": "cytokinesis"},
+    {"type": "label", "label": "Spindle fibres shorten here", "attachedTo": "anaphase"}
+  ]
+}} />
+
+**Chromosome count during mitosis (human, 2n = 46):**
+
+| Stage | No. of Chromosomes | No. of Chromatids |
+|---|---|---|
+| G1 (before S phase) | 46 | 46 |
+| After S phase (G2) | 46 | 92 |
+| Metaphase | 46 | 92 |
+| Anaphase | 92 (separated chromatids now count as chromosomes) | 92 |
+| Each daughter cell | 46 | 46 |
+
+<Callout type="warning">
+In Anaphase, what were sister chromatids are now pulled apart and each counts as an individual chromosome. So chromosome number appears to double momentarily to 92 in a human cell — but each daughter cell gets 46. This distinction has been tested in IMAT questions on chromosome counting.
+</Callout>
+
+### Cytokinesis in Animal and Plant Cells
+
+**In animal cells:**
+1. A **cleavage furrow** forms at the cell's equator.
+2. The cell membrane pinches inward.
+3. The cell splits into two.
+
+**In plant cells:**
+1. A **cell plate** forms at the equator (animal cells do not have this).
+2. The cell plate grows outward from the centre.
+3. A new **cell wall** forms along the cell plate.
+
+<Callout type="tip">
+The cell plate is plant-cell specific. An IMAT question asking what is unique to cytokinesis in plant cells should always be answered with "cell plate formation."
+</Callout>
+
+### Significance of Mitosis: Growth, Repair, Asexual Reproduction
+
+Mitosis is used for three key purposes:
+
+- **Growth**: Increasing the number of cells in a multicellular organism.
+- **Repair**: Replacing damaged or worn-out cells (e.g. skin cells, red blood cells).
+- **Asexual reproduction**: Some organisms reproduce entirely by mitosis, producing offspring genetically identical to the parent (e.g. budding in yeast).
+
+---
+
+## Meiosis: Gamete Formation
+
+**Meiosis** is nuclear division that produces **gametes** (sex cells: sperm and eggs). It consists of **two rounds of division**: Meiosis I and Meiosis II.
+
+- Parent cell is **diploid (2n)**
+- Four daughter cells are produced, each **haploid (n)**
+- All four cells are genetically **different** from each other
+
+### Meiosis I: Separation of Homologous Chromosomes
+
+Meiosis I is the **reduction division** — chromosome number is halved.
+
+**Prophase I:**
+1. Chromosomes condense.
+2. **Homologous chromosomes pair up** — this is called **synapsis**.
+3. Paired homologous chromosomes are called a **bivalent**.
+4. **Crossing over** occurs — sections of DNA are exchanged between homologous chromosomes.
+5. The nuclear envelope breaks down.
+
+**Metaphase I:**
+1. Bivalents (pairs of homologous chromosomes) align at the equator.
+2. The orientation of each bivalent is **random** — this is **independent assortment**.
+
+**Anaphase I:**
+1. Spindle fibres pull **homologous chromosomes** to opposite poles.
+2. Sister chromatids are NOT separated yet — they stay joined.
+
+**Telophase I:**
+1. Two cells form, each with half the original chromosome number.
+2. Each cell has **haploid** number of chromosomes but each chromosome still has 2 chromatids.
+
+### Meiosis II: Separation of Sister Chromatids
+
+Meiosis II resembles mitosis. There is **no further DNA replication** between Meiosis I and II.
+
+**Prophase II:**
+1. Chromosomes condense again.
+2. Nuclear envelope breaks down in each of the two cells.
+
+**Metaphase II:**
+1. Chromosomes align at the equator (as in mitosis).
+
+**Anaphase II:**
+1. Sister chromatids are pulled apart to opposite poles.
+
+**Telophase II:**
+1. Four haploid nuclei form.
+2. Cytokinesis produces **four haploid daughter cells**.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Overview of Meiosis I and Meiosis II",
+  "nodes": [
+    {"id": "start", "label": "Diploid Parent Cell (2n)", "category": "input", "description": "46 chromosomes in humans"},
+    {"id": "prophase1", "label": "Prophase I", "category": "process", "description": "Synapsis; bivalents form; crossing over occurs"},
+    {"id": "metaphase1", "label": "Metaphase I", "category": "process", "description": "Bivalents align; independent assortment"},
+    {"id": "anaphase1", "label": "Anaphase I", "category": "process", "description": "Homologous chromosomes separate"},
+    {"id": "telophase1", "label": "Telophase I", "category": "process", "description": "Two haploid cells form (each with 2-chromatid chromosomes)"},
+    {"id": "meiosisII", "label": "Meiosis II (both cells)", "category": "process", "description": "Sister chromatids separated (like mitosis)"},
+    {"id": "end", "label": "4 Haploid Daughter Cells (n)", "category": "output", "description": "All genetically unique; 23 chromosomes each in humans"}
+  ],
+  "edges": [
+    {"from": "start", "to": "prophase1", "relationship": "enters", "direction": "forward"},
+    {"from": "prophase1", "to": "metaphase1", "relationship": "followed by", "direction": "forward"},
+    {"from": "metaphase1", "to": "anaphase1", "relationship": "followed by", "direction": "forward"},
+    {"from": "anaphase1", "to": "telophase1", "relationship": "followed by", "direction": "forward"},
+    {"from": "telophase1", "to": "meiosisII", "relationship": "leads to", "direction": "forward"},
+    {"from": "meiosisII", "to": "end", "relationship": "produces", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "output", "label": "Crossing over → genetic variation", "attachedTo": "prophase1"},
+    {"type": "output", "label": "Independent assortment → genetic variation", "attachedTo": "metaphase1"},
+    {"type": "label", "label": "Chromosome number halved", "attachedTo": "telophase1"}
+  ]
+}} />
+
+### Crossing Over and Independent Assortment
+
+These two mechanisms generate genetic variation in meiosis.
+
+**Crossing Over:**
+1. Occurs during **Prophase I**.
+2. Homologous chromosomes pair up and form **bivalents**.
+3. Non-sister chromatids wrap around each other at points called **chiasmata**.
+4. Segments of DNA are exchanged between the homologous chromosomes.
+5. This creates **new combinations of alleles** on each chromosome.
+
+**Independent Assortment:**
+1. Occurs during **Metaphase I**.
+2. Each bivalent lines up at the equator randomly.
+3. Which homologue goes to which pole is completely random.
+4. In humans (23 pairs), this produces 2²³ = over 8 million possible chromosome combinations.
+
+<Callout type="tip">
+Crossing over is tested frequently. Remember: it happens in **Prophase I** between **non-sister chromatids** of **homologous** chromosomes. IMAT has tested whether crossing over involves homologous or sister chromatids — it is always non-sister chromatids of homologous chromosomes.
+</Callout>
+
+### Significance of Meiosis: Genetic Variation and Halving Chromosome Number
+
+Meiosis has two major biological significances:
+
+- **Halves chromosome number**: Gametes are haploid (n). When two gametes fuse at fertilisation, the diploid number (2n) is restored. Without meiosis, chromosome number would double every generation.
+- **Generates genetic variation**: Crossing over and independent assortment create gametes that are all genetically unique. This variation is the raw material for natural selection and evolution.
+
+---
+
+## Comparing Mitosis and Meiosis
+
+### Key Differences in Processes and Outcomes
+
+| Feature | Mitosis | Meiosis |
+|---|---|---|
+| Where it occurs | Somatic (body) cells | Reproductive organs (gonads) |
+| Number of divisions | 1 | 2 (Meiosis I and II) |
+| Daughter cells produced | 2 | 4 |
+| Chromosome number | Diploid → Diploid (2n → 2n) | Diploid → Haploid (2n → n) |
+| Genetic outcome | Genetically identical | Genetically unique |
+| Crossing over? | No | Yes (Prophase I) |
+| Homologous pairing? | No | Yes (Prophase I) |
+| Purpose | Growth, repair, asexual reproduction | Gamete production |
+
+<Callout type="warning" title="Common Mistakes">
+- **Crossing over does NOT occur in mitosis.** It is unique to Meiosis Prophase I. If an IMAT option states crossing over occurs in mitosis, it is wrong.
+- **Meiosis II does NOT involve DNA replication.** There is no S phase between Meiosis I and Meiosis II.
+- **After Anaphase of mitosis**, what were sister chromatids are now counted as individual chromosomes. Students often forget to adjust the count here.
+- **Homologous chromosomes separate in Meiosis I; sister chromatids separate in Meiosis II.** These are frequently mixed up.
+- **Plant cells do not burst in hypotonic solutions** — their rigid cell wall provides structural support.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style)">
+**A diploid cell with 8 chromosomes (4 homologous pairs) undergoes meiosis. How many chromosomes are present in each cell at the END of Meiosis I?**
+
+A) 2  
+B) 4  
+C) 8  
+D) 16  
+E) 1
+
+**Step 1**: Identify the starting chromosome number. The cell is diploid with 8 chromosomes (2n = 8).
+
+**Step 2**: Recall what Meiosis I does. Meiosis I separates homologous chromosomes — it is the **reduction division**. The chromosome number is halved.
+
+**Step 3**: Calculate. 8 ÷ 2 = 4 chromosomes per cell at the end of Meiosis I.
+
+**Step 4**: Remember each chromosome still has 2 sister chromatids joined at the centromere — but we count chromosomes by centromere number.
+
+**Answer: B) 4**
+
+*Why the others are wrong:*
+- A) 2 — this would be the result after Meiosis II in a cell that started with 4 chromosomes.
+- C) 8 — this is the number before meiosis begins (in the parent cell).
+- D) 16 — this would occur if chromosomes doubled, which doesn't happen here.
+- E) 1 — this is far too low and has no biological basis here.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-style)">
+**Which of the following statements about meiosis is INCORRECT?**
+
+A) Crossing over occurs during Prophase I between non-sister chromatids of homologous chromosomes.  
+B) Independent assortment occurs at Metaphase I.  
+C) Four haploid cells are produced at the end of meiosis.  
+D) DNA replication occurs between Meiosis I and Meiosis II.  
+E) Homologous chromosomes separate during Anaphase I.
+
+**Step 1**: Go through each statement.
+
+**Step 2**: Check statement D. Is there DNA replication between Meiosis I and Meiosis II?
+- No. There is **no S phase** between Meiosis I and II. DNA is NOT replicated between the two divisions.
+
+**Step 3**: Verify all other statements are correct.
+- A ✓ — Crossing over is between non-sister chromatids of homologous chromosomes in Prophase I.
+- B ✓ — Independent assortment is at Metaphase I.
+- C ✓ — Meiosis produces 4 haploid cells.
+- E ✓ — Homologous chromosomes separate at Anaphase I.
+
+**Answer: D**
+
+*D is the incorrect statement because no DNA replication occurs between Meiosis I and Meiosis II.*
+</Callout>
+
+---
+
+## Chromosomes, Chromatids, and Chromatin
+
+### Understanding the Terminology and Counting
+
+These three terms are often confused. Learn the precise definition of each.
+
+**Chromatin:**
+- The form DNA takes inside the nucleus when the cell is **not dividing**.
+- It is a loose, uncoiled combination of DNA and proteins (**histones**).
+- It condenses to form visible chromosomes at the start of cell division.
+
+**Chromosome:**
+- A single, condensed, coiled strand of DNA associated with proteins.
+- Each chromosome is counted by the number of **centromeres**.
+- Before S phase: 1 chromosome = 1 DNA molecule.
+- After S phase: 1 chromosome = 2 sister chromatids (but still 1 centromere = still counted as 1 chromosome).
+
+**Sister Chromatids:**
+- Two identical copies of a single chromosome, produced by DNA replication.
+- They are joined at the **centromere**.
+- They separate during Anaphase (mitosis) or Anaphase II (meiosis).
+- Once separated, each is called a chromosome.
+
+**Counting guide (human cell, 2n = 46):**
+
+| Stage | Chromosomes | Chromatids (DNA molecules) |
+|---|---|---|
+| G1 (before replication) | 46 | 46 |
+| G2 / Start of Mitosis | 46 | 92 |
+| Metaphase of Mitosis | 46 | 92 |
+| After Anaphase of Mitosis | 92 | 92 |
+| Each daughter cell (mitosis) | 46 | 46 |
+| After Meiosis I | 23 | 46 |
+| After Meiosis II (each cell) | 23 | 23 |
+
+<Callout type="tip">
+Chromosome and chromatid counting questions appeared in the 2022 and 2024 IMAT papers. The key rule: count chromosomes by counting **centromeres**. Each centromere = one chromosome, regardless of whether chromatids are still attached.
+</Callout>
+
+<Callout type="warning">
+Do not confuse **homologous chromosomes** with **sister chromatids**. Homologous chromosomes are a matched pair (one from mum, one from dad) — they carry the same genes but may have different alleles. Sister chromatids are **identical** copies of the same chromosome, created during DNA replication. Meiosis I separates homologous chromosomes. Meiosis II (and mitosis) separates sister chromatids.
+</Callout>

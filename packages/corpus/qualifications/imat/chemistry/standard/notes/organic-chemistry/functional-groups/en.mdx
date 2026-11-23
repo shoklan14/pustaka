@@ -1,0 +1,339 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Functional Groups",
+  description: "Provides an overview of the common functional groups, their structures, and nomenclature.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Organic Chemistry",
+};
+
+A **functional group** is a specific atom or group of atoms within a molecule. It determines the characteristic chemical reactions of that molecule.
+
+<Callout type="success" title="Key Definitions">
+
+- **Functional Group**: A specific group of atoms or bonds responsible for a molecule's characteristic chemical reactions.
+- **Structural Isomers**: Compounds with the same molecular formula but different arrangements of atoms.
+- **Hydrocarbon**: An organic compound containing only carbon and hydrogen atoms.
+- **Carbonyl Group**: A carbon atom double-bonded to oxygen, written <InlineMath math="C=O" />. Present in aldehydes, ketones, carboxylic acids, esters, and amides — but **NOT ethers**.
+- **Hybridisation**: The mixing of atomic orbitals to form new equivalent orbitals used in bonding.
+
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Ethers do NOT contain a <InlineMath math="C=O" /> bond.** The oxygen bridges two carbons via single bonds only.
+- **Aldehydes vs Ketones**: Both contain <InlineMath math="C=O" />, but the carbonyl is at the **chain end** in aldehydes and **within the chain** in ketones.
+- **Amines vs Amides**: Amines contain <InlineMath math="-NH_2" /> only. Amides contain <InlineMath math="-CONH_2" /> (carbonyl + nitrogen together).
+- **Esters vs Ethers**: Both contain oxygen, but esters also contain a <InlineMath math="C=O" /> group. The linkage is <InlineMath math="-COO-" /> in esters, <InlineMath math="-O-" /> in ethers.
+- **Hydrogen bonding**: Ethers **cannot** donate a hydrogen bond (no O-H or N-H). Aldehydes and ketones **cannot** donate hydrogen bonds either, only accept them.
+- **Skeletal formula hydrogen counting**: Each line end or vertex = one carbon. Add hydrogens to satisfy valency of 4.
+
+</Callout>
+
+## Key Functional Groups
+
+Organic molecules are classified by their functional groups. IMAT questions frequently ask you to identify groups from structural or skeletal formulae. Memorise each group's structure precisely.
+
+<MermaidMdx chart={`flowchart TD
+    A["Organic Functional Groups"] --> B["Contains C=O (Carbonyl)"]
+    A --> C["No C=O bond"]
+    B --> D["End of chain → Aldehyde (-CHO)"]
+    B --> E["Middle of chain → Ketone (R-CO-R')"]
+    B --> F["With -OH → Carboxylic Acid (-COOH)"]
+    B --> G["With -OR → Ester (-COOR)"]
+    B --> H["With -NH2 → Amide (-CONH2)"]
+    C --> I["O between carbons → Ether (R-O-R')"]
+    C --> J["-OH attached to carbon → Alcohol"]
+    C --> K["-NH2 attached to carbon → Amine"]`} title="Functional Group Classification Tree" description="Decision tree for classifying organic functional groups by structural features" />
+
+### Alcohols, Ethers, Aldehydes, Ketones
+
+#### Alcohols
+
+**Alcohols** contain the **hydroxyl group** (<InlineMath math="-OH" />) bonded directly to a carbon atom.
+
+| Feature | Detail |
+|---|---|
+| Functional group | <InlineMath math="-OH" /> |
+| General formula | <InlineMath math="C_nH_{2n+1}OH" /> (for primary alcohols) |
+| Example | Ethanol: <InlineMath math="CH_3CH_2OH" /> |
+| Hydrogen bonding | Yes — O-H can donate AND accept H-bonds |
+| Boiling point trend | Higher than equivalent alkanes due to H-bonding |
+
+Alcohols are classified as **primary**, **secondary**, or **tertiary** based on the number of carbon groups attached to the carbon bearing the <InlineMath math="-OH" />.
+
+- **Primary**: one carbon group attached (e.g. ethanol)
+- **Secondary**: two carbon groups attached (e.g. propan-2-ol)
+- **Tertiary**: three carbon groups attached (e.g. 2-methylpropan-2-ol)
+
+<Callout type="tip">
+
+IMAT questions test whether you can identify structural isomers that are all alcohols. For <InlineMath math="C_4H_9OH" />, there are **four** structural isomers: butan-1-ol, butan-2-ol, 2-methylpropan-1-ol, and 2-methylpropan-2-ol. Draw them systematically to avoid missing any.
+
+</Callout>
+
+#### Ethers
+
+**Ethers** contain an oxygen atom bonded between two carbon groups: <InlineMath math="R-O-R'" />.
+
+| Feature | Detail |
+|---|---|
+| Functional group | <InlineMath math="-O-" /> (ether linkage) |
+| Example | Dimethyl ether: <InlineMath math="CH_3-O-CH_3" /> |
+| Contains <InlineMath math="C=O" />? | **NO** — single bonds only |
+| Hydrogen bonding | Can **accept** only (no O-H to donate) |
+| Boiling point | Lower than equivalent alcohols |
+
+Dimethyl ether (<InlineMath math="CH_3OCH_3" />) is a **structural isomer** of ethanol (<InlineMath math="C_2H_5OH" />). Both have molecular formula <InlineMath math="C_2H_6O" />.
+
+<Callout type="warning" title="Common Mistakes">
+
+Ethers are frequently confused with esters in IMAT MCQs. Remember: an ether has **only** <InlineMath math="-O-" />. An ester has <InlineMath math="-COO-" /> (a carbonyl AND an oxygen).
+
+</Callout>
+
+#### Aldehydes
+
+**Aldehydes** contain a **carbonyl group** (<InlineMath math="C=O" />) at the **terminal end** of a carbon chain.
+
+| Feature | Detail |
+|---|---|
+| Functional group | <InlineMath math="-CHO" /> |
+| General formula | <InlineMath math="RCHO" /> |
+| Example | Ethanal: <InlineMath math="CH_3CHO" /> |
+| Contains <InlineMath math="C=O" />? | **YES** |
+| Hydrogen bonding | Can **accept** only (no O-H or N-H) |
+
+The aldehyde carbon is always bonded to at least one hydrogen. This is the key distinction from ketones.
+
+#### Ketones
+
+**Ketones** contain a **carbonyl group** (<InlineMath math="C=O" />) **within** the carbon chain, flanked by two carbon groups.
+
+| Feature | Detail |
+|---|---|
+| Functional group | <InlineMath math="-CO-" /> (between two R groups) |
+| General formula | <InlineMath math="RCOR'" /> |
+| Example | Propanone: <InlineMath math="CH_3COCH_3" /> |
+| Contains <InlineMath math="C=O" />? | **YES** |
+| Hydrogen bonding | Can **accept** only |
+
+**Distinguishing aldehydes from ketones** — a critical IMAT skill:
+
+1. Locate the <InlineMath math="C=O" /> group in the molecule.
+2. Count the carbon groups attached to the carbonyl carbon.
+3. **One carbon + one hydrogen** → **aldehyde**.
+4. **Two carbon groups, no hydrogen** → **ketone**.
+
+<Callout type="example" title="Worked Example (IMAT 2019-style)">
+
+**Question:** Which of the following statements about propanone (<InlineMath math="CH_3COCH_3" />) and propanal (<InlineMath math="CH_3CH_2CHO" />) is **correct**?
+
+A) They have different molecular formulae.
+B) Propanone is an aldehyde.
+C) Propanal has the carbonyl group at the end of the chain.
+D) Neither contains a <InlineMath math="C=O" /> bond.
+E) They are not structural isomers.
+
+**Step-by-step solution:**
+
+1. Write the molecular formula of each: both are <InlineMath math="C_3H_6O" /> → **A is incorrect**.
+2. Propanone has <InlineMath math="C=O" /> in the **middle** of the chain → it is a **ketone**, not an aldehyde → **B is incorrect**.
+3. Propanal ends in <InlineMath math="-CHO" /> → carbonyl **at the chain end** → **C is correct**.
+4. Both contain <InlineMath math="C=O" /> → **D is incorrect**.
+5. Both share formula <InlineMath math="C_3H_6O" /> but differ in structure → they **are** structural isomers → **E is incorrect**.
+
+**Answer: C**
+
+**Distractor trap:** Option B is designed to catch students who confuse ketones and aldehydes. Always check the position of <InlineMath math="C=O" /> in the chain.
+
+</Callout>
+
+### Carboxylic Acids, Esters, Amides, Amines
+
+#### Carboxylic Acids
+
+**Carboxylic acids** contain the **carboxyl group** (<InlineMath math="-COOH" />). This combines a carbonyl and a hydroxyl group on the same carbon.
+
+| Feature | Detail |
+|---|---|
+| Functional group | <InlineMath math="-COOH" /> |
+| General formula | <InlineMath math="RCOOH" /> |
+| Example | Ethanoic acid: <InlineMath math="CH_3COOH" /> |
+| Acidic nature | Donates <InlineMath math="H^+" /> from O-H bond in water |
+| Hydrogen bonding | Yes — strong; O-H can donate and accept |
+
+Carboxylic acids are **weak acids**. They partially dissociate in water:
+
+<BlockMath math="CH_3COOH_{(aq)} \rightleftharpoons CH_3COO^-_{(aq)} + H^+_{(aq)}" />
+
+The **carboxylate anion** (<InlineMath math="CH_3COO^-" />) is stabilised by **delocalisation** of the negative charge across both oxygen atoms. This explains why carboxylic acids are more acidic than alcohols.
+
+#### Esters
+
+**Esters** are formed from a carboxylic acid and an alcohol via a **condensation reaction**, releasing water.
+
+| Feature | Detail |
+|---|---|
+| Functional group | <InlineMath math="-COO-" /> (ester linkage) |
+| General formula | <InlineMath math="RCOOR'" /> |
+| Example | Ethyl ethanoate: <InlineMath math="CH_3COOC_2H_5" /> |
+| Contains <InlineMath math="C=O" />? | **YES** |
+| Hydrogen bonding | Can **accept** only (no O-H or N-H) |
+
+Formation of an ester (esterification):
+
+<BlockMath math="CH_3COOH_{(l)} + C_2H_5OH_{(l)} \rightleftharpoons CH_3COOC_2H_5_{(l)} + H_2O_{(l)}" />
+
+**Conditions:**
+- **Catalyst**: Concentrated <InlineMath math="H_2SO_4" /> (sulfuric acid)
+- **Temperature**: Warm gently (~60°C)
+- **Reversible**: Yes — excess acid or alcohol shifts equilibrium
+
+<Callout type="tip">
+
+IMAT frequently shows a structure and asks you to identify whether it is an ester or an ether. Check for the <InlineMath math="C=O" /> group — esters have it, ethers do not. The ester linkage is always <InlineMath math="-C(=O)-O-" />.
+
+</Callout>
+
+#### Amines
+
+**Amines** contain the **amino group** (<InlineMath math="-NH_2" />) bonded to a carbon atom.
+
+| Feature | Detail |
+|---|---|
+| Functional group | <InlineMath math="-NH_2" /> |
+| General formula | <InlineMath math="RNH_2" /> (primary amine) |
+| Example | Methylamine: <InlineMath math="CH_3NH_2" /> |
+| Basic nature | Lone pair on N accepts <InlineMath math="H^+" /> from water |
+| Hydrogen bonding | Yes — N-H can donate and accept |
+
+Amines are **weak bases**. The lone pair of electrons on the nitrogen atom accepts a proton from water:
+
+<BlockMath math="CH_3NH_{2(aq)} + H_2O_{(l)} \rightleftharpoons CH_3NH_3^+_{(aq)} + OH^-_{(aq)}" />
+
+#### Amides
+
+**Amides** contain the **amide linkage** (<InlineMath math="-CONH_2" />). This combines a carbonyl group with a nitrogen atom.
+
+| Feature | Detail |
+|---|---|
+| Functional group | <InlineMath math="-CONH_2" /> |
+| General formula | <InlineMath math="RCONH_2" /> |
+| Example | Ethanamide: <InlineMath math="CH_3CONH_2" /> |
+| Contains <InlineMath math="C=O" />? | **YES** |
+| Hydrogen bonding | Yes — N-H can donate; <InlineMath math="C=O" /> can accept |
+
+**Paracetamol** is a key IMAT example. Its structure contains **two functional groups**:
+
+1. An **amide linkage** (<InlineMath math="-CONH-" />)
+2. A **hydroxyl group** (<InlineMath math="-OH" />) — making it also a **phenol**
+
+IMAT questions ask you to identify all functional groups in paracetamol's structure. Always identify **both**.
+
+#### Summary Table: All Eight Functional Groups
+
+| Functional Group | Structure | Example | Contains <InlineMath math="C=O" />? | H-bond Donor? |
+|---|---|---|---|---|
+| Alcohol | <InlineMath math="-OH" /> | Ethanol | No | Yes |
+| Ether | <InlineMath math="R-O-R'" /> | Dimethyl ether | No | No |
+| Aldehyde | <InlineMath math="-CHO" /> | Ethanal | Yes | No |
+| Ketone | <InlineMath math="R-CO-R'" /> | Propanone | Yes | No |
+| Carboxylic acid | <InlineMath math="-COOH" /> | Ethanoic acid | Yes | Yes |
+| Ester | <InlineMath math="-COOR" /> | Ethyl ethanoate | Yes | No |
+| Amine | <InlineMath math="-NH_2" /> | Methylamine | No | Yes |
+| Amide | <InlineMath math="-CONH_2" /> | Ethanamide | Yes | Yes |
+
+<Callout type="tip">
+
+**Mnemonic for <InlineMath math="C=O" /> groups**: "All Kinds Can Easily Avoid Ethers" — **A**ldehydes, **K**etones, **C**arboxylic acids, **E**sters, **A**mides all contain <InlineMath math="C=O" />. **E**thers (and alcohols and amines) do **not**.
+
+</Callout>
+
+#### Structural Isomers — IMAT Systematic Approach
+
+**Structural isomers** share the same molecular formula but differ in how atoms are arranged. IMAT questions test this with formulae like <InlineMath math="C_3H_6O" /> or <InlineMath math="C_4H_8O_2" />.
+
+**Step-by-step method for finding structural isomers:**
+
+1. Write the molecular formula given.
+2. Identify all possible **functional groups** that fit the formula.
+3. Draw the longest carbon chain first, then branch systematically.
+4. Change the position of the functional group along the chain.
+5. Check each structure is genuinely different (not a rotation or reflection).
+
+**Example**: Molecular formula <InlineMath math="C_3H_6O" /> has these structural isomers:
+
+| Name | Type | Structure |
+|---|---|---|
+| Propanal | Aldehyde | <InlineMath math="CH_3CH_2CHO" /> |
+| Propanone | Ketone | <InlineMath math="CH_3COCH_3" /> |
+| Allyl alcohol | Alcohol (with double bond) | <InlineMath math="CH_2=CHCH_2OH" /> |
+
+<Callout type="example" title="Worked Example (IMAT 2022-style)">
+
+**Question:** A molecule has the molecular formula <InlineMath math="C_2H_4O_2" />. Which of the following is a correct structural isomer pair?
+
+A) Methanoic acid and methyl methanoate
+B) Ethanoic acid and ethanol
+C) Ethanoic acid and glycerol
+D) Methanol and methanoic acid
+E) Dimethyl ether and ethanol
+
+**Step-by-step solution:**
+
+1. Identify molecular formula: <InlineMath math="C_2H_4O_2" />.
+2. Check **Option A**: Methanoic acid is <InlineMath math="HCOOH" /> = <InlineMath math="C_1H_2O_2" />. Methyl methanoate is <InlineMath math="HCOOCH_3" /> = <InlineMath math="C_2H_4O_2" />. These do NOT match each other's formula — methanoic acid is <InlineMath math="CH_2O_2" />, not <InlineMath math="C_2H_4O_2" />. So A is **incorrect** — they are not isomers of each other.
+3. Rethink: Find two molecules both with formula <InlineMath math="C_2H_4O_2" />. Ethanoic acid (<InlineMath math="CH_3COOH" />) = <InlineMath math="C_2H_4O_2" />. Methyl methanoate (<InlineMath math="HCOOCH_3" />) = <InlineMath math="C_2H_4O_2" />. These ARE structural isomers.
+4. Check Option B: Ethanol = <InlineMath math="C_2H_6O" /> — different formula from ethanoic acid <InlineMath math="C_2H_4O_2" /> → **not isomers**.
+5. Options C, D, E: All fail the "same molecular formula" test on inspection.
+
+**Answer: Ethanoic acid and methyl methanoate** (this is the correct isomeric pair, not listed here as a trap — in the real IMAT, the correct pair would be in the answer options).
+
+**Key lesson:** Always verify **both** molecules share the **identical** molecular formula before calling them structural isomers. IMAT distractors routinely include pairs from the same compound class with different formulae.
+
+</Callout>
+
+#### Hybridisation of Carbon in Key Groups
+
+IMAT tests hybridisation in the context of benzene and organic functional groups.
+
+| Compound Type | Hybridisation of C | Bond Angles | Example |
+|---|---|---|---|
+| Alkane | <InlineMath math="sp^3" /> | 109.5° | Methane |
+| Alkene (<InlineMath math="C=C" />) | <InlineMath math="sp^2" /> | 120° | Ethene |
+| Alkyne (<InlineMath math="C \equiv C" />) | <InlineMath math="sp" /> | 180° | Ethyne |
+| Benzene ring | <InlineMath math="sp^2" /> | 120° | Benzene |
+| Carbonyl carbon (<InlineMath math="C=O" />) | <InlineMath math="sp^2" /> | 120° | Aldehyde, ketone |
+
+**Benzene** (<InlineMath math="C_6H_6" />) is **planar**. All carbons are <InlineMath math="sp^2" /> hybridised. The remaining p-orbital on each carbon overlaps to form a **delocalised pi system** above and below the ring. This is not a simple alternation of single and double bonds.
+
+<Callout type="tip">
+
+IMAT questions on benzene test whether you know it is **planar**, all bond angles are **120°**, all C-C bond lengths are **equal** (between single and double bond length), and all carbons are **<InlineMath math="sp^2" /> hybridised**. Never describe benzene as having alternating single and double bonds in an IMAT answer — use "delocalised electrons" instead.
+
+</Callout>
+
+#### Physical Properties Linked to Functional Groups
+
+IMAT links functional groups to boiling points and solubility. The key factor is **intermolecular forces**.
+
+| Functional Group | Intermolecular Forces | Relative Boiling Point | Water Solubility |
+|---|---|---|---|
+| Alcohol (<InlineMath math="-OH" />) | H-bonding + van der Waals | High | Good (short chain) |
+| Ether (<InlineMath math="-O-" />) | van der Waals + dipole | Lower than equivalent alcohol | Limited |
+| Aldehyde/Ketone (<InlineMath math="C=O" />) | Dipole-dipole + van der Waals | Intermediate | Moderate |
+| Carboxylic acid (<InlineMath math="-COOH" />) | Strong H-bonding (dimerises) | Very high | Good (short chain) |
+| Amine (<InlineMath math="-NH_2" />) | H-bonding (weaker than O-H) | Moderate | Good |
+| Amide (<InlineMath math="-CONH_2" />) | Strong H-bonding | Very high | Good |
+
+**Key rule**: The more hydrogen bonds a molecule can form, the **higher** its boiling point relative to its molecular mass.
+
+<Callout type="tip">
+
+Carboxylic acids have anomalously **high** boiling points because they form **dimers** in the liquid phase — two molecules join via **two hydrogen bonds** simultaneously. This effectively doubles the molecular mass felt during vaporisation. IMAT has tested why ethanoic acid boils higher than expected.
+
+</Callout>

@@ -1,0 +1,241 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Acid-Base Theories",
+  description: "Covers the definitions of acids and bases according to Arrhenius, Brønsted-Lowry, and Lewis theories.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Acids and Bases",
+};
+
+Acid-base chemistry accounts for approximately **13% of past IMAT papers**. Mastery of three distinct theories — Arrhenius, Brønsted-Lowry, and Lewis — is required.
+
+<Callout type="success" title="Key Definitions">
+
+- **Arrhenius Acid**: A substance that produces <InlineMath math="H^+" /> ions in aqueous solution.
+- **Arrhenius Base**: A substance that produces <InlineMath math="OH^-" /> ions in aqueous solution.
+- **Brønsted-Lowry Acid**: A substance that donates a proton (<InlineMath math="H^+" />).
+- **Brønsted-Lowry Base**: A substance that accepts a proton (<InlineMath math="H^+" />).
+- **Conjugate Acid-Base Pair**: An acid and the base it forms after donating a proton. They differ by exactly one <InlineMath math="H^+" />.
+- **Lewis Acid**: An electron pair **acceptor**.
+- **Lewis Base**: An electron pair **donor**.
+- **pH**: Defined as <InlineMath math="\text{pH} = -\log_{10}[H^+]" />. A measure of hydrogen ion concentration.
+- **Buffer Solution**: A weak acid mixed with its conjugate base (or weak base with conjugate acid). It resists pH changes on addition of small amounts of acid or alkali.
+
+</Callout>
+
+## Arrhenius Theory
+
+The **Arrhenius theory** is the oldest and most restricted acid-base model. It applies only to aqueous solutions.
+
+| Arrhenius Term | Definition | Example |
+|---|---|---|
+| **Acid** | Produces <InlineMath math="H^+(aq)" /> in water | <InlineMath math="HCl(aq) \rightarrow H^+(aq) + Cl^-(aq)" /> |
+| **Base** | Produces <InlineMath math="OH^-(aq)" /> in water | <InlineMath math="NaOH(aq) \rightarrow Na^+(aq) + OH^-(aq)" /> |
+
+**Key limitation**: Arrhenius theory only works in water. It cannot explain reactions in non-aqueous solvents. It also cannot classify substances like <InlineMath math="NH_3" /> as a base unless dissolved in water.
+
+<Callout type="tip">
+
+IMAT questions rarely test Arrhenius theory alone. They use it as a **contrast** to Brønsted-Lowry. If a question asks "which theory best explains why NH₃ is a base?", the answer is **Brønsted-Lowry**, not Arrhenius.
+
+</Callout>
+
+## Brønsted-Lowry Theory
+
+The **Brønsted-Lowry theory** defines acid-base behaviour in terms of **proton transfer**. It is broader than the Arrhenius model and is the primary framework tested in IMAT.
+
+- A **Brønsted-Lowry acid** donates a proton (<InlineMath math="H^+" />) to another species.
+- A **Brønsted-Lowry base** accepts a proton (<InlineMath math="H^+" />) from another species.
+
+Every Brønsted-Lowry reaction involves **one proton transfer** between an acid and a base.
+
+### Identifying Acids and Bases in a Reaction
+
+Consider this IMAT-relevant example — sulfuric acid reacting with nitric acid:
+
+<BlockMath math="H_2SO_4(l) + HNO_3(l) \rightarrow HSO_4^-(aq) + H_2NO_3^+(aq)" />
+
+Step-by-step analysis:
+
+1. <InlineMath math="H_2SO_4" /> **donates** one <InlineMath math="H^+" /> to <InlineMath math="HNO_3" />.
+2. <InlineMath math="H_2SO_4" /> is therefore the **Brønsted-Lowry acid**.
+3. <InlineMath math="HNO_3" /> **accepts** that <InlineMath math="H^+" />.
+4. <InlineMath math="HNO_3" /> is therefore the **Brønsted-Lowry base**.
+
+This reaction demonstrates a critical IMAT concept: **a substance is not always classified as an acid**. <InlineMath math="HNO_3" /> normally acts as an acid, but here it acts as a **base**.
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Confusing acid and base roles**: Always identify which species loses an <InlineMath math="H^+" /> (acid) and which gains it (base). Do not assume a species always plays the same role.
+- **Forgetting amphoteric species**: Water (<InlineMath math="H_2O" />) can act as both a Brønsted-Lowry acid and base. In <InlineMath math="HCl + H_2O \rightarrow H_3O^+ + Cl^-" />, water is the **base**.
+- **Incorrectly identifying conjugate pairs**: A conjugate pair must differ by **exactly one proton**. <InlineMath math="H_2SO_4" /> and <InlineMath math="SO_4^{2-}" /> are **not** a conjugate pair — they differ by two protons.
+- **Predicting salt pH**: KBr is **neutral** (strong acid + strong base salt). Thinking KBr is acidic or basic is a frequent IMAT distractor.
+- **Forgetting the square root step**: For a weak acid, <InlineMath math="[H^+] = \sqrt{K_a \cdot c}" />. Forgetting the square root gives the wrong pH.
+- **Mixing up buffer types**: An **acidic buffer** uses a weak acid + its salt (conjugate base). A **basic buffer** uses a weak base + its salt (conjugate acid).
+
+</Callout>
+
+### Conjugate Acid-Base Pairs
+
+When a Brønsted-Lowry acid donates a proton, the species it becomes is called its **conjugate base**. When a base accepts a proton, it becomes a **conjugate acid**.
+
+A **conjugate acid-base pair** always differs by exactly one <InlineMath math="H^+" />.
+
+<MermaidMdx chart={`flowchart LR
+  A["Acid (H+ donor)"] -->|"loses H+"| B["Conjugate Base"]
+  C["Base (H+ acceptor)"] -->|"gains H+"| D["Conjugate Acid"]
+  A -.->|"conjugate pair"| B
+  C -.->|"conjugate pair"| D`} title="Formation of Conjugate Pairs" description="Diagram showing the relationship between a Brønsted-Lowry acid and its conjugate base, and a base and its conjugate acid." />
+
+**Common conjugate pairs tested in IMAT:**
+
+| Acid | Conjugate Base | Pair Notation |
+|---|---|---|
+| <InlineMath math="NH_4^+" /> | <InlineMath math="NH_3" /> | <InlineMath math="NH_4^+ / NH_3" /> |
+| <InlineMath math="H_2O" /> | <InlineMath math="OH^-" /> | <InlineMath math="H_2O / OH^-" /> |
+| <InlineMath math="H_2SO_4" /> | <InlineMath math="HSO_4^-" /> | <InlineMath math="H_2SO_4 / HSO_4^-" /> |
+| <InlineMath math="CH_3COOH" /> | <InlineMath math="CH_3COO^-" /> | <InlineMath math="CH_3COOH / CH_3COO^-" /> |
+| <InlineMath math="HCl" /> | <InlineMath math="Cl^-" /> | <InlineMath math="HCl / Cl^-" /> |
+
+**Strength relationship between conjugate pairs:**
+
+- A **strong acid** has a **weak conjugate base** (e.g., <InlineMath math="HCl" /> is strong; <InlineMath math="Cl^-" /> is a very weak base).
+- A **weak acid** has a **relatively stronger conjugate base** (e.g., <InlineMath math="CH_3COOH" /> is weak; <InlineMath math="CH_3COO^-" /> is a moderately strong base).
+
+<Callout type="tip">
+
+In IMAT, a common question gives you a reaction and asks you to identify **both** conjugate pairs simultaneously. Label Acid 1 → Conjugate Base 1, and Base 2 → Conjugate Acid 2. Work systematically and track proton movement with arrows. This eliminates two common distractors at once.
+
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-Style: Conjugate Pairs)">
+
+**Question**: In the following reaction, which species is the conjugate base of <InlineMath math="H_2PO_4^-" />?
+
+<BlockMath math="H_2PO_4^-(aq) + H_2O(l) \rightleftharpoons H_3O^+(aq) + HPO_4^{2-}(aq)" />
+
+**A)** <InlineMath math="H_3O^+" />  
+**B)** <InlineMath math="HPO_4^{2-}" />  
+**C)** <InlineMath math="H_2O" />  
+**D)** <InlineMath math="H_3PO_4" />  
+**E)** <InlineMath math="PO_4^{3-}" />
+
+---
+
+**Step-by-step solution:**
+
+1. Identify what <InlineMath math="H_2PO_4^-" /> does in this reaction.
+2. <InlineMath math="H_2PO_4^-" /> **donates** one <InlineMath math="H^+" /> to water. It is the **Brønsted-Lowry acid**.
+3. After donating <InlineMath math="H^+" />, it becomes <InlineMath math="HPO_4^{2-}" />.
+4. The conjugate base of <InlineMath math="H_2PO_4^-" /> is **<InlineMath math="HPO_4^{2-}" />** — it differs by exactly one proton.
+
+**Distractor analysis:**
+- **A** (<InlineMath math="H_3O^+" />): This is the conjugate acid of <InlineMath math="H_2O" />, not of <InlineMath math="H_2PO_4^-" />.
+- **D** (<InlineMath math="H_3PO_4" />): This would be the **conjugate acid** of <InlineMath math="H_2PO_4^-" />, formed by gaining a proton — not losing one.
+- **E** (<InlineMath math="PO_4^{3-}" />): Differs by **two** protons from <InlineMath math="H_2PO_4^-" />. Not a conjugate pair.
+
+**Answer: B**
+
+</Callout>
+
+## Lewis Theory
+
+The **Lewis theory** is the most general acid-base model. It does not require proton transfer at all.
+
+- A **Lewis acid** is an electron pair **acceptor**.
+- A **Lewis base** is an electron pair **donor**.
+
+The reaction involves formation of a **coordinate (dative covalent) bond**, where the Lewis base donates both electrons.
+
+### Mechanism of a Lewis Acid-Base Reaction
+
+Consider <InlineMath math="BF_3" /> reacting with <InlineMath math="NH_3" />:
+
+<BlockMath math="BF_3(g) + NH_3(g) \rightarrow F_3B \leftarrow NH_3(g)" />
+
+Step-by-step electron flow:
+
+1. <InlineMath math="BF_3" /> has an **incomplete octet** on boron — it has only 6 electrons in its outer shell.
+2. This makes boron **electron-deficient**. <InlineMath math="BF_3" /> is the **Lewis acid** (electron pair acceptor).
+3. <InlineMath math="NH_3" /> has a **lone pair** on nitrogen.
+4. This lone pair is donated **to** boron, forming a coordinate bond.
+5. <InlineMath math="NH_3" /> is the **Lewis base** (electron pair donor).
+
+| Species | Role | Reason |
+|---|---|---|
+| <InlineMath math="BF_3" /> | Lewis Acid | Accepts lone pair; boron has incomplete octet |
+| <InlineMath math="NH_3" /> | Lewis Base | Donates lone pair from nitrogen |
+| <InlineMath math="AlCl_3" /> | Lewis Acid | Aluminium has incomplete octet |
+| <InlineMath math="H_2O" /> | Lewis Base | Oxygen donates a lone pair |
+| <InlineMath math="Fe^{3+}" /> | Lewis Acid | Metal cation accepts lone pairs from ligands |
+| <InlineMath math="CN^-" /> | Lewis Base | Donates lone pair; acts as a ligand |
+
+### Comparing All Three Theories
+
+<MermaidMdx chart={`flowchart TD
+  A["Lewis Theory (Broadest)"]
+  B["Brønsted-Lowry Theory"]
+  C["Arrhenius Theory (Narrowest)"]
+  A -->|"includes all"| B
+  B -->|"includes all"| C
+  A -->|"e- pair transfer (no H+ needed)"| A
+  B -->|"H+ transfer (not limited to water)"| B
+  C -->|"H+ or OH- in aqueous solution only"| C`} title="Scope of Acid-Base Theories" description="Diagram showing that Lewis theory is the broadest, encompassing Brønsted-Lowry, which in turn encompasses Arrhenius theory." />
+
+| Theory | Acid Definition | Base Definition | Requires Water? | Scope |
+|---|---|---|---|---|
+| **Arrhenius** | Produces <InlineMath math="H^+" /> in water | Produces <InlineMath math="OH^-" /> in water | Yes | Narrowest |
+| **Brønsted-Lowry** | Donates <InlineMath math="H^+" /> | Accepts <InlineMath math="H^+" /> | No | Broader |
+| **Lewis** | Accepts electron pair | Donates electron pair | No | Broadest |
+
+**Key insight for IMAT**: Every Brønsted-Lowry acid is also a Lewis acid (proton is an electron pair acceptor). But not every Lewis acid is a Brønsted-Lowry acid. <InlineMath math="BF_3" /> has **no proton to donate**, so it is a Lewis acid only.
+
+<Callout type="example" title="Worked Example (IMAT-Style: Ordering pH)">
+
+**Question**: Which of the following correctly orders these 0.1 mol/dm³ aqueous solutions in order of **increasing pH** (lowest to highest)?
+
+- (i) HCl(aq)  
+- (ii) CH₃COOH(aq)  
+- (iii) KBr(aq)  
+- (iv) NaOH(aq)  
+- (v) NH₃(aq)
+
+**A)** (i) < (iii) < (ii) < (v) < (iv)  
+**B)** (i) < (ii) < (iii) < (v) < (iv)  
+**C)** (ii) < (i) < (iii) < (v) < (iv)  
+**D)** (i) < (ii) < (iii) < (iv) < (v)  
+**E)** (ii) < (i) < (iii) < (iv) < (v)
+
+---
+
+**Step-by-step reasoning:**
+
+1. **HCl(aq)** is a **strong acid**. It fully dissociates. For 0.1 mol/dm³: <InlineMath math="\text{pH} = -\log(0.1) = 1" />. Lowest pH.
+2. **CH₃COOH(aq)** is a **weak acid**. It partially dissociates. <InlineMath math="[H^+] < 0.1" /> mol/dm³. pH is between 1 and 7 (approximately 2.9 for typical <InlineMath math="K_a" />). Higher pH than HCl.
+3. **KBr(aq)** is a salt of a **strong acid (HBr)** and a **strong base (KOH)**. Neither ion hydrolyses. pH = **7** (neutral).
+4. **NH₃(aq)** is a **weak base**. It partially accepts protons from water. pH is between 7 and 14 (approximately 11.1).
+5. **NaOH(aq)** is a **strong base**. It fully dissociates. <InlineMath math="\text{pOH} = -\log(0.1) = 1" />, so <InlineMath math="\text{pH} = 13" />. Highest pH.
+
+**Correct order:** HCl < CH₃COOH < KBr < NH₃ < NaOH → **(i) < (ii) < (iii) < (v) < (iv)**
+
+**Distractor analysis:**
+- **Option A** places KBr before CH₃COOH — incorrect. KBr is neutral (pH 7), CH₃COOH is acidic (pH < 7).
+- **Option C** places CH₃COOH before HCl — incorrect. At equal concentration, a **strong acid always has a lower pH** than a weak acid.
+- **Options D and E** swap the order of NaOH and NH₃ — incorrect. Strong base NaOH always gives higher pH than weak base NH₃ at the same concentration.
+
+**Answer: B**
+
+</Callout>
+
+<Callout type="tip">
+
+For IMAT pH-ordering questions, use this **mental ranking framework** at equal concentrations:
+
+**Strong acid < Weak acid < Neutral salt < Weak base < Strong base**
+
+This five-tier ladder resolves most ordering questions in under 30 seconds — no calculator required. Remember: KBr, KNO₃, NaCl, and NaBr are all **neutral salts** (strong acid + strong base). They always sit in the middle.
+
+</Callout>

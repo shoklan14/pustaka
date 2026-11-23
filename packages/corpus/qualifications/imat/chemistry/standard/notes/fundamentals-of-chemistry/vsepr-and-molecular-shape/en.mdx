@@ -1,0 +1,228 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "VSEPR & Molecular Shape",
+  description: "Applies the Valence Shell Electron Pair Repulsion (VSEPR) theory to predict the 3D shapes and bond angles of simple molecules and determine their overall polarity.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Fundamentals of Chemistry",
+};
+
+**VSEPR theory** predicts the 3D shape of a molecule by minimising repulsion between electron pairs around a central atom. Molecular shape directly determines whether a molecule is polar — a concept tested repeatedly in IMAT past papers.
+
+<Callout type="success" title="Key Definitions">
+- **Electron Domain**: A region of electron density around a central atom — includes bonding pairs and lone pairs.
+- **Lone Pair**: A pair of valence electrons not involved in bonding.
+- **Bond Angle**: The angle between two bonding pairs around a central atom.
+- **Molecular Polarity**: The overall dipole moment of a molecule, determined by bond polarity AND symmetry.
+- **Dipole Moment**: A vector quantity representing the separation of positive and negative charge in a bond or molecule.
+- **Electronegativity**: A measure of the ability of an atom to attract bonding electrons in a covalent bond.
+</Callout>
+
+## VSEPR Theory Principles
+
+**VSEPR** stands for Valence Shell Electron Pair Repulsion. Electron pairs in the valence shell of a central atom repel each other. They arrange to be as far apart as possible, minimising repulsion.
+
+### The Repulsion Hierarchy
+
+Not all electron pairs repel equally. The key rule for IMAT:
+
+> **Lone pair–lone pair > Lone pair–bonding pair > Bonding pair–bonding pair**
+
+Each step down this hierarchy produces a **smaller bond angle**. Lone pairs occupy more space because they are held only by one nucleus. They compress bonding pairs closer together.
+
+### The Four Steps to Predict Shape
+
+Use this exact sequence for every IMAT shape question:
+
+1. Draw the **Lewis (dot-and-cross) structure** of the molecule.
+2. Count all **electron domains** around the central atom (bonding pairs + lone pairs).
+3. Identify the **electron geometry** (arrangement of all domains).
+4. Identify the **molecular geometry** (shape described by atom positions only — ignore lone pairs).
+
+<MermaidMdx chart={`flowchart TD
+    A["Draw Lewis Structure"] --> B["Count electron domains around central atom"]
+    B --> C["2 domains"]
+    B --> D["3 domains"]
+    B --> E["4 domains"]
+    C --> C1["Linear — 180°"]
+    D --> D1["0 lone pairs: Trigonal Planar — 120°"]
+    D --> D2["1 lone pair: Bent — <120°"]
+    E --> E1["0 lone pairs: Tetrahedral — 109.5°"]
+    E --> E2["1 lone pair: Trigonal Pyramidal — ~107°"]
+    E --> E3["2 lone pairs: Bent — ~104.5°"]`} title="VSEPR Decision Flowchart" description="Step-by-step process for predicting molecular shape from electron domain count" />
+
+## Predicting Molecular Shapes
+
+### Examples without Lone Pairs
+
+These molecules have **no lone pairs** on the central atom. The molecular shape equals the electron geometry.
+
+| Molecule | Domains | Electron Geometry | Molecular Shape | Bond Angle |
+|---|---|---|---|---|
+| <InlineMath math="CO_2" /> | 2 | Linear | Linear | 180° |
+| <InlineMath math="BeF_2" /> | 2 | Linear | Linear | 180° |
+| <InlineMath math="BF_3" /> | 3 | Trigonal planar | Trigonal planar | 120° |
+| <InlineMath math="CH_4" /> | 4 | Tetrahedral | Tetrahedral | 109.5° |
+| <InlineMath math="CF_4" /> | 4 | Tetrahedral | Tetrahedral | 109.5° |
+
+**Key notes on these molecules:**
+
+- <InlineMath math="CO_2" /> has two double bonds. Each double bond counts as **one domain**. Total = 2 domains.
+- <InlineMath math="BF_3" /> has only 6 electrons around boron — it is **electron deficient**. This is why it is trigonal planar, not pyramidal.
+- <InlineMath math="CH_4" /> is the benchmark for tetrahedral geometry. Bond angle = 109.5°.
+
+<Callout type="tip">
+**IMAT Examiner Tip — Double Bonds Count as ONE Domain:** In CO₂, each C=O is one electron domain. Students who count each bond separately get 4 domains and wrongly predict a tetrahedral shape. Always count double and triple bonds as a single domain when applying VSEPR.
+</Callout>
+
+### Examples with Lone Pairs
+
+Lone pairs are **invisible in the molecular shape name** but they compress bond angles. This is the most tested aspect of VSEPR in IMAT.
+
+| Molecule | Domains | Lone Pairs | Molecular Shape | Bond Angle |
+|---|---|---|---|---|
+| <InlineMath math="SO_2" /> | 3 | 1 | Bent (V-shaped) | &lt;120° |
+| <InlineMath math="NH_3" /> | 4 | 1 | Trigonal pyramidal | ~107° |
+| <InlineMath math="PF_3" /> | 4 | 1 | Trigonal pyramidal | ~97° |
+| <InlineMath math="H_2O" /> | 4 | 2 | Bent (V-shaped) | ~104.5° |
+
+**Worked reasoning for <InlineMath math="NH_3" />:**
+
+1. Nitrogen has 5 valence electrons.
+2. It forms 3 N–H bonding pairs and retains 1 lone pair.
+3. Total electron domains = **4** → electron geometry = tetrahedral.
+4. One domain is a lone pair → molecular shape = **trigonal pyramidal**.
+5. Lone pair repels bonding pairs more strongly → angle compressed from 109.5° to **~107°**.
+
+**Worked reasoning for <InlineMath math="H_2O" />:**
+
+1. Oxygen has 6 valence electrons.
+2. It forms 2 O–H bonding pairs and retains **2 lone pairs**.
+3. Total electron domains = **4** → electron geometry = tetrahedral.
+4. Two lone pairs → stronger repulsion → angle compressed from 109.5° to **~104.5°**.
+5. Molecular shape = **bent (V-shaped)**.
+
+<MermaidMdx chart={`flowchart LR
+    A["4 electron domains"] --> B["0 lone pairs\nTetrahedral\n109.5°\nCH₄, CF₄"]
+    A --> C["1 lone pair\nTrigonal Pyramidal\n~107°\nNH₃, PF₃"]
+    A --> D["2 lone pairs\nBent\n~104.5°\nH₂O"]`} title="4-Domain VSEPR Shapes" description="How lone pairs reduce bond angle in 4-domain molecules" />
+
+<Callout type="warning" title="Common Mistakes">
+- **Forgetting lone pairs reduce bond angles.** NH₃ is NOT 109.5° — it is ~107°. H₂O is NOT 109.5° — it is ~104.5°.
+- **Confusing electron geometry with molecular shape.** NH₃ has a tetrahedral electron geometry but a trigonal pyramidal molecular shape. IMAT asks for molecular shape.
+- **Treating SO₂ as linear.** SO₂ has one lone pair on sulfur — it is bent, not linear like CO₂. This is a direct IMAT trap.
+- **Assuming all bent molecules have the same angle.** SO₂ is bent at &lt;120°; H₂O is bent at ~104.5°. The number of domains determines the base geometry, not just the final shape.
+- **Assuming a molecule with polar bonds is always polar.** CCl₄ and CF₄ have polar bonds but are non-polar overall due to symmetry.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-Style MCQ — Shape Prediction)">
+
+**Question:** Which of the following correctly describes the shape and bond angle of a molecule of PF₃?
+
+A. Trigonal planar, 120°
+B. Tetrahedral, 109.5°
+C. Trigonal pyramidal, ~107°
+D. Linear, 180°
+E. Bent, ~104.5°
+
+**Step-by-step solution:**
+
+1. Draw the Lewis structure of PF₃. Phosphorus has 5 valence electrons.
+2. PF₃ forms 3 P–F bonding pairs. Remaining electrons on P = 5 – 3 = **2 electrons → 1 lone pair**.
+3. Total electron domains around P = 3 bonding + 1 lone = **4 domains**.
+4. Electron geometry = tetrahedral. But one domain is a lone pair.
+5. Molecular shape = **trigonal pyramidal** (atoms only — 3 F atoms below P).
+6. The lone pair repels bonding pairs more strongly than bonding pairs repel each other.
+7. Bond angle is compressed below 109.5° → approximately **107°**.
+
+**Answer: C**
+
+**Distractor analysis:**
+- **A is wrong.** Trigonal planar applies to 3 domains with NO lone pairs (e.g., BF₃). PF₃ has a lone pair.
+- **B is wrong.** 109.5° is the tetrahedral angle — only valid when there are 4 bonding pairs and 0 lone pairs (e.g., CH₄).
+- **E is wrong.** Bent shape with ~104.5° requires **2 lone pairs** in a 4-domain system (e.g., H₂O).
+</Callout>
+
+## Molecular Polarity
+
+A molecule is **polar** if it has a net (non-zero) **dipole moment**. Two conditions must both be true:
+
+1. The molecule contains **polar bonds** (between atoms of different electronegativity).
+2. The bond dipoles do **not cancel** due to molecular symmetry.
+
+### Step-by-Step: Determining Molecular Polarity
+
+1. Identify all bonds. Are any between atoms of different electronegativity? If yes → polar bonds exist.
+2. Determine the molecular shape using VSEPR.
+3. Draw the **bond dipole vectors** (arrows pointing from δ+ to δ−, toward the more electronegative atom).
+4. Ask: do the vectors cancel by symmetry?
+   - If YES → dipoles cancel → **non-polar molecule**.
+   - If NO → net dipole remains → **polar molecule**.
+
+### Polarity Summary Table
+
+| Molecule | Shape | Polar Bonds? | Dipoles Cancel? | Overall Polarity |
+|---|---|---|---|---|
+| <InlineMath math="CO_2" /> | Linear | Yes (C=O) | Yes — equal and opposite | **Non-polar** |
+| <InlineMath math="CF_4" /> | Tetrahedral | Yes (C–F) | Yes — symmetrical | **Non-polar** |
+| <InlineMath math="CCl_4" /> | Tetrahedral | Yes (C–Cl) | Yes — symmetrical | **Non-polar** |
+| <InlineMath math="BF_3" /> | Trigonal planar | Yes (B–F) | Yes — symmetrical | **Non-polar** |
+| <InlineMath math="H_2O" /> | Bent | Yes (O–H) | No — asymmetric | **Polar** |
+| <InlineMath math="NH_3" /> | Trigonal pyramidal | Yes (N–H) | No — asymmetric | **Polar** |
+| <InlineMath math="PF_3" /> | Trigonal pyramidal | Yes (P–F) | No — asymmetric | **Polar** |
+| <InlineMath math="SO_2" /> | Bent | Yes (S=O) | No — asymmetric | **Polar** |
+| <InlineMath math="HCl" /> | Linear (diatomic) | Yes (H–Cl) | N/A — only one bond | **Polar** |
+
+### Why Symmetrical Molecules are Non-Polar
+
+In <InlineMath math="CO_2" />, both C=O bonds are polar. Oxygen is more electronegative — each dipole points **away from carbon toward oxygen**. The two dipoles point in **exactly opposite directions** (180° apart). They cancel completely. Net dipole = 0.
+
+In <InlineMath math="CF_4" />, all four C–F bonds are polar. But the tetrahedral arrangement is perfectly symmetrical. The four dipole vectors cancel in 3D. Net dipole = 0.
+
+### Why Asymmetric Molecules are Polar
+
+In <InlineMath math="H_2O" />, the bent shape means the two O–H dipoles point at ~104.5° to each other. They do **not** cancel. The resultant dipole points toward the oxygen (more electronegative end). Net dipole ≠ 0 → polar molecule.
+
+In <InlineMath math="NH_3" />, the trigonal pyramidal shape means the three N–H dipoles all point downward toward nitrogen. They add together. Net dipole points through the nitrogen lone pair. Polar molecule.
+
+<Callout type="tip">
+**IMAT Examiner Tip — The Symmetry Rule:** When an IMAT question gives you a molecule like CCl₄ or CF₄ and asks if it is polar, the answer is ALWAYS non-polar — despite every single bond being polar. The key word is symmetry. If the shape is perfectly symmetrical (linear, trigonal planar with identical substituents, tetrahedral with identical substituents), the dipoles cancel. Memorise: CO₂ = non-polar. H₂O = polar. These two are direct IMAT distractors against each other.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT-Style MCQ — Polarity)">
+
+**Question:** Which of the following molecules has polar bonds but is overall non-polar?
+
+A. <InlineMath math="H_2O" />
+B. <InlineMath math="NH_3" />
+C. <InlineMath math="SO_2" />
+D. <InlineMath math="CF_4" />
+E. <InlineMath math="PF_3" />
+
+**Step-by-step solution:**
+
+1. All five molecules contain polar bonds (all involve atoms of different electronegativity).
+2. Now test each for dipole cancellation:
+   - **H₂O**: Bent shape → dipoles do NOT cancel → **polar**.
+   - **NH₃**: Trigonal pyramidal → dipoles do NOT cancel → **polar**.
+   - **SO₂**: Bent shape → dipoles do NOT cancel → **polar**.
+   - **CF₄**: Tetrahedral with 4 identical C–F bonds → perfectly symmetrical → dipoles cancel → **non-polar**.
+   - **PF₃**: Trigonal pyramidal → dipoles do NOT cancel → **polar**.
+3. Only CF₄ satisfies both conditions: polar bonds AND overall non-polar.
+
+**Answer: D**
+
+**Distractor analysis:**
+- **A, B, C, E** are all polar molecules. The trap is assuming "polar bonds = polar molecule." This is the single most common IMAT error on this topic.
+- **CF₄ vs CCl₄**: Both are tetrahedral and non-polar. If either appears in an IMAT question about polarity, the answer is non-polar.
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- **Polar bonds ≠ polar molecule.** This is the most tested trap in IMAT polarity questions. Always check symmetry.
+- **Forgetting that shape determines whether dipoles cancel.** You cannot determine polarity from the formula alone — you MUST know the shape.
+- **Confusing intermolecular forces with intramolecular bonds.** H₂O is polar because of its O–H covalent bonds and bent shape — not because of hydrogen bonding (which is intermolecular).
+- **Confusing SO₂ and CO₂.** CO₂ is linear and non-polar. SO₂ is bent (lone pair on sulfur) and polar. They are a direct IMAT contrast pair.
+</Callout>

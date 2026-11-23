@@ -1,0 +1,365 @@
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Tissues and Homeostasis",
+  description: "Introduces the four main types of animal tissues and the overarching principle of homeostasis that governs physiological systems.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Anatomy and Physiology",
+};
+
+<Callout type="success" title="Key Definitions">
+- **Tissue**: An integrated group of cells with a common structure, function, or both.
+- **Hormone**: A signalling molecule produced in tiny amounts, transported in the blood, and binding to receptors on target cells to trigger a response.
+- **Action Potential**: A rapid, temporary reversal of electrical potential across a membrane — from negative to positive and back — that transmits a nerve impulse.
+- **Nephron**: The functional unit of the kidney. It consists of a glomerulus, Bowman's capsule, and a long tubule, and is responsible for filtering blood and forming urine.
+</Callout>
+
+## Animal Tissues
+
+Life is organised in a hierarchy. The levels run: **cells** → **tissues** → **organs** → **organ systems** → **organism**.
+
+A tissue is a group of cells working together toward a shared function. Animals have exactly four major tissue types: **epithelial**, **connective**, **muscle**, and **nervous**.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "radial_system",
+  "subject": "biology",
+  "title": "Four Major Animal Tissue Types",
+  "nodes": [
+    {"id": "centre", "label": "Animal Tissues", "category": "concept", "description": "Four major types"},
+    {"id": "ep", "label": "Epithelial", "category": "tissue_type", "description": "Lines surfaces and cavities; protection, secretion, absorption"},
+    {"id": "ct", "label": "Connective", "category": "tissue_type", "description": "Supports, connects, and transports; includes bone, cartilage, blood"},
+    {"id": "mu", "label": "Muscle", "category": "tissue_type", "description": "Produces movement; skeletal, smooth, cardiac"},
+    {"id": "nv", "label": "Nervous", "category": "tissue_type", "description": "Transmits electrical signals; neurons and glial cells"}
+  ],
+  "edges": [
+    {"from": "centre", "to": "ep", "relationship": "includes", "direction": "forward"},
+    {"from": "centre", "to": "ct", "relationship": "includes", "direction": "forward"},
+    {"from": "centre", "to": "mu", "relationship": "includes", "direction": "forward"},
+    {"from": "centre", "to": "nv", "relationship": "includes", "direction": "forward"}
+  ],
+  "annotations": []
+}} />
+
+### Epithelial Tissue
+
+**Epithelial tissue** lines the surfaces of organs and body cavities. It forms a continuous sheet of tightly packed cells.
+
+**Key structural features:**
+- Cells sit on a **basement membrane** that anchors the sheet to underlying tissue.
+- No blood vessels run through epithelium — it is **avascular**.
+- Cells are replaced rapidly because epithelium is exposed to wear and tear.
+
+**Classification — by cell shape:**
+
+| Shape | Description | Example Location |
+|---|---|---|
+| Squamous | Flat, scale-like cells | Alveoli, blood vessel lining |
+| Cuboidal | Cube-shaped cells | Kidney tubules |
+| Columnar | Tall, column-like cells | Lining of the intestine |
+
+**Classification — by number of layers:**
+
+| Type | Layers | Function |
+|---|---|---|
+| Simple | One cell thick | Rapid exchange (diffusion) |
+| Stratified | Multiple layers | Protection against abrasion |
+| Pseudostratified | Appears layered, actually one layer | Lines trachea; contains cilia |
+
+**Specialised forms of epithelium to know:**
+- **Ciliated columnar epithelium** — lines the trachea; cilia sweep mucus and debris upward.
+- **Microvilli** — finger-like projections on intestinal columnar cells; increase surface area for absorption.
+
+<Callout type="tip">
+The 2025 IMAT paper tested the function of specific epithelial proteins and cell structures. Know that **simple squamous epithelium** in alveoli is adapted for fast gas exchange by being extremely thin — a direct link between structure and function.
+</Callout>
+
+### Connective Tissue (including bone, cartilage, blood)
+
+**Connective tissue** is the most diverse tissue type. It supports, binds, and protects other tissues. Most connective tissues contain cells scattered within an **extracellular matrix** (ECM).
+
+The ECM is made of:
+1. **Ground substance** — a gel-like material that fills the space between cells.
+2. **Protein fibres** — most importantly **collagen** and **elastin**.
+
+> **Collagen** is the most abundant protein in the human body. It provides tensile strength to tendons, ligaments, bone, and skin. The 2025 IMAT paper tested collagen structure directly.
+
+**Major connective tissue types:**
+
+| Tissue | Key Cells | Key Feature | Function |
+|---|---|---|---|
+| Loose connective tissue | Fibroblasts | Few fibres, much ground substance | Pads and binds organs |
+| Dense connective tissue | Fibroblasts | Many collagen fibres | Tendons and ligaments |
+| Cartilage | Chondrocytes | Rubbery, avascular matrix | Cushions joints; forms ear, nose |
+| Bone | **Osteoblasts** (build), **Osteoclasts** (break down) | Mineralised matrix (hydroxyapatite) | Support and protection |
+| Blood | Erythrocytes, Leucocytes, Platelets | Liquid plasma matrix | Transport and immune defence |
+| Adipose tissue | Adipocytes | Lipid-filled cells | Insulation, energy storage |
+
+**Bone cell roles — commonly tested:**
+- **Osteoblasts** — produce and deposit new bone matrix.
+- **Osteoclasts** — break down and resorb bone matrix.
+- **Osteocytes** — mature bone cells; maintain the matrix.
+
+<Callout type="tip">
+"Osteoblast = **B**uilds bone. Osteoclast = **C**rashes bone." This mnemonic has directly helped students correctly answer cell-function identification questions — a recurring question type across multiple IMAT papers.
+</Callout>
+
+### Muscle Tissue (Skeletal, Smooth, Cardiac)
+
+**Muscle tissue** produces movement by contracting. There are three types, and the IMAT regularly tests their distinguishing features.
+
+| Feature | Skeletal Muscle | Smooth Muscle | Cardiac Muscle |
+|---|---|---|---|
+| Location | Attached to skeleton | Walls of hollow organs (gut, bladder) | Heart wall only |
+| Control | **Voluntary** | **Involuntary** | **Involuntary** |
+| Appearance | **Striated** (striped) | Non-striated | **Striated** |
+| Nuclei per cell | Multiple, at periphery | Single, central | Single, central |
+| Special feature | — | — | **Intercalated discs** allow electrical coupling |
+| Cell shape | Long cylindrical fibres | Spindle-shaped cells | Branched, interconnected cells |
+
+**Why does cardiac muscle have intercalated discs?**
+
+Intercalated discs contain **gap junctions**. These allow electrical signals to pass directly from one cardiac cell to the next. This means the heart muscle contracts as a single coordinated unit — called a **functional syncytium**.
+
+<Callout type="warning">
+Students frequently confuse cardiac and skeletal muscle because both are striated. The key distinguishing features of cardiac muscle are: **branched cells**, **one central nucleus**, and **intercalated discs**. Skeletal muscle has **multiple peripheral nuclei** and long, unbranched fibres.
+</Callout>
+
+### Nervous Tissue
+
+**Nervous tissue** is responsible for detecting stimuli and transmitting electrical signals around the body. It consists of two main cell types:
+
+1. **Neurons** — the signalling cells. They generate and transmit **action potentials**.
+2. **Glial cells (neuroglia)** — support cells. They insulate, nourish, and protect neurons.
+
+**Structure of a motor neuron:**
+- **Cell body (soma)** — contains the nucleus and most organelles.
+- **Dendrites** — short, branched extensions that **receive** signals.
+- **Axon** — a single long extension that **sends** signals away from the cell body.
+- **Myelin sheath** — a lipid-rich insulating layer produced by **Schwann cells** (in the peripheral nervous system). It speeds up signal transmission via **saltatory conduction**.
+- **Nodes of Ranvier** — gaps in the myelin sheath where the action potential is regenerated.
+
+**Types of neurons:**
+- **Sensory neurons** — carry signals from receptors to the CNS.
+- **Motor neurons** — carry signals from the CNS to effectors (muscles/glands).
+- **Interneurons (relay neurons)** — connect sensory and motor neurons within the CNS.
+
+<Callout type="tip">
+Action potential ion movements have appeared repeatedly in IMAT papers. Remember: **Na⁺ rushes IN during depolarisation** (membrane goes from −70 mV to +40 mV). **K⁺ flows OUT during repolarisation** (membrane returns to −70 mV).
+</Callout>
+
+---
+
+## The Concept of Homeostasis
+
+### Maintaining a Stable Internal Environment
+
+**Homeostasis** is the process by which the body maintains a stable **internal environment** despite changes in external conditions.
+
+"Stable" does not mean "unchanging." It means the internal environment fluctuates only within a **narrow, tolerable range** — this is called a **set point** or **normal range**.
+
+Every homeostatic system has three essential components:
+
+1. **Receptor (sensor)** — detects a change in the variable (a stimulus).
+2. **Control centre** — receives information from the receptor and determines the response (often the brain or endocrine gland).
+3. **Effector** — carries out the corrective response (e.g., a muscle or gland).
+
+<ReactFlowDiagram chart={{
+  "diagramType": "cycle",
+  "subject": "biology",
+  "title": "General Homeostatic Control Loop",
+  "nodes": [
+    {"id": "var", "label": "Regulated Variable", "category": "variable", "description": "e.g. blood glucose, temperature, pH"},
+    {"id": "rec", "label": "Receptor / Sensor", "category": "component", "description": "Detects deviation from set point"},
+    {"id": "con", "label": "Control Centre", "category": "component", "description": "Processes signal and initiates response (e.g. hypothalamus, pancreas)"},
+    {"id": "eff", "label": "Effector", "category": "component", "description": "Carries out the corrective response (e.g. muscle, gland)"},
+    {"id": "res", "label": "Corrective Response", "category": "output", "description": "Counteracts the initial change and returns variable to set point"}
+  ],
+  "edges": [
+    {"from": "var", "to": "rec", "relationship": "detected by", "direction": "forward"},
+    {"from": "rec", "to": "con", "relationship": "sends signal to", "direction": "forward"},
+    {"from": "con", "to": "eff", "relationship": "instructs", "direction": "forward"},
+    {"from": "eff", "to": "res", "relationship": "produces", "direction": "forward"},
+    {"from": "res", "to": "var", "relationship": "corrects", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "label", "label": "Negative feedback: response opposes the original change", "attachedTo": "res"}
+  ]
+}} />
+
+### Negative and Positive Feedback Loops
+
+#### Negative Feedback
+
+**Negative feedback** is the dominant mechanism of homeostasis. A deviation from the set point triggers a response that **opposes** and reverses that deviation.
+
+**How negative feedback works — step by step:**
+
+1. The regulated variable rises above (or falls below) the set point.
+2. The receptor detects this change.
+3. The control centre sends a signal to the effector.
+4. The effector produces a response that pushes the variable **back toward** the set point.
+5. Once the set point is restored, the receptor stops sending the signal.
+6. The system returns to its resting state.
+
+> The response is always in the **opposite direction** to the initial change. This is why it is called "negative."
+
+#### Positive Feedback
+
+**Positive feedback** amplifies the original change. It pushes the variable **further away** from the set point, not back toward it.
+
+Positive feedback is rare in normal physiology. It is used in situations where the body needs to drive a process rapidly to completion.
+
+**Example — childbirth (parturition):**
+
+1. The baby's head presses on the cervix.
+2. Stretch receptors in the cervix send signals to the hypothalamus.
+3. The posterior pituitary releases **oxytocin**.
+4. Oxytocin causes stronger uterine contractions.
+5. Stronger contractions press the head harder onto the cervix.
+6. More oxytocin is released → even stronger contractions.
+7. This cycle escalates until the baby is born, ending the stimulus.
+
+<Callout type="warning" title="Common Mistakes">
+- Students often say positive feedback is "abnormal" or "harmful." This is incorrect — it is a normal and essential mechanism during childbirth and blood clotting.
+- Negative feedback does **not** prevent changes from occurring. It corrects them **after** they occur. The body is always slightly fluctuating around the set point.
+- Confusing the roles of insulin and glucagon is a persistent error. **Insulin lowers** blood glucose (released when glucose is **high**). **Glucagon raises** blood glucose (released when glucose is **low**).
+- The Bohr effect describes a **change in haemoglobin's affinity for oxygen**, not a change in the total amount of haemoglobin present.
+- In muscle contraction, **tropomyosin blocks** the myosin-binding sites on actin at rest. **Troponin** moves tropomyosin out of the way when calcium binds to it.
+</Callout>
+
+### Key Regulated Variables: Temperature, Blood Glucose, pH, Water Balance
+
+#### Body Temperature (Thermoregulation)
+
+The set point for core human body temperature is approximately **37°C**. Regulation is controlled by the **hypothalamus**.
+
+| If temperature is **too high** | If temperature is **too low** |
+|---|---|
+| Vasodilation of skin arterioles | Vasoconstriction of skin arterioles |
+| Sweating increases | Sweating stops |
+| Hairs lie flat (reduced insulation) | Hairs stand erect (increased insulation) |
+| Metabolic rate decreases | Shivering increases heat production |
+
+#### Blood Glucose Regulation
+
+The set point is approximately **90 mg/100 mL** (4–6 mmol/L). Regulation is performed by the **islets of Langerhans** in the **pancreas**.
+
+| Situation | Hormone Released | By Which Cell | Effect |
+|---|---|---|---|
+| Blood glucose **rises** | **Insulin** | **Beta (β) cells** | Cells take up glucose; liver converts glucose to glycogen (**glycogenesis**) |
+| Blood glucose **falls** | **Glucagon** | **Alpha (α) cells** | Liver breaks down glycogen → glucose (**glycogenolysis**); releases glucose into blood |
+
+This is a classic **negative feedback** system — each hormone counteracts the change that triggered its release.
+
+#### Blood pH
+
+Normal blood pH is **7.35–7.45** (slightly alkaline). It is regulated by:
+- The **lungs** — adjusting the rate of CO₂ removal (CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻)
+- The **kidneys** — excreting or retaining H⁺ and HCO₃⁻ ions.
+- **Buffer systems** — bicarbonate and haemoglobin act as chemical buffers in the blood.
+
+#### Water Balance (Osmoregulation)
+
+The **kidneys** and the hormone **ADH (antidiuretic hormone)** regulate water balance.
+
+1. Blood becomes too **concentrated** (high solute concentration / low water potential).
+2. **Osmoreceptors** in the hypothalamus detect this.
+3. The **posterior pituitary** releases **ADH**.
+4. ADH makes the collecting ducts of the **nephron** more permeable to water.
+5. More water is reabsorbed back into the blood.
+6. Urine becomes more concentrated and lower in volume.
+7. Blood concentration returns to normal → ADH secretion decreases.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Blood Glucose Regulation — Negative Feedback",
+  "nodes": [
+    {"id": "s1", "label": "Blood glucose rises above set point", "category": "stimulus", "description": "After a meal; glucose enters blood from gut"},
+    {"id": "s2", "label": "β-cells of pancreas detect rise", "category": "receptor", "description": "Islets of Langerhans — beta cells"},
+    {"id": "s3", "label": "Insulin secreted into blood", "category": "hormone", "description": "Beta cells release insulin"},
+    {"id": "s4", "label": "Target cells take up glucose", "category": "effector", "description": "Liver converts glucose → glycogen (glycogenesis); muscle and other cells absorb glucose"},
+    {"id": "s5", "label": "Blood glucose returns to set point", "category": "outcome", "description": "~90 mg/100 mL restored"},
+    {"id": "s6", "label": "Blood glucose falls below set point", "category": "stimulus", "description": "Between meals or during exercise"},
+    {"id": "s7", "label": "α-cells of pancreas detect fall", "category": "receptor", "description": "Islets of Langerhans — alpha cells"},
+    {"id": "s8", "label": "Glucagon secreted into blood", "category": "hormone", "description": "Alpha cells release glucagon"},
+    {"id": "s9", "label": "Liver breaks down glycogen → glucose", "category": "effector", "description": "Glycogenolysis; glucose released into blood"},
+    {"id": "s10", "label": "Blood glucose returns to set point", "category": "outcome", "description": "~90 mg/100 mL restored"}
+  ],
+  "edges": [
+    {"from": "s1", "to": "s2", "relationship": "detected by", "direction": "forward"},
+    {"from": "s2", "to": "s3", "relationship": "triggers release of", "direction": "forward"},
+    {"from": "s3", "to": "s4", "relationship": "stimulates", "direction": "forward"},
+    {"from": "s4", "to": "s5", "relationship": "results in", "direction": "forward"},
+    {"from": "s6", "to": "s7", "relationship": "detected by", "direction": "forward"},
+    {"from": "s7", "to": "s8", "relationship": "triggers release of", "direction": "forward"},
+    {"from": "s8", "to": "s9", "relationship": "stimulates", "direction": "forward"},
+    {"from": "s9", "to": "s10", "relationship": "results in", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "label", "label": "Negative feedback — insulin opposes the rise", "attachedTo": "s3"},
+    {"type": "label", "label": "Negative feedback — glucagon opposes the fall", "attachedTo": "s8"}
+  ]
+}} />
+
+---
+
+<Callout type="example" title="Worked Example — IMAT Style (Blood Glucose Regulation)">
+**Question:** A patient has a tumour in the alpha cells of the islets of Langerhans that causes those cells to be permanently overactive. Which of the following would be the most likely consequence?
+
+A. Persistently low blood glucose (hypoglycaemia)
+B. Persistently high blood glucose (hyperglycaemia)
+C. Increased insulin secretion
+D. Reduced glycogen storage in the liver
+E. Reduced glucagon secretion
+
+**Step 1 — Identify what alpha cells do.**
+Alpha cells secrete **glucagon**. Glucagon raises blood glucose by stimulating glycogenolysis (glycogen → glucose) in the liver.
+
+**Step 2 — Apply the effect of overactive alpha cells.**
+If alpha cells are permanently overactive, they secrete excess glucagon at all times. Excess glucagon drives continuous conversion of glycogen to glucose. Blood glucose will be **persistently elevated**.
+
+**Step 3 — Eliminate wrong answers.**
+- A: Hypoglycaemia is caused by excess insulin (beta cells), not alpha cells. ✗
+- C: Glucagon and insulin are antagonists. High glucagon would suppress, not increase, insulin release. ✗
+- D: Glycogen stores would be *depleted*, not merely reduced in a regulatory sense — but more precisely the mechanism is glycogenolysis, which is an effector response, not the primary answer the question targets. ✗
+- E: Glucagon secretion would be *increased*, not reduced. ✗
+
+**Answer: B** — persistently high blood glucose (hyperglycaemia).
+</Callout>
+
+<Callout type="example" title="Worked Example — IMAT Style (Tissue Types)">
+**Question:** Which of the following statements about animal tissues is **incorrect**?
+
+A. Cardiac muscle is striated and contains intercalated discs that allow electrical coupling between cells.
+B. Simple squamous epithelium lines the alveoli and is adapted for rapid diffusion by being extremely thin.
+C. Osteoblasts are responsible for breaking down and resorbing bone matrix.
+D. Blood is classified as a connective tissue because its cells are suspended in an extracellular matrix (plasma).
+E. Skeletal muscle fibres are multinucleated, with nuclei located at the periphery of the cell.
+
+**Step 1 — Check each statement systematically.**
+
+- **A:** Cardiac muscle is striated ✓ and intercalated discs contain gap junctions that electrically couple cells ✓. Statement A is **correct**.
+- **B:** Simple squamous epithelium in alveoli is one cell thick, minimising diffusion distance ✓. Statement B is **correct**.
+- **C:** **Osteoblasts** BUILD new bone. It is **osteoclasts** that break down and resorb bone. Statement C is **incorrect** — this is the answer.
+- **D:** Blood cells are suspended in plasma (the liquid extracellular matrix), which is the definition of connective tissue ✓. Statement D is **correct**.
+- **E:** Skeletal muscle fibres form by the fusion of many cells (myoblasts), giving multiple peripheral nuclei ✓. Statement E is **correct**.
+
+**Step 2 — Confirm the answer.**
+Only statement C contains an error. The word "osteoblast" has been assigned the function of osteoclasts.
+
+**Answer: C**
+
+> This question type — "identify the incorrect statement" — is one of the most common IMAT formats and accounts for 1.5 marks per correct identification.
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- **Osteoblast vs osteoclast:** "Blast = Build, Clast = Crush." Swapping these two is among the most frequently penalised errors in cell-function questions.
+- **Insulin vs glucagon:** Both are pancreatic hormones, but they are antagonists. Insulin is released when blood glucose is **high** and lowers it. Glucagon is released when blood glucose is **low** and raises it.
+- **Positive feedback is not the same as a malfunction.** Childbirth and blood clotting are physiologically normal positive feedback loops. Confusing "positive feedback" with "disorder" will lead to wrong answers.
+- **The Bohr effect** describes a **shift in haemoglobin's oxygen-dissociation curve** — haemoglobin releases oxygen more readily in acidic, high-CO₂ conditions. It does NOT mean there is more or less haemoglobin present.
+- **Troponin vs tropomyosin in muscle contraction:** At rest, **tropomyosin** physically blocks myosin-binding sites on actin. When Ca²⁺ enters, it binds to **troponin**, which moves tropomyosin away, exposing the binding sites.
+- **Na⁺ and K⁺ in action potentials:** Na⁺ enters the cell during depolarisation (membrane becomes positive). K⁺ exits during repolarisation (membrane returns to negative). Getting these reversed is a very common error.
+</Callout>

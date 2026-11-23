@@ -1,0 +1,496 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Human Genetics and Mutations",
+  description: "Focuses on patterns of inheritance in humans, including genetic disorders and the nature of mutations.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Genetics and Heredity",
+};
+
+---
+
+<Callout type="success" title="Key Definitions">
+- **Allele**: One of several alternative forms of a gene, found at the same locus on a chromosome. Alleles arise by mutation.
+- **Genotype**: The set of alleles an organism carries for a particular trait (e.g., Aa, BB).
+- **Phenotype**: The observable characteristic produced by the genotype, plus any environmental influence.
+- **Locus**: The fixed position of a gene on a chromosome.
+- **Codon**: A sequence of three nucleotides on mRNA that codes for one amino acid, or a stop signal.
+- **Anticodon**: A three-nucleotide sequence on tRNA, complementary to a codon on mRNA.
+- **Hemizygous**: Having only one copy of a gene — applies to males for X-linked traits.
+</Callout>
+
+---
+
+## Human Heredity
+
+### Transmission of Monofactorial and Polyfactorial Traits
+
+**Monofactorial (monogenic) traits** are controlled by a single gene with two alleles.
+
+They follow **Mendel's two laws**:
+
+1. **Law of Segregation**: Each parent carries two alleles for every gene. The two alleles separate during gamete formation. Each gamete receives only one allele.
+2. **Law of Independent Assortment**: Alleles for different genes on different chromosomes are inherited independently of each other. This applies to dihybrid crosses.
+
+**Polyfactorial (multifactorial) traits** are controlled by multiple genes *and* environmental factors.
+
+Key features of polyfactorial traits:
+
+- They produce a **continuous range** of phenotypes (e.g., height, skin colour).
+- No single gene "controls" the trait.
+- They do not follow simple Mendelian ratios.
+- Environment (diet, temperature, lifestyle) shapes the final phenotype.
+
+| Feature | Monofactorial | Polyfactorial |
+|---|---|---|
+| Number of genes | 1 | Many |
+| Phenotype distribution | Discrete categories | Continuous range |
+| Follows Mendelian ratios? | Yes | No |
+| Example | Cystic fibrosis, blood group | Height, skin colour |
+
+#### Monohybrid Crosses
+
+A **monohybrid cross** tracks one gene with two alleles.
+
+**Example**: Cystic fibrosis (F = normal, f = disease)
+
+Two carrier parents: Ff × Ff
+
+| | F | f |
+|---|---|---|
+| **F** | FF | Ff |
+| **f** | Ff | ff |
+
+- Phenotype ratio: **3 unaffected : 1 affected**
+- Genotype ratio: 1 FF : 2 Ff : 1 ff
+
+#### Dihybrid Crosses
+
+A **dihybrid cross** tracks two independently assorting genes simultaneously.
+
+**Standard cross**: AaBb × AaBb produces a **9:3:3:1** phenotype ratio.
+
+- 9 A_B_ (both dominant phenotypes)
+- 3 A_bb (first dominant, second recessive)
+- 3 aaB_ (first recessive, second dominant)
+- 1 aabb (both recessive phenotypes)
+
+<Callout type="warning">
+A 9:3:3:1 ratio only appears when BOTH parents are dihybrid (AaBb × AaBb) AND the two genes are on different chromosomes (independent assortment). If the genes are linked, this ratio breaks down.
+</Callout>
+
+<Callout type="tip">
+Dihybrid crosses appeared in the 2024 paper. Always check: are both parents heterozygous for both genes? Only then expect a 9:3:3:1 ratio.
+</Callout>
+
+---
+
+### Pedigree Analysis in Humans
+
+A **pedigree chart** shows the inheritance of a trait across generations of a family.
+
+**Symbols used**:
+
+- Circle = female
+- Square = male
+- Filled = affected individual
+- Half-filled = carrier (sometimes shown)
+- Horizontal line connecting two shapes = mating
+- Vertical line below = offspring
+
+#### How to Determine the Mode of Inheritance
+
+Work through these questions in order:
+
+1. **Is it dominant or recessive?**
+   - If two unaffected parents have an affected child → **recessive**
+   - If every affected individual has at least one affected parent → likely **dominant**
+
+2. **Is it autosomal or X-linked?**
+   - If only males are affected → suspect **X-linked recessive**
+   - If affected fathers pass the trait to all daughters → **X-linked dominant**
+   - If males and females are equally affected → likely **autosomal**
+
+3. **Check for carrier females in X-linked recessive**:
+   - A carrier female (X^A X^a) is unaffected but passes the allele to 50% of her sons.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Pedigree Analysis Decision Tree",
+  "nodes": [
+    {"id": "n1", "label": "Two unaffected parents → affected child?", "category": "question", "description": "Key diagnostic step"},
+    {"id": "n2", "label": "Recessive trait", "category": "conclusion"},
+    {"id": "n3", "label": "Dominant trait", "category": "conclusion"},
+    {"id": "n4", "label": "Only males affected?", "category": "question"},
+    {"id": "n5", "label": "X-linked recessive", "category": "conclusion"},
+    {"id": "n6", "label": "Autosomal recessive", "category": "conclusion"},
+    {"id": "n7", "label": "Males and females equally affected?", "category": "question"},
+    {"id": "n8", "label": "Autosomal dominant", "category": "conclusion"},
+    {"id": "n9", "label": "X-linked dominant", "category": "conclusion"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "YES", "direction": "forward"},
+    {"from": "n1", "to": "n3", "relationship": "NO", "direction": "forward"},
+    {"from": "n2", "to": "n4", "relationship": "check sex bias", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "YES", "direction": "forward"},
+    {"from": "n4", "to": "n6", "relationship": "NO", "direction": "forward"},
+    {"from": "n3", "to": "n7", "relationship": "check sex bias", "direction": "forward"},
+    {"from": "n7", "to": "n8", "relationship": "YES", "direction": "forward"},
+    {"from": "n7", "to": "n9", "relationship": "NO – more females", "direction": "forward"}
+  ]
+}} />
+
+<Callout type="example" title="Worked Example — Pedigree Analysis (IMAT 2024 style)">
+**Question**: In a pedigree, two unaffected parents have three sons and two daughters. Two of the three sons are colour blind. No daughters are affected. What is the most likely mode of inheritance?
+
+**Step 1**: Two unaffected parents have affected children → the trait is **recessive**.
+
+**Step 2**: Only males (sons) are affected. No daughters are affected. This is the hallmark pattern of **X-linked recessive**.
+
+**Step 3**: The mother must be a carrier: **X^N X^c**. The father is unaffected: **X^N Y**.
+
+**Step 4**: Cross X^N X^c × X^N Y:
+- X^N X^N → unaffected daughter
+- X^N X^c → carrier daughter
+- X^N Y → unaffected son
+- X^c Y → **affected son**
+
+**Answer**: X-linked recessive. The mother is a carrier. Each son has a 50% chance of being colour blind.
+
+**Why the other options fail**: Autosomal recessive would show some affected daughters in a large enough family. Autosomal dominant cannot apply — the parents are both unaffected.
+</Callout>
+
+---
+
+## Autosomal Hereditary Diseases
+
+**Autosomal diseases** are caused by alleles on chromosomes 1–22 (the non-sex chromosomes).
+
+They affect males and females equally.
+
+### Examples of Autosomal Recessive (e.g., Cystic Fibrosis)
+
+**Autosomal recessive** means:
+
+- A person must inherit **two copies** of the faulty allele to be affected.
+- Carriers (Aa) are **unaffected** but can pass the allele on.
+- Two carrier parents have a **1-in-4 chance** of an affected child per pregnancy.
+
+**Cystic Fibrosis (CF)**:
+
+- Gene: *CFTR* gene on chromosome 7.
+- Faulty allele: **f** (recessive); normal allele: **F** (dominant).
+- Affected genotype: **ff**
+- The CFTR protein normally controls chloride ion transport across membranes.
+- In CF, the protein is absent or non-functional.
+- Result: thick, sticky mucus builds up in the lungs and digestive tract.
+
+**Carrier cross**: Ff × Ff
+
+| | F | f |
+|---|---|---|
+| **F** | FF | Ff |
+| **f** | Ff | ff |
+
+- Probability of affected child: **25% (1/4)**
+- Probability of carrier child: **50% (2/4)**
+
+<Callout type="tip">
+CF is the single most commonly tested autosomal recessive disease on IMAT. Know the phenotype ratio (3:1) and that carriers are phenotypically normal.
+</Callout>
+
+---
+
+### Examples of Autosomal Dominant (e.g., Huntington's Disease)
+
+**Autosomal dominant** means:
+
+- Only **one copy** of the faulty allele is needed to cause disease.
+- Every affected person has at least one affected parent.
+- Affected heterozygous individuals (Hh) pass the allele to 50% of their children.
+
+**Huntington's Disease (HD)**:
+
+- Faulty allele: **H** (dominant); normal allele: **h** (recessive).
+- Affected genotype: **Hh** (most common) or **HH** (rare, more severe).
+- Caused by an expanded CAG repeat in the *HTT* gene on chromosome 4.
+- The disease is **late-onset** — symptoms typically begin at age 30–50.
+- Symptoms: progressive neurodegeneration, loss of motor control, dementia.
+
+**Cross**: Hh (affected parent) × hh (unaffected parent)
+
+| | H | h |
+|---|---|---|
+| **h** | Hh | hh |
+| **h** | Hh | hh |
+
+- 50% of children are affected (Hh).
+- 50% of children are unaffected (hh).
+
+<Callout type="warning">
+Huntington's is **late-onset**. An unaffected young parent may still carry the H allele and not yet show symptoms. This is a classic examiner trick.
+</Callout>
+
+**Key contrast: recessive vs. dominant**
+
+| Feature | Autosomal Recessive | Autosomal Dominant |
+|---|---|---|
+| Copies needed for disease | 2 (homozygous) | 1 (heterozygous enough) |
+| Carriers exist? | Yes — unaffected Aa | No — Aa is affected |
+| Affected parents needed? | No (can skip generations) | Yes — always |
+| Example | Cystic fibrosis | Huntington's disease |
+
+---
+
+## X-Linked Hereditary Diseases
+
+**X-linked traits** are encoded by genes on the **X chromosome**.
+
+Males have one X chromosome (**XY**). They are **hemizygous** — they have only one copy of any X-linked gene.
+
+- A male who inherits a recessive allele on his single X chromosome **is affected** — there is no second X to mask it.
+- Females have two X chromosomes (**XX**). A female needs **two copies** of a recessive allele to be affected.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "X-linked Recessive Carrier Cross",
+  "nodes": [
+    {"id": "n1", "label": "Carrier Mother (X^N X^c)", "category": "parent", "description": "Unaffected, carries recessive allele"},
+    {"id": "n2", "label": "Normal Father (X^N Y)", "category": "parent", "description": "Unaffected"},
+    {"id": "n3", "label": "X^N X^N — Normal Daughter (25%)", "category": "offspring"},
+    {"id": "n4", "label": "X^N X^c — Carrier Daughter (25%)", "category": "offspring"},
+    {"id": "n5", "label": "X^N Y — Normal Son (25%)", "category": "offspring"},
+    {"id": "n6", "label": "X^c Y — Affected Son (25%)", "category": "offspring", "description": "Hemizygous — recessive allele expressed"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n3", "relationship": "produces", "direction": "forward"},
+    {"from": "n1", "to": "n4", "relationship": "produces", "direction": "forward"},
+    {"from": "n1", "to": "n5", "relationship": "produces", "direction": "forward"},
+    {"from": "n1", "to": "n6", "relationship": "produces", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "contributes Y or X^N", "direction": "forward"},
+    {"from": "n2", "to": "n4", "relationship": "contributes Y or X^N", "direction": "forward"},
+    {"from": "n2", "to": "n5", "relationship": "contributes Y", "direction": "forward"},
+    {"from": "n2", "to": "n6", "relationship": "contributes Y", "direction": "forward"}
+  ]
+}} />
+
+### Examples of X-linked Recessive (e.g., Colour Blindness, Duchenne Muscular Dystrophy)
+
+#### Colour Blindness
+
+- Gene: on the **X chromosome**; recessive allele impairs colour vision.
+- Males: one faulty X → **affected** (X^c Y)
+- Females: two faulty X's needed → **affected** (X^c X^c); one faulty X → **carrier** (X^N X^c)
+
+**Affected father × carrier mother** (X^c Y × X^N X^c):
+
+| | X^N | X^c |
+|---|---|---|
+| **X^c** | X^N X^c (carrier daughter) | X^c X^c (affected daughter) |
+| **Y** | X^N Y (normal son) | X^c Y (affected son) |
+
+- 50% of sons are affected.
+- 50% of daughters are carriers.
+- 25% of all children are affected daughters.
+
+#### Duchenne Muscular Dystrophy (DMD)
+
+- Caused by a mutation in the **dystrophin** gene on the X chromosome.
+- Dystrophin protein normally supports muscle fibre structure.
+- Without dystrophin, muscles progressively degenerate.
+- Almost exclusively affects **males** (hemizygous).
+- Females are usually carriers (X^D X^d); rarely affected (X^d X^d).
+- Symptoms appear in early childhood; progressive muscle weakness.
+
+<Callout type="tip">
+The 2024 IMAT paper included direct questions on Duchenne and colour blindness. Always set up the cross using X^A and X^a notation to avoid errors in sex-linked problems.
+</Callout>
+
+<Callout type="example" title="Worked Example — X-linked Trait (IMAT 2024 style)">
+**Question**: A woman who is a carrier for Duchenne muscular dystrophy (X^D X^d) has children with an unaffected man (X^D Y). What is the probability that their daughter will be a carrier?
+
+**Step 1**: Write out the cross clearly.
+- Mother: X^D X^d (carrier)
+- Father: X^D Y (unaffected)
+
+**Step 2**: Set up the Punnett square.
+
+|  | X^D | X^d |
+|---|---|---|
+| **X^D** | X^D X^D | X^D X^d |
+| **Y** | X^D Y | X^d Y |
+
+**Step 3**: Identify the daughters only.
+- X^D X^D = normal daughter (50% of daughters)
+- X^D X^d = carrier daughter (50% of daughters)
+
+**Step 4**: The question asks for the probability of a *daughter* being a carrier.
+- Of all children: 25% are carrier daughters.
+- Of daughters only: **50% are carriers**.
+
+**Answer**: 50% probability that any given daughter is a carrier.
+
+**Why other answers fail**: Students often give 25% (probability among all children) rather than 50% (probability among daughters only). Read the question carefully.
+</Callout>
+
+---
+
+## Mutations
+
+A **mutation** is a change in the DNA base sequence.
+
+Mutations are the **ultimate source** of all new alleles. Without mutation, there would be no genetic variation.
+
+### Types of Gene Mutations (Point mutations: Substitution, Insertion, Deletion)
+
+A **point mutation** is a change in a single base pair in the DNA sequence.
+
+There are three types:
+
+1. **Substitution**: One base is replaced by a different base.
+   - The codon changes, but only one codon is affected.
+   - Three possible outcomes:
+     - **Silent mutation**: The new codon codes for the *same* amino acid. No change in protein.
+     - **Missense mutation**: The new codon codes for a *different* amino acid. The protein sequence changes. May alter function.
+     - **Nonsense mutation**: The new codon is a *stop codon*. Translation stops early. A truncated, non-functional protein is produced.
+
+2. **Insertion**: One or more extra bases are added to the sequence.
+   - Causes a **frameshift mutation**.
+   - Every codon downstream of the insertion is shifted by one position.
+   - The entire amino acid sequence after the insertion is altered.
+   - Almost always produces a non-functional protein.
+
+3. **Deletion**: One or more bases are removed from the sequence.
+   - Also causes a **frameshift mutation** (unless a multiple of 3 bases is deleted).
+   - Every codon downstream is read in the wrong frame.
+   - Also typically produces a non-functional protein.
+
+**Summary table**:
+
+| Mutation Type | Codons Affected | Protein Effect |
+|---|---|---|
+| Silent substitution | 1 | None — same amino acid |
+| Missense substitution | 1 | 1 amino acid changes |
+| Nonsense substitution | 1+ | Premature stop codon |
+| Insertion / Deletion | All downstream | Frameshift — likely non-functional |
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Point Mutation Outcomes",
+  "nodes": [
+    {"id": "n1", "label": "Original DNA sequence", "category": "starting_material"},
+    {"id": "n2", "label": "Substitution", "category": "mutation_type"},
+    {"id": "n3", "label": "Insertion or Deletion", "category": "mutation_type"},
+    {"id": "n4", "label": "Silent mutation — same amino acid", "category": "outcome"},
+    {"id": "n5", "label": "Missense mutation — different amino acid", "category": "outcome"},
+    {"id": "n6", "label": "Nonsense mutation — premature stop codon", "category": "outcome"},
+    {"id": "n7", "label": "Frameshift — altered reading frame", "category": "outcome"},
+    {"id": "n8", "label": "Non-functional protein (usually)", "category": "consequence"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "undergoes", "direction": "forward"},
+    {"from": "n1", "to": "n3", "relationship": "undergoes", "direction": "forward"},
+    {"from": "n2", "to": "n4", "relationship": "can produce", "direction": "forward"},
+    {"from": "n2", "to": "n5", "relationship": "can produce", "direction": "forward"},
+    {"from": "n2", "to": "n6", "relationship": "can produce", "direction": "forward"},
+    {"from": "n3", "to": "n7", "relationship": "produces", "direction": "forward"},
+    {"from": "n7", "to": "n8", "relationship": "leads to", "direction": "forward"},
+    {"from": "n6", "to": "n8", "relationship": "leads to", "direction": "forward"}
+  ]
+}} />
+
+<Callout type="tip">
+Stop codon questions appear regularly. The three stop codons are UAA, UAG, and UGA. A missense mutation that accidentally creates one of these in the middle of an mRNA causes a nonsense mutation.
+</Callout>
+
+---
+
+### Chromosomal Mutations
+
+**Chromosomal mutations** affect the number or structure of entire chromosomes.
+
+#### Changes in Chromosome Number
+
+These are called **aneuploidies** when a single chromosome is gained or lost.
+
+1. **Non-disjunction**: Homologous chromosomes (or sister chromatids) fail to separate during meiosis.
+2. One gamete receives an **extra chromosome** (n+1).
+3. Another gamete receives **one too few** (n−1).
+4. After fertilisation, the zygote has an abnormal chromosome number.
+
+**Common examples**:
+
+| Condition | Chromosome affected | Karyotype | Result |
+|---|---|---|---|
+| Down syndrome | Chromosome 21 | Trisomy 21 (2n+1 = 47) | Three copies of chromosome 21 |
+| Klinefelter syndrome | Sex chromosomes | XXY (47) | Male with extra X |
+| Turner syndrome | Sex chromosomes | XO (45) | Female with one X |
+
+#### Changes in Chromosome Structure
+
+These result from **chromosome breakage and incorrect rejoining**:
+
+- **Deletion**: A segment of a chromosome is lost.
+- **Duplication**: A segment is copied twice.
+- **Inversion**: A segment is reversed within the chromosome.
+- **Translocation**: A segment moves from one chromosome to a non-homologous chromosome.
+
+---
+
+### Somatic vs. Germline Mutations and their Evolutionary Significance
+
+**All cells in the body can mutate, but not all mutations are heritable.**
+
+#### Somatic Mutations
+
+- Occur in **body cells** (any cell that is not a gamete or gamete precursor).
+- Passed on to **daughter cells** by mitosis → can form a tumour.
+- **Not passed to offspring** — they die with the individual.
+- **No evolutionary significance** — cannot be inherited by the next generation.
+
+#### Germline Mutations
+
+- Occur in **gametes or the cells that produce gametes** (in the gonads).
+- Are present in **every cell** of the offspring if the gamete is fertilised.
+- **Are heritable** — they are passed from parent to child.
+- **Have evolutionary significance** — they are the source of new alleles.
+- Natural selection acts on germline mutations over generations.
+
+**Why only germline mutations drive evolution**:
+
+1. A mutation in a skin cell affects only that cell and its descendants.
+2. It is never packaged into a sperm or egg.
+3. It cannot enter the gene pool.
+4. A mutation in a sperm cell, however, passes to the fertilised egg.
+5. Every cell in the resulting organism carries that mutation.
+6. If the organism reproduces, the mutation can spread through the population.
+7. Natural selection then determines whether the mutation increases or decreases in frequency.
+
+| Feature | Somatic Mutation | Germline Mutation |
+|---|---|---|
+| Where it occurs | Body cells | Gametes / gonadal cells |
+| Passed to offspring? | No | Yes |
+| Evolutionary significance? | None | Yes — source of new alleles |
+| Can cause cancer? | Yes | Potentially — but depends on gene |
+
+<Callout type="tip">
+This distinction was explicitly tested in recent IMAT papers. The phrase "evolutionary significance" is code for "germline mutation." A somatic mutation has zero evolutionary significance.
+</Callout>
+
+---
+
+<Callout type="warning" title="Common Mistakes">
+- **Gene vs. allele**: A gene is the instruction; an allele is the version of that instruction. There are many alleles of one gene.
+- **Genotype vs. phenotype**: Genotype is the alleles you carry (Aa). Phenotype is what you look like — always shaped by environment too.
+- **Hemizygous males**: Males have only one X chromosome. Never write X^A X^a for a male. Write X^A Y or X^a Y.
+- **Dihybrid Punnett squares**: The 9:3:3:1 ratio only applies when both parents are AaBb and the genes are on different chromosomes.
+- **Frameshift vs. substitution**: Insertions and deletions shift the reading frame for ALL downstream codons. Substitutions only affect one codon.
+- **mRNA vs. tRNA vs. rRNA**: mRNA = message (the sequence to translate). tRNA = transport (brings amino acids). rRNA = ribosome structure. These are NOT interchangeable.
+- **Transcription vs. translation**: Transcription = DNA → mRNA (in the nucleus). Translation = mRNA → protein (at the ribosome).
+</Callout>

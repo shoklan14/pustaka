@@ -1,0 +1,429 @@
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { ReactFlowDiagram } from "@repo/design-system/components/markdown/react-flow-diagram";
+
+export const metadata = {
+  title: "Mendelian and Classical Genetics",
+  description: "Covers the fundamental principles of inheritance as discovered by Gregor Mendel, and the chromosomal theory of inheritance.",
+  authors: [{ name: "SME Clone" }],
+  date: "04/01/2026",
+  subject: "Genetics and Heredity",
+};
+
+<Callout type="success" title="Key Definitions">
+- **Gene**: A section of DNA that codes for a specific protein or functional RNA molecule.
+- **Allele**: One of two or more alternative forms of a gene, found at the same locus on homologous chromosomes.
+- **Locus**: The fixed position on a chromosome where a particular gene is located.
+- **Genotype**: The set of alleles an organism carries for a particular trait (e.g. Aa, BB).
+- **Phenotype**: The observable characteristic produced by the genotype (e.g. tall, blue-eyed).
+- **Homozygous**: Both alleles at a locus are identical (e.g. AA or aa).
+- **Heterozygous**: The two alleles at a locus are different (e.g. Aa).
+- **Dominant**: An allele that is expressed in the phenotype even when only one copy is present.
+- **Recessive**: An allele that is only expressed when two copies are present (homozygous recessive).
+- **Codon**: A sequence of three nucleotides on an mRNA molecule that codes for a specific amino acid or a stop signal.
+- **Anticodon**: A three-nucleotide sequence on a tRNA molecule that is complementary to a codon on mRNA.
+</Callout>
+
+---
+
+## Terminology of Genetics
+
+### Gene, Allele, Locus, Genotype, Phenotype
+
+A **gene** is a heritable unit of information. It is a specific stretch of DNA that influences a trait.
+
+Each gene occupies a fixed position on a chromosome. This position is called a **locus**.
+
+At any given locus, a gene can exist in different versions. Each version is called an **allele**.
+
+Because humans are diploid, every individual carries **two alleles** for each gene — one on each homologous chromosome.
+
+The combination of alleles an individual carries is their **genotype**. The characteristic that is actually visible or measurable is their **phenotype**.
+
+> **Key rule:** Genotype → Phenotype. The genotype is the instruction; the phenotype is the result.
+
+<Callout type="warning">
+Confusing allele with gene is one of the most penalised errors in IMAT genetics questions. A gene is the category (e.g. eye colour gene). An allele is a specific variant of that gene (e.g. blue eye allele, brown eye allele).
+</Callout>
+
+---
+
+### Homozygous vs. Heterozygous, Dominant vs. Recessive
+
+An individual is **homozygous** at a locus when both alleles are the same.
+
+- Homozygous dominant: **AA**
+- Homozygous recessive: **aa**
+
+An individual is **heterozygous** when the two alleles differ: **Aa**.
+
+A **dominant** allele is expressed in the phenotype whenever at least one copy is present. We write dominant alleles with a capital letter (e.g. **A**).
+
+A **recessive** allele is only expressed when no dominant allele is present. It requires two copies to show in the phenotype: **aa**.
+
+| Genotype | Description | Phenotype shown |
+|---|---|---|
+| AA | Homozygous dominant | Dominant trait |
+| Aa | Heterozygous | Dominant trait |
+| aa | Homozygous recessive | Recessive trait |
+
+---
+
+## Mendel's Laws
+
+Gregor Mendel discovered the rules of inheritance by crossing pea plants in the 1860s. His two laws form the foundation of classical genetics.
+
+### The Law of Segregation (Monohybrid Crosses)
+
+**Mendel's First Law** states that the two alleles for a trait **separate from each other** during gamete formation. Each gamete carries only **one** allele for each gene.
+
+Here is the process, step by step:
+
+1. A diploid parent carries **two alleles** for a gene (e.g. Aa).
+2. During **meiosis**, homologous chromosomes separate.
+3. Each gamete receives **one allele** — either A or a.
+4. At fertilisation, two gametes fuse, restoring the diploid number.
+5. The offspring's genotype depends on which gametes combine.
+
+**Example cross:** Aa × Aa (two heterozygous parents)
+
+| | A | a |
+|---|---|---|
+| **A** | AA | Aa |
+| **a** | Aa | aa |
+
+**Offspring ratio:**
+- Genotype: 1 AA : 2 Aa : 1 aa
+- Phenotype: 3 dominant : 1 recessive
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Law of Segregation — Monohybrid Cross (Aa × Aa)",
+  "nodes": [
+    {"id": "n1", "label": "Parent 1: Aa", "category": "organism", "description": "Heterozygous parent"},
+    {"id": "n2", "label": "Parent 2: Aa", "category": "organism", "description": "Heterozygous parent"},
+    {"id": "n3", "label": "Gametes: A or a", "category": "process", "description": "Meiosis separates alleles"},
+    {"id": "n4", "label": "Gametes: A or a", "category": "process", "description": "Meiosis separates alleles"},
+    {"id": "n5", "label": "Fertilisation", "category": "process", "description": "Random fusion of gametes"},
+    {"id": "n6", "label": "Offspring: 1 AA : 2 Aa : 1 aa", "category": "result", "description": "3:1 phenotype ratio"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n3", "relationship": "produces", "direction": "forward"},
+    {"from": "n2", "to": "n4", "relationship": "produces", "direction": "forward"},
+    {"from": "n3", "to": "n5", "relationship": "enters", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "enters", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "generates", "direction": "forward"}
+  ],
+  "annotations": [
+    {"type": "ratio", "label": "3 dominant : 1 recessive phenotype ratio", "attachedTo": "n6"}
+  ]
+}} />
+
+<Callout type="tip">
+The 3:1 phenotype ratio only appears when **both parents are heterozygous**. If one parent is homozygous dominant (AA × Aa), you get a 1:1 ratio. The 2024 IMAT paper tested exactly this distinction.
+</Callout>
+
+---
+
+### The Law of Independent Assortment (Dihybrid Crosses)
+
+**Mendel's Second Law** states that allele pairs for **different genes** segregate independently of one another during gamete formation.
+
+This applies when the two genes are on **different chromosomes** (not linked).
+
+Here is the logic, step by step:
+
+1. Consider a parent heterozygous for two genes: **AaBb**.
+2. During meiosis, gene A and gene B assort independently.
+3. This produces **four possible gamete types**: AB, Ab, aB, ab.
+4. Each gamete type is produced in **equal frequency** (25% each).
+5. A dihybrid cross (AaBb × AaBb) uses a **4×4 Punnett square** (16 boxes).
+6. The expected phenotype ratio is **9 : 3 : 3 : 1**.
+
+**The 9:3:3:1 ratio means:**
+- 9 show both dominant traits
+- 3 show dominant trait A only
+- 3 show dominant trait B only
+- 1 shows both recessive traits
+
+<Callout type="warning">
+Independent assortment **only applies** to genes on different chromosomes. Genes on the same chromosome are **linked** and do not assort independently. The IMAT will test whether you know this limitation.
+</Callout>
+
+---
+
+### Using Punnett Squares to Predict Offspring
+
+A **Punnett square** is a grid used to predict the probability of offspring genotypes and phenotypes.
+
+**For a monohybrid cross (2×2 grid):**
+
+1. Write one parent's gametes along the **top** of the grid.
+2. Write the other parent's gametes down the **left side**.
+3. Fill each box by combining the allele from the top with the allele from the left.
+4. Count the genotype and phenotype ratios.
+
+**For a dihybrid cross (4×4 grid):**
+
+1. Work out all four possible gamete types for each parent.
+2. Write four gamete types along the top and four down the left side.
+3. Fill all 16 boxes.
+4. Group the phenotypes to find the 9:3:3:1 ratio.
+
+**For sex-linked traits:**
+
+1. Write the X chromosome alleles using superscript notation: X^A or X^a.
+2. Males are **hemizygous** — they only have one X chromosome (X^a Y).
+3. A male only needs **one copy** of a recessive X-linked allele to show the trait.
+
+<Callout type="example" title="Worked Example — Monohybrid Cross">
+**Question (IMAT-style, 2024 pattern):**
+In pea plants, tall (T) is dominant over dwarf (t). A heterozygous tall plant is crossed with a dwarf plant. What proportion of offspring are expected to be tall?
+
+A) 100%  B) 75%  C) 50%  D) 25%  E) 0%
+
+**Step 1:** Identify the parent genotypes.
+- Heterozygous tall = Tt
+- Dwarf = tt
+
+**Step 2:** Set up the Punnett square (Tt × tt).
+
+| | T | t |
+|---|---|---|
+| **t** | Tt | tt |
+| **t** | Tt | tt |
+
+**Step 3:** Count the offspring genotypes.
+- 2 Tt (tall) and 2 tt (dwarf) → **50% tall**
+
+**Answer: C) 50%**
+
+*Why the others are wrong:*
+- A (100%) would require at least one parent to be TT.
+- B (75%) is the result of a Tt × Tt cross, not Tt × tt.
+- D (25%) and E (0%) are impossible with a Tt parent.
+</Callout>
+
+---
+
+## The Chromosomal Theory of Inheritance
+
+### Locating Genes on Chromosomes
+
+The **chromosomal theory of inheritance** states that genes are carried on chromosomes. Each chromosome carries many genes.
+
+Key facts:
+
+- Humans have **46 chromosomes** arranged as **23 pairs** of homologous chromosomes.
+- **Autosomes** are the 22 pairs that do not determine biological sex.
+- The **sex chromosomes** are the 23rd pair: XX (female) or XY (male).
+- Genes on the **same chromosome** are described as **linked** and tend to be inherited together.
+- Genes on **different chromosomes** assort independently (Mendel's Second Law).
+
+<ReactFlowDiagram chart={{
+  "diagramType": "hierarchy",
+  "subject": "biology",
+  "title": "Chromosomal Organisation of Genes",
+  "nodes": [
+    {"id": "n1", "label": "Human Genome", "category": "system", "description": "46 chromosomes total"},
+    {"id": "n2", "label": "Autosomes (pairs 1–22)", "category": "structure", "description": "22 pairs; carry non-sex-linked genes"},
+    {"id": "n3", "label": "Sex Chromosomes (pair 23)", "category": "structure", "description": "XX = female; XY = male"},
+    {"id": "n4", "label": "Autosomal genes", "category": "gene", "description": "Inherited equally by both sexes"},
+    {"id": "n5", "label": "X-linked genes", "category": "gene", "description": "Carried on the X chromosome"},
+    {"id": "n6", "label": "Y-linked genes", "category": "gene", "description": "Only passed from father to son"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "contains", "direction": "forward"},
+    {"from": "n1", "to": "n3", "relationship": "contains", "direction": "forward"},
+    {"from": "n2", "to": "n4", "relationship": "carries", "direction": "forward"},
+    {"from": "n3", "to": "n5", "relationship": "carries", "direction": "forward"},
+    {"from": "n3", "to": "n6", "relationship": "carries", "direction": "forward"}
+  ]
+}} />
+
+<Callout type="tip">
+Linked genes violate Mendel's Second Law. If an IMAT question gives you two genes that do **not** produce a 9:3:3:1 ratio in a dihybrid cross, suspect gene linkage.
+</Callout>
+
+---
+
+## Patterns of Inheritance
+
+### Autosomal Dominant and Recessive Inheritance
+
+**Autosomal dominant** traits are carried on autosomes. The dominant allele is expressed with just one copy.
+
+Features of autosomal dominant inheritance:
+- Every affected individual has **at least one affected parent**.
+- Trait appears in **every generation** (no skipping).
+- Affected heterozygous parent (Aa) × unaffected parent (aa) → 50% affected offspring.
+- Affects males and females **equally**.
+
+**Autosomal recessive** traits require two copies of the recessive allele to show.
+
+Features of autosomal recessive inheritance:
+- Two **unaffected carrier parents** (Aa × Aa) can produce affected offspring.
+- Trait can **skip generations**.
+- Affects males and females **equally**.
+- Affected offspring ratio from two carriers: 25%.
+
+| Feature | Autosomal Dominant | Autosomal Recessive |
+|---|---|---|
+| Copies needed to show trait | 1 | 2 |
+| Skips generations? | No | Yes |
+| Carriers exist? | No | Yes |
+| Sex bias? | None | None |
+
+---
+
+### Sex-Linked Inheritance (X-linked Recessive/Dominant)
+
+**X-linked traits** are carried on the X chromosome. Males (XY) only have **one X chromosome**.
+
+A male with a recessive allele on his single X chromosome **always expresses the trait**. There is no second X to mask it. This is called being **hemizygous**.
+
+**Features of X-linked recessive inheritance:**
+- More common in **males** than females.
+- Females can be **carriers** (X^A X^a) — they carry one copy but do not show the trait.
+- Affected fathers **cannot** pass the allele to their sons (sons get Y from father).
+- Carrier mothers pass the allele to **50% of sons** (who will be affected).
+
+**Examples:** Colour blindness, Duchenne muscular dystrophy, haemophilia A.
+
+**X-linked recessive cross example:** Carrier mother × unaffected father
+
+- Mother: X^A X^a
+- Father: X^A Y
+
+| | X^A | Y |
+|---|---|---|
+| **X^A** | X^A X^A (unaffected female) | X^A Y (unaffected male) |
+| **X^a** | X^A X^a (carrier female) | X^a Y (affected male) |
+
+**Result:** 50% of sons are affected; 50% of daughters are carriers.
+
+<Callout type="warning" title="Common Mistakes">
+- **Hemizygosity:** Males are hemizygous for X-linked genes — they have only one allele, not two. Never write X^a X^a for an affected male. The correct notation is X^a Y.
+- **Carrier females:** A carrier female (X^A X^a) is phenotypically normal. Students often mark her as affected.
+- **Father-to-son transmission:** An X-linked gene cannot be passed from father to son. The son receives the Y chromosome from his father.
+- **Confusing autosomal recessive with X-linked recessive:** Both can skip generations, but X-linked recessive always shows a sex bias (more affected males).
+</Callout>
+
+---
+
+### Incomplete Dominance and Codominance
+
+Not all traits follow simple dominant/recessive patterns. Two important exceptions appear in IMAT questions.
+
+**Incomplete dominance:** Neither allele is fully dominant. The heterozygote shows a **blended** intermediate phenotype.
+
+- Example: Red (R^R) × White (R^W) → Pink (R^R R^W)
+- Ratio from R^R R^W × R^R R^W: **1 Red : 2 Pink : 1 White**
+- The phenotype ratio now **mirrors** the genotype ratio (1:2:1).
+
+**Codominance:** Both alleles are fully expressed simultaneously. There is **no blending**.
+
+- Example: ABO blood group. IA and IB are codominant.
+- Genotype IA IB → Blood group **AB** (both antigens A and B are expressed).
+
+| Feature | Incomplete Dominance | Codominance |
+|---|---|---|
+| Heterozygote phenotype | Intermediate/blended | Both traits fully expressed |
+| Example | Pink snapdragon | AB blood type |
+| Phenotype:Genotype ratio | 1:2:1 mirrors | 1:2:1 mirrors |
+
+<Callout type="tip">
+IMAT 2024 included a question on ABO blood typing. Know that a person with blood group O has genotype I^O I^O, and a person with AB is I^A I^B. These are frequently tested combinations.
+</Callout>
+
+---
+
+### Interpreting Pedigree Charts
+
+A **pedigree chart** traces a trait through multiple generations of a family.
+
+**Key symbols:**
+
+- Square = male
+- Circle = female
+- Filled shape = affected individual
+- Half-filled shape = carrier (usually female carrier in X-linked)
+- Horizontal line between shapes = mating pair
+- Vertical line to row of shapes = offspring
+
+**Step-by-step approach to pedigree analysis:**
+
+1. Look at whether affected individuals are **male, female, or both**.
+   - If only males are affected → suspect **X-linked**.
+   - If both sexes are equally affected → suspect **autosomal**.
+
+2. Look at whether the trait **skips generations**.
+   - Skips a generation → likely **recessive**.
+   - Appears in every generation → likely **dominant**.
+
+3. Check whether **two unaffected parents** produce an affected child.
+   - If yes → the trait must be **recessive** (both parents are carriers).
+
+4. Assign genotypes to each individual based on your deduction.
+
+5. Verify your hypothesis is consistent with **all** individuals in the pedigree.
+
+<ReactFlowDiagram chart={{
+  "diagramType": "process",
+  "subject": "biology",
+  "title": "Pedigree Analysis Decision Tree",
+  "nodes": [
+    {"id": "n1", "label": "Start: Examine pedigree", "category": "start", "description": "Look at which individuals are affected"},
+    {"id": "n2", "label": "Only males affected?", "category": "decision", "description": "Check for sex bias"},
+    {"id": "n3", "label": "X-linked inheritance", "category": "result", "description": "Males are hemizygous"},
+    {"id": "n4", "label": "Both sexes equally affected?", "category": "decision", "description": "No sex bias present"},
+    {"id": "n5", "label": "Autosomal inheritance", "category": "result", "description": "Gene on autosomes"},
+    {"id": "n6", "label": "Trait skips a generation?", "category": "decision", "description": "Check for carriers"},
+    {"id": "n7", "label": "Recessive trait", "category": "result", "description": "Two copies needed to show"},
+    {"id": "n8", "label": "Dominant trait", "category": "result", "description": "One copy sufficient to show"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "relationship": "leads to", "direction": "forward"},
+    {"from": "n2", "to": "n3", "relationship": "yes", "direction": "forward"},
+    {"from": "n2", "to": "n4", "relationship": "no", "direction": "forward"},
+    {"from": "n4", "to": "n5", "relationship": "yes", "direction": "forward"},
+    {"from": "n5", "to": "n6", "relationship": "then ask", "direction": "forward"},
+    {"from": "n3", "to": "n6", "relationship": "then ask", "direction": "forward"},
+    {"from": "n6", "to": "n7", "relationship": "yes", "direction": "forward"},
+    {"from": "n6", "to": "n8", "relationship": "no", "direction": "forward"}
+  ]
+}} />
+
+<Callout type="example" title="Worked Example — Pedigree Analysis (IMAT 2024 pattern)">
+**Question:**
+A pedigree shows a trait that appears in generation III but not in generation II. Both parents in generation II are unaffected. The trait affects one son and one daughter in generation III. What is the most likely mode of inheritance?
+
+A) X-linked dominant  
+B) X-linked recessive  
+C) Autosomal dominant  
+D) Autosomal recessive  
+E) Y-linked
+
+**Step 1:** The trait **skips a generation** (absent in generation II, present in III). This means the generation II parents are **carriers** — pointing to **recessive**.
+
+**Step 2:** Both a **son and a daughter** are affected equally. This rules out X-linked recessive, which would predominantly affect males.
+
+**Step 3:** X-linked dominant is ruled out — both parents would need to show the trait (it does not skip generations).
+
+**Step 4:** Y-linked is ruled out — a daughter is affected, and daughters do not receive a Y chromosome from their father.
+
+**Step 5:** Autosomal dominant is ruled out — with two unaffected parents, a dominant trait cannot appear in offspring.
+
+**Answer: D) Autosomal recessive**
+
+*The two carrier parents are Aa × Aa. There is a 25% chance of an affected (aa) child. Both males and females can be affected equally.*
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- **Allele vs. gene:** An allele is one version of a gene. Calling them the same word loses marks.
+- **Phenotype vs. genotype:** AA and Aa look the same (same phenotype) but have different genotypes.
+- **Dihybrid Punnett squares:** Always work out all four gamete types first before filling the grid.
+- **Hemizygosity:** Males cannot be homozygous or heterozygous for X-linked genes. They are hemizygous.
+- **Incomplete dominance:** The 3:1 ratio becomes a 1:2:1 ratio. Students frequently apply the wrong ratio.
+- **Carrier mothers:** A female carrier (X^A X^a) is phenotypically normal. Do not mark her as affected.
+</Callout>

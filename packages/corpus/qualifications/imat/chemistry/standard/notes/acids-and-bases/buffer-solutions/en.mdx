@@ -1,0 +1,211 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Buffer Solutions",
+  description: "Describes the composition and function of buffer solutions, which resist changes in pH.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Acids and Bases",
+};
+
+<Callout type="success" title="Key Definitions">
+
+- **Buffer Solution**: A solution containing a weak acid and its conjugate base, or a weak base and its conjugate acid, which resists changes in pH upon addition of small amounts of acid or base.
+- **Brønsted-Lowry Acid**: A substance that donates a proton (H⁺) in a reaction.
+- **Brønsted-Lowry Base**: A substance that accepts a proton (H⁺) in a reaction.
+- **Conjugate Base**: The species formed when a Brønsted-Lowry acid loses a proton.
+- **Conjugate Acid**: The species formed when a Brønsted-Lowry base gains a proton.
+- **pH**: Defined as <InlineMath math="\text{pH} = -\log_{10}[\text{H}^+]" />. A lower pH means a higher [H⁺].
+- **Ka**: The acid dissociation constant. A larger Ka means a stronger weak acid.
+
+</Callout>
+
+## What is a Buffer?
+
+A **buffer solution** resists large changes in pH when small amounts of acid or base are added. It does NOT prevent all pH change — it minimises it.
+
+### The Two Types of Buffer
+
+IMAT frequently asks you to identify the correct components of each buffer type. Memorise both rows of this table.
+
+| Buffer Type | Components | Example Pair |
+|---|---|---|
+| **Acidic buffer** | Weak acid + conjugate base (its salt) | <InlineMath math="\text{CH}_3\text{COOH}" /> and <InlineMath math="\text{CH}_3\text{COO}^-\text{Na}^+" /> |
+| **Basic buffer** | Weak base + conjugate acid (its salt) | <InlineMath math="\text{NH}_3" /> and <InlineMath math="\text{NH}_4\text{Cl}" /> |
+
+### Why a Weak Acid, Not a Strong Acid?
+
+A strong acid fully dissociates. It leaves no reservoir of undissociated HA molecules. A buffer **requires** a large reservoir of both HA and A⁻. Only a weak acid provides this.
+
+### The Conjugate Pair Concept
+
+In an acidic buffer such as ethanoic acid / sodium ethanoate:
+
+- <InlineMath math="\text{CH}_3\text{COOH}" /> is the **weak acid** (proton donor). It is the HA species.
+- <InlineMath math="\text{CH}_3\text{COO}^-" /> is the **conjugate base** (proton acceptor). It is the A⁻ species.
+
+These two species exist simultaneously in solution in large amounts. This is the key feature that enables buffering.
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Confusing acidic vs. basic buffers**: An acidic buffer has a pH below 7 and contains a weak acid + its salt. A basic buffer has pH above 7 and contains a weak base + its salt. <InlineMath math="\text{NH}_4\text{Cl}" /> alone is NOT a buffer — you need <InlineMath math="\text{NH}_3" /> present too.
+- **Using a strong acid**: Hydrochloric acid (HCl) cannot form a buffer. HCl is fully dissociated; there is no HA reservoir.
+- **Confusing the conjugate pair**: The conjugate base of <InlineMath math="\text{CH}_3\text{COOH}" /> is <InlineMath math="\text{CH}_3\text{COO}^-" />, NOT <InlineMath math="\text{OH}^-" />. The conjugate base differs by exactly one proton.
+- **Thinking a buffer holds pH constant**: A buffer resists pH change; it does not prevent it entirely.
+- **Incorrectly predicting salt pH**: KBr dissolves to give <InlineMath math="\text{K}^+" /> and <InlineMath math="\text{Br}^-" />. Neither ion hydrolyses water. KBr solution is neutral (pH = 7).
+
+</Callout>
+
+## How Buffers Work
+
+An acidic buffer works because it maintains two equilibria simultaneously. When acid or base is added, the equilibrium shifts to absorb the disturbance.
+
+### The Equilibrium at the Heart of the Buffer
+
+The weak acid partially dissociates in solution:
+
+<BlockMath math="\text{HA}_{(aq)} \rightleftharpoons \text{H}^+_{(aq)} + \text{A}^-_{(aq)}" />
+
+Both HA and A⁻ are present in large concentrations. Adding acid or base shifts this equilibrium, but the overall [H⁺] changes only slightly.
+
+### Response to Added Acid (H⁺)
+
+When H⁺ is added, the **conjugate base** A⁻ neutralises it.
+
+<BlockMath math="\text{H}^+_{(aq)} + \text{A}^-_{(aq)} \rightarrow \text{HA}_{(aq)}" />
+
+- The equilibrium shifts **left**.
+- [H⁺] returns to near its original value.
+- The large A⁻ reservoir means very little net change in pH.
+
+### Response to Added Alkali (OH⁻)
+
+When OH⁻ is added, the **weak acid** HA neutralises it.
+
+<BlockMath math="\text{OH}^-_{(aq)} + \text{HA}_{(aq)} \rightarrow \text{A}^-_{(aq)} + \text{H}_2\text{O}_{(l)}" />
+
+- The equilibrium shifts **right**.
+- OH⁻ is consumed, so [H⁺] falls only slightly.
+- The large HA reservoir replenishes H⁺ via dissociation.
+
+### Mechanism Summary Diagram
+
+<MermaidMdx chart={`flowchart TD
+    A["Large reservoir of HA (weak acid)"] -->|"Acid added: H⁺ + A⁻ → HA"| B["Equilibrium shifts LEFT\nConsumes excess H⁺"]
+    A -->|"Base added: OH⁻ + HA → A⁻ + H₂O"| C["Equilibrium shifts RIGHT\nNeutralises OH⁻"]
+    D["Large reservoir of A⁻ (conjugate base)"] --> B
+    D --> C
+    B --> E["pH remains approximately constant"]
+    C --> E`} title="How an Acidic Buffer Resists pH Change" description="The dual reservoir of HA and A⁻ neutralises both added acid and added base." />
+
+### How a Basic Buffer Works
+
+A basic buffer (e.g., <InlineMath math="\text{NH}_3" /> / <InlineMath math="\text{NH}_4\text{Cl}" />) works by the same logic.
+
+| Species | Role | Neutralises |
+|---|---|---|
+| <InlineMath math="\text{NH}_3" /> (weak base) | Proton acceptor | Added acid: <InlineMath math="\text{NH}_3 + \text{H}^+ \rightarrow \text{NH}_4^+" /> |
+| <InlineMath math="\text{NH}_4^+" /> (conjugate acid) | Proton donor | Added base: <InlineMath math="\text{NH}_4^+ + \text{OH}^- \rightarrow \text{NH}_3 + \text{H}_2\text{O}" /> |
+
+### Net Input/Output Summary for an Acidic Buffer
+
+| Addition | Species that reacts | Product | Shift |
+|---|---|---|---|
+| Small amount of H⁺ | <InlineMath math="\text{A}^-_{(aq)}" /> | <InlineMath math="\text{HA}_{(aq)}" /> formed | Left |
+| Small amount of OH⁻ | <InlineMath math="\text{HA}_{(aq)}" /> | <InlineMath math="\text{A}^-_{(aq)} + \text{H}_2\text{O}_{(l)}" /> | Right |
+
+<Callout type="tip">
+
+**IMAT Examiner Tip — "Which species does what?"**
+In an acidic buffer: **A⁻ mops up acid; HA mops up base.** Use the mnemonic **"Base uses HA, Acid uses A⁻"**. IMAT questions commonly present a scenario (e.g., NaOH added to a CH₃COOH/CH₃COONa buffer) and ask which species reacts. Always identify the incoming ion first, then select the buffer component with the opposite character.
+
+</Callout>
+
+### pH Ordering — A High-Frequency IMAT Skill
+
+IMAT regularly asks you to rank solutions by increasing pH. Apply this framework:
+
+1. **Strong acid** (e.g., HCl, HNO₃): fully dissociates → lowest pH.
+2. **Weak acid** (e.g., CH₃COOH): partially dissociates → low pH, but higher than strong acid at same concentration.
+3. **Neutral salt** (e.g., KBr, NaCl): neither ion hydrolyses → pH = 7.
+4. **Salt of weak acid + strong base** (e.g., CH₃COONa): A⁻ hydrolyses → slightly basic.
+5. **Weak base** (e.g., NH₃): partially accepts H⁺ → moderately basic.
+6. **Strong base** (e.g., NaOH): fully dissociates → highest pH.
+
+<Callout type="tip">
+
+**IMAT Tip — Salt Hydrolysis Rule:**
+A salt is **acidic** if it comes from a strong acid + weak base (e.g., NH₄Cl). A salt is **basic** if it comes from a weak acid + strong base (e.g., CH₃COONa). A salt is **neutral** if it comes from a strong acid + strong base (e.g., KBr, NaCl). This is tested almost every year in IMAT pH-ordering questions.
+
+</Callout>
+
+---
+
+<Callout type="example" title="Worked Example 1 — IMAT Style (Conceptual, Buffer Identification)">
+
+**Question:** A student prepares a buffer by mixing aqueous ammonia (<InlineMath math="\text{NH}_3" />) with ammonium chloride (<InlineMath math="\text{NH}_4\text{Cl}" />). A small amount of hydrochloric acid is added. Which of the following correctly describes what happens?
+
+- A) The NH₄⁺ ions donate a proton to neutralise the added H⁺
+- B) The NH₃ molecules accept the added H⁺, forming NH₄⁺
+- C) The Cl⁻ ions neutralise the added H⁺
+- D) The pH increases significantly
+- E) Water molecules neutralise the added H⁺
+
+**Step-by-step solution:**
+
+1. Identify the buffer type: NH₃ (weak base) + NH₄Cl (conjugate acid salt) → **basic buffer**.
+2. HCl dissociates fully: HCl → H⁺ + Cl⁻. The H⁺ is the species to neutralise.
+3. In a basic buffer, added **acid (H⁺) is neutralised by the weak base** (NH₃).
+4. The reaction is: <InlineMath math="\text{NH}_3 + \text{H}^+ \rightarrow \text{NH}_4^+" />
+5. NH₃ accepts the proton → acts as a Brønsted-Lowry base.
+6. The pH changes only slightly; it does NOT increase.
+
+**Answer: B**
+
+**Distractor analysis:**
+- A: NH₄⁺ donates protons (it neutralises **added base**, not acid). This is the reverse role.
+- C: Cl⁻ is the conjugate base of HCl (strong acid). It has negligible proton affinity and does not react.
+- D: Adding acid cannot increase pH.
+- E: Water does not act as the primary neutralising agent here.
+
+</Callout>
+
+<Callout type="example" title="Worked Example 2 — IMAT Style (pH Ordering)">
+
+**Question:** Arrange the following 0.1 mol dm⁻³ aqueous solutions in order of **increasing pH** (lowest to highest):
+
+1. NaOH
+2. CH₃COOH
+3. KBr
+4. HCl
+5. CH₃COONa
+
+**Step-by-step solution:**
+
+**Step 1 — Classify each solution:**
+
+| Solution | Type | pH expectation |
+|---|---|---|
+| HCl | Strong acid | Lowest pH (~1) |
+| CH₃COOH | Weak acid | Low pH (~3) |
+| KBr | Neutral salt (strong acid + strong base) | pH = 7 |
+| CH₃COONa | Salt of weak acid + strong base | Slightly basic (~9) |
+| NaOH | Strong base | Highest pH (~13) |
+
+**Step 2 — Apply the rules:**
+
+- HCl fully dissociates: <InlineMath math="[\text{H}^+] = 0.1 \text{ mol dm}^{-3}" />, pH = 1.
+- CH₃COOH partially dissociates: <InlineMath math="[\text{H}^+] < 0.1" />, so pH > 1 (approximately pH 3).
+- KBr: K⁺ and Br⁻ do not hydrolyse. pH = 7.
+- CH₃COONa: CH₃COO⁻ hydrolyses slightly: <InlineMath math="\text{CH}_3\text{COO}^- + \text{H}_2\text{O} \rightleftharpoons \text{CH}_3\text{COOH} + \text{OH}^-" />. pH slightly above 7.
+- NaOH fully dissociates: <InlineMath math="[\text{OH}^-] = 0.1 \text{ mol dm}^{-3}" />, pOH = 1, pH = 13.
+
+**Step 3 — Order (increasing pH):**
+
+**HCl < CH₃COOH < KBr < CH₃COONa < NaOH**
+
+**Distractor trap:** Many candidates place CH₃COONa at pH 7 or below. Remember: the ethanoate ion is a Brønsted-Lowry **base** — it hydrolyses water to produce OH⁻, making the solution slightly **alkaline**.
+
+</Callout>

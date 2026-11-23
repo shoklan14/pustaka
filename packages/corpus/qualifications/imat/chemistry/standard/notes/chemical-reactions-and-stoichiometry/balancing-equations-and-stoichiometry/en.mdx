@@ -1,0 +1,343 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Balancing Equations & Stoichiometry",
+  description: "Covers the process of balancing chemical equations and using the mole ratios to perform calculations involving reacting masses, limiting reagents, and percentage yield.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Chemical Reactions & Stoichiometry",
+};
+
+Stoichiometry is the quantitative study of reactants and products in chemical reactions. Every IMAT calculation in this topic starts with one thing: a correctly balanced equation.
+
+<Callout type="success" title="Key Definitions">
+
+- **Mole**: The amount of substance containing exactly <InlineMath math="6.02 \times 10^{23}" /> elementary entities (Avogadro's constant, <InlineMath math="N_A" />).
+- **Stoichiometry**: The calculation of relative quantities of reactants and products using the balanced chemical equation.
+- **Limiting Reagent**: The reactant completely consumed first, which determines the maximum product formed.
+- **Excess Reagent**: The reactant that remains after the limiting reagent is used up.
+- **Theoretical Yield**: The maximum mass of product calculated from stoichiometry, assuming the limiting reagent reacts completely.
+- **Actual Yield**: The mass of product actually collected in the experiment.
+- **Molarity**: Concentration expressed as moles of solute per litre of solution (mol/L or mol dm<InlineMath math="^{-3}" />).
+
+</Callout>
+
+---
+
+## Balancing Chemical Equations
+
+A **balanced chemical equation** has equal numbers of each type of atom on both sides. This obeys the **law of conservation of mass**.
+
+### State Symbols
+
+Always include state symbols. IMAT questions frequently present equations without them as a distractor.
+
+| Symbol | Meaning |
+|--------|---------|
+| (s) | Solid |
+| (l) | Pure liquid |
+| (g) | Gas |
+| (aq) | Aqueous (dissolved in water) |
+
+### Balancing by Inspection: Step-by-Step
+
+Use the following method for every equation in IMAT calculations:
+
+1. Write the unbalanced equation with correct formulae and state symbols.
+2. Count atoms of each element on each side.
+3. Add **coefficients** (whole numbers in front of formulae) to balance. Never change a subscript.
+4. Balance metals first, then non-metals, then hydrogen, then oxygen.
+5. Recount every element to verify.
+
+**Example:** Combustion of propane.
+
+<BlockMath math="C_3H_8(g) + 5O_2(g) \rightarrow 3CO_2(g) + 4H_2O(l)" />
+
+- C: 3 on each side ✓
+- H: 8 on each side ✓
+- O: 10 on each side ✓
+
+### Mole Ratios from Coefficients
+
+The coefficients directly give the **mole ratio** of every species.
+
+For the equation above:
+
+| Species | Coefficient | Moles |
+|---------|-------------|-------|
+| <InlineMath math="C_3H_8" /> | 1 | 1 mol |
+| <InlineMath math="O_2" /> | 5 | 5 mol |
+| <InlineMath math="CO_2" /> | 3 | 3 mol |
+| <InlineMath math="H_2O" /> | 4 | 4 mol |
+
+This means 1 mol of propane requires exactly 5 mol of oxygen. IMAT distractors often use mass ratios instead — always convert to moles first.
+
+<Callout type="tip">
+A coefficient applies to the entire formula unit. In <InlineMath math="2H_2O" />, there are 4 H atoms and 2 O atoms — NOT 2 H atoms. IMAT questions frequently test whether you can correctly count atoms after balancing. Write out the atom tally explicitly every time.
+</Callout>
+
+---
+
+## Reacting Mass Calculations
+
+**Reacting mass calculations** use mole ratios from a balanced equation to find the mass of a reactant or product.
+
+### The Mole Formula
+
+<BlockMath math="n = \frac{m}{M_r}" />
+
+Where:
+- <InlineMath math="n" /> = moles (mol)
+- <InlineMath math="m" /> = mass (g)
+- <InlineMath math="M_r" /> = molar mass (g/mol)
+
+### Four-Step Method
+
+Follow these steps in every reacting mass question:
+
+1. **Write** the balanced equation with state symbols.
+2. **Convert** the given mass to moles: <InlineMath math="n = m / M_r" />.
+3. **Apply** the mole ratio from the equation coefficients.
+4. **Convert** moles of the unknown back to mass: <InlineMath math="m = n \times M_r" />.
+
+<MermaidMdx chart={`flowchart LR
+  A["Given Mass (g)"]
+  B["Moles of Known\nn = m / Mr"]
+  C["Moles of Unknown\n(apply mole ratio)"]
+  D["Mass of Unknown\nm = n × Mr"]
+  A --> B --> C --> D`} title="Reacting Mass Calculation Pathway" description="Four-step method for reacting mass calculations" />
+
+### Worked Illustration
+
+**How many grams of water form when 4.4 g of propane burns completely?**
+
+<BlockMath math="C_3H_8(g) + 5O_2(g) \rightarrow 3CO_2(g) + 4H_2O(l)" />
+
+1. Molar mass of <InlineMath math="C_3H_8" /> = <InlineMath math="(3 \times 12) + (8 \times 1) = 44 \text{ g/mol}" />
+2. Moles of <InlineMath math="C_3H_8" /> = <InlineMath math="4.4 / 44 = 0.1 \text{ mol}" />
+3. Mole ratio <InlineMath math="C_3H_8 : H_2O = 1:4" />, so moles of <InlineMath math="H_2O" /> = <InlineMath math="0.1 \times 4 = 0.4 \text{ mol}" />
+4. Mass of <InlineMath math="H_2O" /> = <InlineMath math="0.4 \times 18 = 7.2 \text{ g}" />
+
+### Molarity and Concentration
+
+**Molarity** uses:
+
+<BlockMath math="n = c \times V" />
+
+Where <InlineMath math="c" /> is in mol/L and <InlineMath math="V" /> is in **litres** (not mL).
+
+| Unit | Conversion |
+|------|-----------|
+| 1 mL | 0.001 L |
+| 250 mL | 0.250 L |
+| 1 dm³ | 1 L |
+
+### Dilution Calculations
+
+When a solution is diluted, moles of solute are conserved:
+
+<BlockMath math="M_1 V_1 = M_2 V_2" />
+
+- <InlineMath math="M_1" /> = initial molarity
+- <InlineMath math="V_1" /> = initial volume (in L)
+- <InlineMath math="M_2" /> = final molarity
+- <InlineMath math="V_2" /> = final volume (in L)
+
+IMAT past papers frequently present volumes in mL. Always convert to litres before substituting.
+
+### Ion Concentrations in Salt Solutions
+
+When a salt dissociates, multiply the molarity by the stoichiometric coefficient for each ion.
+
+**Example:** <InlineMath math="Na_2SO_4" /> dissociates as:
+
+<BlockMath math="Na_2SO_4(aq) \rightarrow 2Na^+(aq) + SO_4^{2-}(aq)" />
+
+In a 1.2 mol/L solution:
+
+| Ion | Calculation | Concentration |
+|-----|-------------|---------------|
+| <InlineMath math="Na^+" /> | <InlineMath math="2 \times 1.2" /> | 2.4 mol/L |
+| <InlineMath math="SO_4^{2-}" /> | <InlineMath math="1 \times 1.2" /> | 1.2 mol/L |
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Using mL instead of L** in molarity and dilution calculations — always convert first.
+- **Ion concentration error:** In 1.2 mol/L <InlineMath math="Na_2SO_4" />, <InlineMath math="[Na^+] = 2.4" /> mol/L, NOT 1.2 mol/L. The coefficient 2 must be applied.
+- **Using mass ratios** instead of mole ratios from the balanced equation.
+- **Atom vs. molecule confusion:** IMAT questions may ask for the number of H atoms, not <InlineMath math="H_2O" /> molecules. Multiply by 2 for diatomic hydrogen atoms.
+- **Inverting percentage yield:** Always divide actual by theoretical, not the other way around.
+- **Ignoring limiting reagent:** Basing product calculation on the excess reagent gives a value that is too high — a common distractor in IMAT MCQs.
+
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT Style — Concentration & Dilution)">
+
+**Question:** 25.0 mL of a 4.0 mol/L solution of HCl is diluted to a final volume of 200 mL. What is the final concentration of HCl?
+
+**(A)** 0.020 mol/L **(B)** 0.50 mol/L **(C)** 0.25 mol/L **(D)** 2.0 mol/L **(E)** 0.125 mol/L
+
+**Step-by-step solution:**
+
+1. Convert volumes to litres: <InlineMath math="V_1 = 0.025" /> L; <InlineMath math="V_2 = 0.200" /> L.
+2. Apply <InlineMath math="M_1 V_1 = M_2 V_2" />:
+   <BlockMath math="4.0 \times 0.025 = M_2 \times 0.200" />
+3. Solve: <InlineMath math="M_2 = 0.10 / 0.200 = 0.50" /> mol/L.
+
+**Answer: (B) 0.50 mol/L**
+
+**Distractor analysis:**
+- **(A) 0.020** — result of incorrectly using mL values without conversion.
+- **(D) 2.0** — result of dividing <InlineMath math="V_2" /> by <InlineMath math="V_1" /> instead of multiplying correctly.
+- **(E) 0.125** — result of ignoring the initial concentration and just dividing volumes.
+
+</Callout>
+
+---
+
+## Limiting Reagents
+
+The **limiting reagent** is the reactant completely consumed first. It sets the ceiling on how much product can form.
+
+### Identifying the Limiting Reagent: Three-Step Method
+
+1. Convert the mass of **each** reactant to moles.
+2. Divide each by its stoichiometric coefficient from the balanced equation.
+3. The reactant with the **smaller value** is the limiting reagent.
+
+**Example:**
+
+<BlockMath math="N_2(g) + 3H_2(g) \rightarrow 2NH_3(g)" />
+
+Given: 28 g of <InlineMath math="N_2" /> and 9 g of <InlineMath math="H_2" />.
+
+| Step | <InlineMath math="N_2" /> | <InlineMath math="H_2" /> |
+|------|--------|--------|
+| Molar mass (g/mol) | 28 | 2 |
+| Moles | 28/28 = 1.0 | 9/2 = 4.5 |
+| Divide by coefficient | 1.0/1 = **1.0** | 4.5/3 = **1.5** |
+
+<InlineMath math="N_2" /> has the smaller value → <InlineMath math="N_2" /> is the **limiting reagent**.
+
+### Calculating Product from the Limiting Reagent
+
+Always base product calculations on the limiting reagent only.
+
+Moles of <InlineMath math="NH_3" /> = moles of <InlineMath math="N_2" /> × (2/1) = 1.0 × 2 = 2.0 mol
+
+Mass of <InlineMath math="NH_3" /> = <InlineMath math="2.0 \times 17 = 34 \text{ g}" />
+
+### Calculating Mass of Excess Reagent Remaining
+
+IMAT questions sometimes ask how much of the excess reagent is left.
+
+1. Calculate moles of excess reagent **consumed** using the mole ratio and moles of limiting reagent.
+2. Subtract consumed moles from the starting moles.
+3. Convert remaining moles to mass.
+
+For the example above:
+- Moles of <InlineMath math="H_2" /> consumed = <InlineMath math="1.0 \times 3 = 3.0" /> mol
+- Moles of <InlineMath math="H_2" /> remaining = <InlineMath math="4.5 - 3.0 = 1.5" /> mol
+- Mass of <InlineMath math="H_2" /> remaining = <InlineMath math="1.5 \times 2 = 3 \text{ g}" />
+
+<Callout type="tip">
+When two reactant amounts are given in an IMAT question, a limiting reagent calculation is almost always required. Never skip the identification step. Basing the answer on the wrong reactant is the single most common error in IMAT stoichiometry questions.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT Style — Limiting Reagent)">
+
+**Question:** 5.6 g of iron and 6.4 g of sulfur are heated together. What is the maximum mass of iron(II) sulfide that can be formed?
+
+<BlockMath math="Fe(s) + S(s) \rightarrow FeS(s)" />
+
+**(A)** 8.8 g **(B)** 12.0 g **(C)** 11.2 g **(D)** 17.6 g **(E)** 6.4 g
+
+**Step-by-step solution:**
+
+1. Molar mass: Fe = 56 g/mol; S = 32 g/mol; FeS = 88 g/mol.
+2. Moles of Fe = <InlineMath math="5.6 / 56 = 0.10" /> mol.
+3. Moles of S = <InlineMath math="6.4 / 32 = 0.20" /> mol.
+4. Mole ratio Fe : S = 1:1. Divide by coefficient: Fe → 0.10/1 = 0.10; S → 0.20/1 = 0.20.
+5. Fe has the smaller value → **Fe is the limiting reagent**.
+6. Moles of FeS = 0.10 mol (1:1 ratio with Fe).
+7. Mass of FeS = <InlineMath math="0.10 \times 88 = 8.8 \text{ g}" />.
+
+**Answer: (A) 8.8 g**
+
+**Distractor analysis:**
+- **(C) 11.2 g** — uses moles of Fe × molar mass of Fe × 2, a unit confusion error.
+- **(D) 17.6 g** — incorrectly uses S as the basis (the excess reagent): <InlineMath math="0.20 \times 88 = 17.6" />.
+- **(B) 12.0 g** — adds both masses: <InlineMath math="5.6 + 6.4 = 12.0" />, a mass-addition error.
+
+</Callout>
+
+---
+
+## Percentage Yield
+
+**Percentage yield** measures how efficient a reaction was. The theoretical yield is calculated from stoichiometry; the actual yield is measured in the lab.
+
+### The Formula
+
+<BlockMath math="\text{Percentage Yield} = \frac{\text{Actual Yield}}{\text{Theoretical Yield}} \times 100\%" />
+
+Percentage yield is always ≤ 100%.
+
+### Why Yield is Less Than 100%
+
+| Reason | Explanation |
+|--------|-------------|
+| Reversible reactions | Equilibrium is not fully to the right |
+| Side reactions | Reactants form by-products |
+| Incomplete reactions | Not all reactants convert |
+| Product loss | Lost during filtration, evaporation, or transfer |
+
+### Step-by-Step Percentage Yield Calculation
+
+1. Write the balanced equation.
+2. Calculate the **theoretical yield**: find moles of limiting reagent, apply mole ratio, convert to mass.
+3. Note the **actual yield** given in the question.
+4. Apply the percentage yield formula.
+
+**Example:** 0.5 mol of ethanol reacts with excess ethanoic acid. The theoretical yield of ethyl ethanoate is 44 g. The actual yield is 35.2 g. What is the percentage yield?
+
+<BlockMath math="CH_3COOH(l) + C_2H_5OH(l) \rightleftharpoons CH_3COOC_2H_5(l) + H_2O(l)" />
+
+<BlockMath math="\text{Percentage Yield} = \frac{35.2}{44} \times 100\% = 80\%" />
+
+<Callout type="tip">
+IMAT questions on percentage yield always give you the actual yield in grams. You must calculate the theoretical yield from stoichiometry yourself. If two reactant amounts are given, identify the limiting reagent first — then calculate the theoretical yield from it. Skipping this step costs the mark every time.
+</Callout>
+
+### Connecting All Concepts: The Full Calculation Pathway
+
+<MermaidMdx chart={`flowchart TD
+  A["Given masses of reactants"]
+  B["Convert all to moles\nn = m / Mr"]
+  C["Identify limiting reagent\n(divide moles by coefficient)"]
+  D["Calculate theoretical yield\n(mole ratio from balanced equation)"]
+  E["Convert moles to mass of product\nm = n × Mr"]
+  F["Apply % yield formula\n(if actual yield is given)"]
+  A --> B --> C --> D --> E --> F`} title="Full Stoichiometry Decision Pathway" description="From given masses to percentage yield via limiting reagent identification" />
+
+### Summary Table: Key Formulae
+
+| Formula | Purpose |
+|---------|---------|
+| <InlineMath math="n = m / M_r" /> | Mass → moles |
+| <InlineMath math="m = n \times M_r" /> | Moles → mass |
+| <InlineMath math="n = c \times V" /> | Concentration → moles (V in L) |
+| <InlineMath math="M_1 V_1 = M_2 V_2" /> | Dilution calculations |
+| <InlineMath math="\% Y = (A/T) \times 100" /> | Percentage yield |
+
+<Callout type="warning" title="Common Mistakes">
+
+- **Inverting the yield formula:** Always divide **actual** by **theoretical**. Dividing theoretical by actual gives a value greater than 100%, which is physically impossible.
+- **Skipping limiting reagent identification** before calculating theoretical yield — this gives an inflated theoretical yield and a wrong percentage.
+- **Using mL in molarity calculations** without converting to L first. In <InlineMath math="n = c \times V" />, volume must always be in litres.
+- **Forgetting state symbols** in the balanced equation — IMAT questions may specifically test whether you can identify the correct state of a product.
+- **Confusing atoms and molecules** in particle number questions: 0.1 mol of <InlineMath math="H_2O" /> contains <InlineMath math="0.2 \times 6.02 \times 10^{23}" /> H atoms, not <InlineMath math="0.1 \times 6.02 \times 10^{23}" />.
+
+</Callout>

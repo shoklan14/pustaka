@@ -1,0 +1,361 @@
+import { InlineMath, BlockMath } from "@repo/design-system/components/markdown/math";
+import { Callout } from "@repo/design-system/components/markdown/callout";
+import { MermaidMdx } from "@repo/design-system/components/markdown/mermaid";
+
+export const metadata = {
+  title: "Chemical Bonding",
+  description: "Details the main types of chemical bonds (ionic, covalent, metallic) and the intermolecular forces that dictate the physical properties of substances.",
+  authors: [{ name: "SME Clone" }],
+  date: "08/02/2026",
+  subject: "Fundamentals of Chemistry",
+};
+
+**Chemical bonds** are forces of attraction that hold atoms together. The type of bond formed determines the physical and chemical properties of a substance.
+
+<Callout type="success" title="Key Definitions">
+- **Electronegativity**: The ability of an atom to attract bonding electrons in a covalent bond.
+- **Ionic Bond**: Electrostatic attraction between oppositely charged ions formed by electron transfer.
+- **Covalent Bond**: The sharing of one or more electron pairs between two non-metal atoms.
+- **Metallic Bond**: Electrostatic attraction between positive metal ions and a sea of delocalized electrons.
+- **Hydrogen Bond**: A strong dipole-dipole attraction between a δ+ H (bonded to N, O, or F) and a lone pair on an adjacent N, O, or F atom.
+- **London Dispersion Force**: A weak intermolecular force caused by temporary induced dipoles in all molecules.
+- **Permanent Dipole-Dipole Force**: An intermolecular attraction between adjacent polar molecules.
+</Callout>
+
+<Callout type="warning" title="Common Mistakes">
+- Confusing **bond polarity** (within a bond) with **molecular polarity** (overall dipole moment). A molecule with polar bonds can be non-polar if symmetric (e.g., <InlineMath math="CCl_4" />).
+- Assuming all molecules with polar bonds have an overall dipole. They do NOT if the bond dipoles cancel by symmetry.
+- Forgetting that lone pairs repel more strongly than bonding pairs in **VSEPR** theory — this reduces bond angles.
+- Confusing **intermolecular** forces (between molecules) with **intramolecular** bonds (within a molecule). Breaking boiling points involves the former, not the latter.
+- Misidentifying which elements allow hydrogen bonding. Only **N, O, and F** qualify — not Cl.
+- Using the wrong electronegativity threshold: ionic bonding requires a difference **greater than 1.7**, not simply "large."
+</Callout>
+
+---
+
+## Types of Chemical Bonds
+
+The three main bond types differ in electron behaviour and the elements involved.
+
+| Bond Type | Electron Behaviour | Elements Involved | Structure Formed |
+|---|---|---|---|
+| Ionic | Transfer of electrons | Metal + non-metal | Giant ionic lattice |
+| Covalent | Sharing of electrons | Non-metal + non-metal | Molecules or giant covalent |
+| Metallic | Delocalized electron sea | Metals only | Giant metallic lattice |
+
+<MermaidMdx chart={`flowchart TD
+  A["Two atoms bond"] --> B{"Electronegativity difference?"}
+  B --> |"Greater than 1.7"| C["Ionic Bond"]
+  B --> |"0.4 to 1.7"| D["Polar Covalent Bond"]
+  B --> |"Less than 0.4 (or zero)"| E["Pure Covalent Bond"]
+  A --> F{"Both metals?"}
+  F --> |"Yes"| G["Metallic Bond"]`} title="Bond Type Decision Flowchart" description="How to classify bond type based on electronegativity difference" />
+
+### Ionic Bonding
+
+**Ionic bonding** is the electrostatic attraction between oppositely charged ions.
+
+It forms when a metal transfers one or more electrons to a non-metal.
+
+**Formation steps:**
+
+1. A metal atom loses one or more outer-shell electrons. It becomes a positively charged **cation**.
+2. A non-metal atom gains those electrons. It becomes a negatively charged **anion**.
+3. The opposite charges attract strongly. A **giant ionic lattice** forms.
+
+This process requires an electronegativity difference **greater than 1.7** between the two atoms.
+
+**Example — sodium chloride:**
+
+<BlockMath math="Na_{(s)} + \frac{1}{2}Cl_{2(g)} \rightarrow NaCl_{(s)}" />
+
+- Na loses 1 electron → <InlineMath math="Na^+" />
+- Cl gains 1 electron → <InlineMath math="Cl^-" />
+
+**Properties of ionic compounds:**
+
+| Property | Explanation |
+|---|---|
+| High melting point | Strong electrostatic forces require large energy to break |
+| Conducts electricity when molten or dissolved | Ions become free to move |
+| Does NOT conduct when solid | Ions are fixed in the lattice |
+| Brittle | Shifting layers align like charges, causing repulsion and fracture |
+
+<Callout type="tip">
+IMAT past papers frequently test ionic compound conductivity. Always state: ionic compounds conduct when **molten or in aqueous solution** — never as a solid. This distinction is a common distractor in multiple-choice options.
+</Callout>
+
+### Covalent Bonding
+
+**Covalent bonding** involves the sharing of one or more electron pairs between two non-metal atoms.
+
+A **pure covalent bond** forms between two **identical** atoms. The electronegativity difference is exactly zero.
+
+Examples: <InlineMath math="H_2" />, <InlineMath math="O_2" />, <InlineMath math="Cl_2" />, <InlineMath math="N_2" />
+
+**Bond order and bond properties:**
+
+| Bond Type | Shared Pairs | Bond Length | Bond Strength |
+|---|---|---|---|
+| Single bond | 1 | Longest | Weakest |
+| Double bond | 2 | Shorter | Stronger |
+| Triple bond | 3 | Shortest | Strongest |
+
+**Giant covalent structures** (e.g., diamond, silicon dioxide) have very high melting points. Every atom is bonded covalently throughout the entire lattice.
+
+**Simple molecular covalent structures** (e.g., <InlineMath math="H_2O" />, <InlineMath math="CO_2" />) have low melting points. Only weak intermolecular forces exist between molecules.
+
+<Callout type="warning" title="Common Mistakes">
+A past-paper trap: candidates confuse breaking **covalent bonds** (intramolecular) with overcoming **intermolecular forces** during boiling. Boiling simple molecular compounds only breaks intermolecular forces — covalent bonds remain intact.
+</Callout>
+
+**VSEPR Theory — Predicting Molecular Shape**
+
+**VSEPR** (Valence Shell Electron Pair Repulsion) theory predicts molecular geometry.
+
+Rules:
+1. Count bonding pairs (BP) and lone pairs (LP) around the central atom.
+2. Electron pairs repel each other and arrange to maximise distance.
+3. Lone pairs repel **more strongly** than bonding pairs. Each lone pair reduces bond angles by approximately **2.5°**.
+
+| Bonding Pairs | Lone Pairs | Shape | Bond Angle |
+|---|---|---|---|
+| 4 | 0 | Tetrahedral | 109.5° |
+| 3 | 1 | Trigonal pyramidal | ~107° |
+| 2 | 2 | Bent / V-shaped | ~104.5° |
+| 3 | 0 | Trigonal planar | 120° |
+| 2 | 0 | Linear | 180° |
+
+**Example — <InlineMath math="PF_3" />:**
+
+- P has 3 bonding pairs and 1 lone pair.
+- Shape: **trigonal pyramidal**.
+- Bond angle: approximately **107°**.
+- The molecule is **polar** (asymmetric, bond dipoles do not cancel).
+
+<Callout type="example" title="Worked Example (IMAT 2019-style)">
+**Question:** Which of the following molecules has a non-zero overall dipole moment?
+
+A) <InlineMath math="CO_2" /> &nbsp; B) <InlineMath math="CCl_4" /> &nbsp; C) <InlineMath math="BF_3" /> &nbsp; D) <InlineMath math="H_2O" /> &nbsp; E) <InlineMath math="BCl_3" />
+
+**Step 1 — Determine the shape of each molecule using VSEPR:**
+
+| Molecule | Shape | Symmetry |
+|---|---|---|
+| <InlineMath math="CO_2" /> | Linear | Symmetric — dipoles cancel |
+| <InlineMath math="CCl_4" /> | Tetrahedral | Symmetric — dipoles cancel |
+| <InlineMath math="BF_3" /> | Trigonal planar | Symmetric — dipoles cancel |
+| <InlineMath math="H_2O" /> | Bent (V-shaped) | Asymmetric — dipoles do NOT cancel |
+| <InlineMath math="BCl_3" /> | Trigonal planar | Symmetric — dipoles cancel |
+
+**Step 2 — Identify the asymmetric molecule:**
+<InlineMath math="H_2O" /> has 2 bonding pairs and 2 lone pairs. Its bent shape creates a net dipole moment.
+
+**Answer: D) <InlineMath math="H_2O" />**
+
+**Distractor analysis:**
+- <InlineMath math="CCl_4" /> is a classic trap. The C–Cl bonds ARE polar, but the tetrahedral symmetry causes all four dipoles to cancel. The molecule has zero net dipole moment.
+- <InlineMath math="CO_2" /> has two polar double bonds, but the linear geometry means they point in opposite directions and cancel exactly.
+</Callout>
+
+### Metallic Bonding
+
+**Metallic bonding** is the electrostatic attraction between a lattice of positive metal ions (**cations**) and a surrounding **sea of delocalized electrons**.
+
+The outer-shell electrons leave individual atoms and move freely throughout the metal structure.
+
+**Properties explained by metallic bonding:**
+
+| Property | Explanation |
+|---|---|
+| High electrical conductivity | Delocalized electrons carry charge freely |
+| High thermal conductivity | Delocalized electrons transfer kinetic energy |
+| Malleability and ductility | Layers of ions slide without breaking the bond |
+| High melting point | Strong electrostatic forces throughout the lattice |
+| Lustrous (shiny) appearance | Delocalized electrons reflect light |
+
+**Trend:** Metallic bond strength increases with more delocalized electrons per atom and smaller ionic radius. This explains why Mg has a higher melting point than Na.
+
+<Callout type="tip">
+IMAT questions on metallic bonding often ask **why metals conduct electricity**. The correct answer must mention **delocalized electrons** — not ions. Ions in a metallic lattice are fixed and do not move.
+</Callout>
+
+---
+
+## Bond Polarity & Electronegativity
+
+**Bond polarity** arises when two bonded atoms have different electronegativities. Electrons are pulled toward the more electronegative atom.
+
+**Electronegativity trends:**
+
+| Direction | Trend | Reason |
+|---|---|---|
+| Across a period (left → right) | Increases | More protons, same shielding, stronger nuclear attraction |
+| Down a group (top → bottom) | Decreases | More electron shells, increased shielding, weaker nuclear attraction |
+
+The most electronegative element is **fluorine (F)**.
+
+**Partial charges in a polar bond:**
+
+- The more electronegative atom carries a **partial negative charge** (<InlineMath math="\delta^-" />).
+- The less electronegative atom carries a **partial positive charge** (<InlineMath math="\delta^+" />).
+
+**Example — HCl:**
+
+<BlockMath math="\overset{\delta^+}{H} - \overset{\delta^-}{Cl}" />
+
+Cl is more electronegative than H. The bonding electrons are pulled toward Cl.
+
+**Bond polarity vs. molecular polarity:**
+
+A molecule is only **polar overall** if the individual bond dipoles do NOT cancel.
+
+- Symmetrical molecules: dipoles cancel → non-polar molecule (e.g., <InlineMath math="CCl_4" />, <InlineMath math="CO_2" />).
+- Asymmetrical molecules: dipoles do not cancel → polar molecule (e.g., <InlineMath math="H_2O" />, <InlineMath math="NH_3" />).
+
+<Callout type="tip">
+A key IMAT examiner focus: always apply VSEPR to determine shape **before** deciding on polarity. You cannot determine molecular polarity without knowing the 3D geometry. Questions on <InlineMath math="CCl_4" /> polarity appear regularly — it is non-polar despite having four polar C–Cl bonds.
+</Callout>
+
+---
+
+## Intermolecular Forces
+
+**Intermolecular forces** are attractions between molecules. They are significantly weaker than covalent or ionic bonds.
+
+They directly determine physical properties: boiling point, melting point, viscosity, and surface tension.
+
+**Relative strength ranking:**
+
+<BlockMath math="\text{London Dispersion} < \text{Permanent Dipole-Dipole} < \text{Hydrogen Bonding}" />
+
+<MermaidMdx chart={`flowchart LR
+  A["London Dispersion Forces\n(All molecules)"] --> |"Weakest"| B["Permanent Dipole-Dipole\n(Polar molecules)"]
+  B --> |"Stronger"| C["Hydrogen Bonding\n(H bonded to N, O, or F)"]
+  C --> |"Strongest IMF"| D["High boiling point\ne.g. H₂O = 100°C"]`} title="Intermolecular Force Strength Ranking" description="Hierarchy of intermolecular forces from weakest to strongest" />
+
+### Van der Waals Forces
+
+**Van der Waals forces** (also called **London dispersion forces**) are the weakest intermolecular forces. They exist in **all** molecules — polar and non-polar.
+
+**Mechanism:**
+
+1. Electrons in a molecule move randomly. At any instant, they create a **temporary dipole**.
+2. This temporary dipole **induces** a dipole in a neighbouring molecule.
+3. The two induced dipoles attract each other weakly.
+
+**Strength depends on:**
+
+- The number of electrons in the molecule. More electrons = larger, more polarizable electron cloud = stronger London forces.
+- Molecular surface area. Larger surface area = more contact = stronger forces.
+
+**Consequence — boiling point trend in halogens:**
+
+| Halogen | Electrons | Boiling Point |
+|---|---|---|
+| <InlineMath math="F_2" /> | 18 | -188°C |
+| <InlineMath math="Cl_2" /> | 34 | -34°C |
+| <InlineMath math="Br_2" /> | 70 | +59°C |
+| <InlineMath math="I_2" /> | 106 | +184°C |
+
+Boiling point increases down the group because London dispersion forces strengthen with electron count.
+
+<Callout type="tip">
+IMAT ranking questions often ask you to order molecules by boiling point. For non-polar molecules, always rank by **number of electrons** (molecular mass is a useful proxy). Larger molecule = stronger London forces = higher boiling point.
+</Callout>
+
+### Dipole-Dipole Interactions
+
+**Permanent dipole-dipole interactions** occur between **polar molecules** only.
+
+The <InlineMath math="\delta^+" /> end of one molecule is attracted to the <InlineMath math="\delta^-" /> end of a neighbouring molecule.
+
+These forces are stronger than London dispersion forces for molecules of similar size.
+
+**Comparison:**
+
+| Property | London Dispersion | Permanent Dipole-Dipole |
+|---|---|---|
+| Present in | All molecules | Polar molecules only |
+| Cause | Temporary induced dipoles | Permanent charge separation |
+| Relative strength | Weaker | Stronger |
+
+**Effect on boiling point:** Polar molecules have higher boiling points than non-polar molecules of similar molecular mass.
+
+### Hydrogen Bonding
+
+**Hydrogen bonding** is the strongest type of intermolecular force.
+
+It is a special, strong type of permanent dipole-dipole interaction.
+
+**Conditions required — both must be met:**
+
+1. Hydrogen must be covalently bonded to **N, O, or F** (highly electronegative atoms).
+2. A neighbouring molecule must have a **lone pair** on an N, O, or F atom.
+
+**Mechanism:**
+
+1. N, O, or F strongly withdraws electron density from the bonded H atom.
+2. The H atom becomes strongly <InlineMath math="\delta^+" />.
+3. This <InlineMath math="\delta^+" /> H is attracted to a lone pair on an adjacent N, O, or F atom.
+4. A **hydrogen bond** forms — represented by a dashed line.
+
+**Examples of hydrogen bonding:**
+
+| Compound | Hydrogen Bond Donor | Hydrogen Bond Acceptor |
+|---|---|---|
+| Water (<InlineMath math="H_2O" />) | O–H | Lone pair on O |
+| Ammonia (<InlineMath math="NH_3" />) | N–H | Lone pair on N |
+| Hydrogen fluoride (HF) | F–H | Lone pair on F |
+| Ethanol (<InlineMath math="C_2H_5OH" />) | O–H | Lone pair on O |
+
+**Unique properties of water explained by hydrogen bonding:**
+
+| Property | Explanation |
+|---|---|
+| Anomalously high boiling point (100°C) | Many H-bonds require substantial energy to break |
+| Ice less dense than liquid water | Ice forms an open hexagonal lattice; H-bonds hold molecules further apart |
+| High specific heat capacity | Energy absorbed breaking H-bonds rather than raising temperature |
+| High surface tension | Strong H-bonds between surface molecules resist stretching |
+
+**Why ice floats:**
+
+1. In liquid water, H-bonds are constantly breaking and reforming. Molecules are relatively close.
+2. In ice, every molecule forms **4 hydrogen bonds** in a fixed hexagonal lattice.
+3. This lattice has a more open structure. Ice is **less dense** than liquid water.
+4. Ice floats on water. This is biologically critical for aquatic life in winter.
+
+<Callout type="tip">
+IMAT past papers test hydrogen bonding in two specific ways: (1) identifying which molecules can hydrogen bond — remember **only N, O, F** qualify, NOT Cl or S; and (2) explaining why water's boiling point is unexpectedly high compared to <InlineMath math="H_2S" />, <InlineMath math="H_2Se" />, and <InlineMath math="H_2Te" />. Water is the anomaly — its boiling point should be around -80°C based on the group 16 trend if not for hydrogen bonding.
+</Callout>
+
+<Callout type="example" title="Worked Example (IMAT 2022-style)">
+**Question:** Which of the following best explains why water has a much higher boiling point than hydrogen sulfide (<InlineMath math="H_2S" />)?
+
+A) Water molecules are larger and have stronger London dispersion forces.
+B) Water has a higher molar mass than <InlineMath math="H_2S" />.
+C) Water molecules form hydrogen bonds with each other; <InlineMath math="H_2S" /> molecules do not.
+D) The O–H bond is stronger than the S–H bond.
+E) Water is a polar molecule but <InlineMath math="H_2S" /> is non-polar.
+
+**Step 1 — Compare molar masses:**
+- <InlineMath math="H_2O" />: molar mass = 18 g/mol
+- <InlineMath math="H_2S" />: molar mass = 34 g/mol
+
+<InlineMath math="H_2S" /> is **heavier**. If London forces alone determined boiling point, <InlineMath math="H_2S" /> would boil higher. Eliminate A and B.
+
+**Step 2 — Assess polarity of <InlineMath math="H_2S" />:**
+<InlineMath math="H_2S" /> IS polar (bent shape, electronegativity difference between S and H). Eliminate E.
+
+**Step 3 — Identify the key difference:**
+- O has electronegativity 3.44. O is highly electronegative → forms hydrogen bonds.
+- S has electronegativity 2.58. S is NOT electronegative enough → does NOT form hydrogen bonds.
+- <InlineMath math="H_2O" /> molecules form extensive hydrogen bonds. <InlineMath math="H_2S" /> only has weaker London and dipole-dipole forces.
+
+**Step 4 — Eliminate D:**
+Bond strength (intramolecular) is irrelevant to boiling point, which depends on **intermolecular** forces.
+
+**Answer: C**
+
+**Key insight:** The boiling point anomaly of water is a recurring IMAT theme. The answer always involves hydrogen bonding, never London forces or bond strength.
+</Callout>
