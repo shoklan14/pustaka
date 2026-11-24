@@ -1,5 +1,5 @@
 import { runSync } from "@mdx-js/mdx";
-import type { ContentTreeElement } from "../../../contracts/src/tree";
+import type { ContentTreeElement } from "@pustaka/contracts/tree";
 import { createTreeRuntime, TreeCall } from "./runtime";
 import { serializeContentTree } from "./serialize";
 

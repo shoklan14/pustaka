@@ -1,14 +1,18 @@
 import { createHash } from "node:crypto";
 import { compile } from "@mdx-js/mdx";
-import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
 import {
   AKSARA_COMPILER_VERSION,
+  ALLOWED_COMPONENTS,
   type ArtifactPayload,
+  type ArtifactPayloadBody,
   ArtifactPayloadSchema,
   type ContentHeading,
   type ContentTreeElement,
+  canonicalizeArtifactPayloadBody,
   canonicalizeContentTree,
+  computeArtifactHash,
+  computeRendererManifestHash,
+  computeSourceHash,
   contentTreeComponentNames,
   type Locale,
   MAX_CANONICAL_PAYLOAD_BYTES,
@@ -17,20 +21,13 @@ import {
   MAX_RAW_MDX_BYTES,
   MDX_COMPILER_VERSION,
   type RendererDomain,
-} from "../../contracts/src/contracts";
+} from "@pustaka/contracts";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 import {
-  canonicalizeArtifactPayload,
-  computeArtifactHash,
-  computeSourceHash,
-} from "../../contracts/src/crypto";
-import {
-  ALLOWED_COMPONENTS,
-  computeRendererManifestHash,
   createPolicyPlugin,
-  extractAndStripMetadata,
   nodeToText,
   type PolicyExtractionResult,
-  validateNoForbiddenExports,
   walkAst,
 } from "./policy";
 import { evaluateContentTree } from "./tree/evaluate";
@@ -98,7 +95,7 @@ export function computeCompilerConfigHash(
   const configTuple = JSON.stringify({
     compilerVersion: AKSARA_COMPILER_VERSION,
     development: false,
-    format: "mdx",
+    format: "content-tree",
     mdxCompilerVersion: MDX_COMPILER_VERSION,
     outputFormat: "function-body",
     plainText: "line-per-block",
@@ -120,7 +117,6 @@ export interface CompileMdxOptions {
 }
 
 export interface CompiledContentResult {
-  compiledCode: string;
   contentTree: ContentTreeElement;
   plainText: string;
   sourceHash: string;
@@ -133,19 +129,11 @@ export interface CompiledContentResult {
 }
 
 /**
- * Compiles authored MDX under strict Aksara AST compiler policy and evaluates the
- * emitted function body once at publish time into a signed `content-tree` data
- * structure (ADR 0001 Decision 37 & ADR 0018).
+ * Compiles reviewed authored MDX under strict Aksara/Pustaka ADR 0001 policy
+ * and evaluates the emitted function body once in Node at publish time into a
+ * canonical `content-tree` payload (ADR 0001 Decision 37 & ADR 0018).
  *
- * Enforces:
- * 1. UTF-8 byte ceilings on rawMdx, contentTree, plainText, and canonicalPayload
- * 2. AST-based metadata extraction & stripping (safe, no arbitrary code execution)
- * 3. AST-based forbidden import rejection (only @repo/design-system permitted)
- * 4. Removal of import statements and disallowance of arbitrary exports
- * 5. Component whitelist validation against ALLOWED_COMPONENTS
- * 6. Publish-time evaluation into ContentTreeElement (`$node: "element"`)
- * 7. Markdown heading and line-per-block plainText extraction
- * 8. Deterministic SHA-256 content-addressed artifact hashing
+ * The resulting signed artifact payload contains NO executable JS (`compiledCode`).
  */
 export async function compileMdxContent(
   options: CompileMdxOptions
@@ -163,13 +151,10 @@ export async function compileMdxContent(
 
   const policyResult: PolicyExtractionResult = {
     metadata: {},
-    importedComponents: [],
+    hasMetadata: false,
     usedComponents: [],
     headings: [],
   };
-
-  // Pre-validate exports to catch syntax like `export const foo = ...` before compiler
-  validateNoForbiddenExports(content, filePath);
 
   let plainText = "";
   const policyPlugin = createPolicyPlugin(policyResult, filePath);
@@ -177,25 +162,16 @@ export async function compileMdxContent(
     plainText = text;
   });
 
-  // Compile to function body using @mdx-js/mdx with remark plugins
+  // Compile to ephemeral function-body in Node (never persisted or shipped to runtime)
   const compiled = await compile(content, {
     outputFormat: "function-body",
     remarkPlugins: [remarkGfm, remarkMath, policyPlugin, plainTextPlugin],
   });
-  const compiledCode = String(compiled);
+  const ephemeralFunctionBody = String(compiled);
 
-  // Fallback: If metadata was not declared via ESM, check for inline metadata
-  let metadata = policyResult.metadata;
-  if (Object.keys(metadata).length === 0) {
-    const extracted = extractAndStripMetadata(content, filePath);
-    if (Object.keys(extracted.metadata).length > 0) {
-      metadata = extracted.metadata;
-    }
-  }
-
-  // Evaluate the compiled function body once at publish time into a ContentTreeElement
+  // Evaluate once at publish time into canonical ContentTreeElement (`$node: "element"`)
   const contentTree = evaluateContentTree({
-    compiledCode,
+    compiledCode: ephemeralFunctionBody,
     componentNames: ALLOWED_COMPONENTS,
     contentKey,
     sourcePath: filePath,
@@ -211,14 +187,8 @@ export async function compileMdxContent(
   enforceByteLimit(contentKey, "plainText", plainText, MAX_PLAIN_TEXT_BYTES);
 
   const treeComponents = contentTreeComponentNames(contentTree);
-
-  // Merge unique required components in alphabetical order
   const requiredComponents = Array.from(
-    new Set([
-      ...policyResult.importedComponents,
-      ...policyResult.usedComponents,
-      ...treeComponents,
-    ])
+    new Set([...policyResult.usedComponents, ...treeComponents])
   ).sort();
 
   const sourceHash = computeSourceHash(content);
@@ -227,14 +197,9 @@ export async function compileMdxContent(
     ALLOWED_COMPONENTS
   );
 
-  // Compute deterministic SHA-256 hash of compiled artifact
-  const artifactHash = computeArtifactHash(compiledCode, contentTree);
-
-  // Assemble and validate ArtifactPayload against Zod contract
-  const payloadData: ArtifactPayload = {
+  const payloadBody: ArtifactPayloadBody = {
     contentKey,
     locale,
-    compiledCode,
     contentTree,
     format: "content-tree",
     plainText,
@@ -243,29 +208,34 @@ export async function compileMdxContent(
     compilerVersion: AKSARA_COMPILER_VERSION,
     mdxCompilerVersion: MDX_COMPILER_VERSION,
     compilerConfigHash,
-    artifactHash,
     rendererDomain,
     requiredComponents,
     compiledAt,
   };
 
-  const artifactPayload = ArtifactPayloadSchema.parse(payloadData);
+  const canonicalBody = canonicalizeArtifactPayloadBody(payloadBody);
   enforceByteLimit(
     contentKey,
     "canonicalPayload",
-    canonicalizeArtifactPayload(artifactPayload),
+    canonicalBody,
     MAX_CANONICAL_PAYLOAD_BYTES
   );
 
+  const artifactHash = computeArtifactHash(payloadBody);
+
+  const artifactPayload = ArtifactPayloadSchema.parse({
+    ...payloadBody,
+    artifactHash,
+  });
+
   return {
-    compiledCode,
     contentTree,
     plainText,
     sourceHash,
     compilerConfigHash,
     artifactHash,
     headings: policyResult.headings,
-    metadata,
+    metadata: policyResult.metadata,
     requiredComponents,
     artifactPayload,
   };

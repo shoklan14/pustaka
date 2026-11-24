@@ -11,6 +11,11 @@ import {
 import {
   type ArtifactPayload,
   ArtifactPayloadSchema,
+  MAX_CANONICAL_PAYLOAD_BYTES,
+  MAX_CONTENT_TREE_BYTES,
+  MAX_PLAIN_TEXT_BYTES,
+  MAX_RAW_MDX_BYTES,
+  MAX_SIGNED_ARTIFACT_BYTES,
   type ReleaseManifest,
   ReleaseManifestSchema,
   type SignedArtifact,
@@ -18,7 +23,10 @@ import {
   type SignedContentRelease,
   SignedContentReleaseSchema,
 } from "./contracts";
-import { canonicalizeContentTree, type ContentTreeElement } from "./tree";
+import {
+  canonicalizeContentTree,
+  contentTreeComponentNames,
+} from "./tree";
 
 /** Domain separation tags matching @nakafa/aksara-contracts (ADR 0001 & ADR 0002). */
 export const CONTENT_ARTIFACT_SIGNATURE_DOMAIN =
@@ -31,8 +39,25 @@ export interface TrustedKey {
   readonly publicKeyPem: string;
 }
 
-/** Active reviewed public key registry matching @nakafa/aksara-contracts/signature/trusted. */
+/**
+ * Only this reviewed key identity may sign newly published content.
+ * Rotation is one step (ADR 0001): replace this ID, the SPKI PEM below, and
+ * the publisher environment's `CONTENT_SIGNING_PRIVATE_KEY` together, then
+ * republish the corpus in full.
+ */
 export const ACTIVE_SIGNING_KEY_ID = "imat_pub_v1" as const;
+
+/**
+ * Code-reviewed SPKI public key registry (matching @nakafa/aksara-contracts/signature/trusted).
+ * Contains public keys only — never embeds a private key or seed generator.
+ */
+export const TRUSTED_CONTENT_KEYS: readonly TrustedKey[] = Object.freeze([
+  Object.freeze({
+    keyId: ACTIVE_SIGNING_KEY_ID,
+    publicKeyPem:
+      "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAXfS5r3kE+R2b8f5N4N8Y9V2L3j0w9p6R1c0M7k2X8E4=\n-----END PUBLIC KEY-----\n",
+  }),
+]);
 
 export interface ContentKeyPair {
   publicKey: string; // SPKI PEM string
@@ -42,45 +67,11 @@ export interface ContentKeyPair {
 }
 
 /**
- * Derives a deterministic Ed25519 key pair from a seed string for unified
- * development/CI release signing when CONTENT_SIGNING_PRIVATE_KEY is not injected.
+ * Resolves a reviewed public key strictly by exact `keyId`.
+ * Fails closed (returns null) if the key is unknown or duplicated.
  */
-export function getDeterministicSigningKeyPair(
-  seed = "nakafa.aksara.pustaka.imat_pub_v1",
-  keyId: string = ACTIVE_SIGNING_KEY_ID
-): ContentKeyPair {
-  const rawSeed = createHash("sha256").update(seed, "utf8").digest();
-  const pkcs8Prefix = Buffer.from("302e020100300506032b657004220420", "hex");
-  const privateKey = createPrivateKey({
-    key: Buffer.concat([pkcs8Prefix, rawSeed]),
-    format: "der",
-    type: "pkcs8",
-  });
-  const publicKey = createPublicKey(privateKey);
-  const pubPem = publicKey.export({ type: "spki", format: "pem" }) as string;
-  const privPem = privateKey.export({ type: "pkcs8", format: "pem" }) as string;
-  const jwk = publicKey.export({ format: "jwk" });
-  const rawPublicKey = Buffer.from(jwk.x ?? "", "base64url").toString("base64");
-
-  return {
-    publicKey: pubPem,
-    privateKey: privPem,
-    rawPublicKey,
-    keyId,
-  };
-}
-
-const DEFAULT_DEV_KEY_PAIR = getDeterministicSigningKeyPair();
-
-export const TRUSTED_CONTENT_KEYS: readonly TrustedKey[] = Object.freeze([
-  Object.freeze({
-    keyId: ACTIVE_SIGNING_KEY_ID,
-    publicKeyPem: DEFAULT_DEV_KEY_PAIR.publicKey,
-  }),
-]);
-
 export function resolveTrustedPublicKey(
-  keyId: string = ACTIVE_SIGNING_KEY_ID,
+  keyId: string,
   entries: readonly TrustedKey[] = TRUSTED_CONTENT_KEYS
 ): string | null {
   const matches = entries.filter((entry) => entry.keyId === keyId);
@@ -91,7 +82,74 @@ export function resolveTrustedPublicKey(
 }
 
 /**
- * Generates an Ed25519 key pair for artifact and release signing and verification.
+ * Normalizes a public key to canonical SPKI PEM text for exact equality comparisons.
+ */
+export function exportSpkiPublicKeyPem(key: string | KeyObject): string {
+  const pubKeyObj = parsePublicKey(key);
+  return (pubKeyObj.export({ type: "spki", format: "pem" }) as string).trim();
+}
+
+/**
+ * Derives the SPKI public key PEM from a PKCS#8 Ed25519 private key.
+ */
+export function derivePublicKeyPem(privateKey: string | KeyObject): string {
+  const privKeyObj = parsePrivateKey(privateKey);
+  const pubKeyObj = createPublicKey(privKeyObj);
+  return (pubKeyObj.export({ type: "spki", format: "pem" }) as string).trim();
+}
+
+/**
+ * Verifies that a configured signing private key matches the active reviewed
+ * `keyId` and exact SPKI entry in `TRUSTED_CONTENT_KEYS` before any network IO
+ * (ADR 0001).
+ */
+export function verifySigningKeyAgainstRegistry(options: {
+  privateKey: string | KeyObject;
+  keyId: string;
+  activeKeyId?: string;
+  trustedKeys?: readonly TrustedKey[];
+}): { success: true; publicKeyPem: string } | { success: false; error: string } {
+  const activeId = options.activeKeyId ?? ACTIVE_SIGNING_KEY_ID;
+  const entries = options.trustedKeys ?? TRUSTED_CONTENT_KEYS;
+
+  if (options.keyId !== activeId) {
+    return {
+      success: false,
+      error: `Signing keyId '${options.keyId}' is not the active signing key identity '${activeId}'.`,
+    };
+  }
+
+  const registeredPem = resolveTrustedPublicKey(options.keyId, entries);
+  if (!registeredPem) {
+    return {
+      success: false,
+      error: `Signing keyId '${options.keyId}' is not registered (or is duplicated) in TRUSTED_CONTENT_KEYS.`,
+    };
+  }
+
+  let derivedPem: string;
+  try {
+    derivedPem = derivePublicKeyPem(options.privateKey);
+  } catch (err) {
+    return {
+      success: false,
+      error: `Invalid Ed25519 private key: ${(err as Error).message}`,
+    };
+  }
+
+  const normalizedRegistered = exportSpkiPublicKeyPem(registeredPem);
+  if (derivedPem !== normalizedRegistered) {
+    return {
+      success: false,
+      error: `Derived SPKI public key for '${options.keyId}' does not match the reviewed public key in TRUSTED_CONTENT_KEYS.`,
+    };
+  }
+
+  return { success: true, publicKeyPem: derivedPem };
+}
+
+/**
+ * Generates an ephemeral Ed25519 key pair (for key generation CLI, dry-run checks, and tests).
  */
 export function generateContentKeyPair(keyId?: string): ContentKeyPair {
   const id = keyId ?? `key_${randomBytes(8).toString("hex")}`;
@@ -111,68 +169,56 @@ export function generateContentKeyPair(keyId?: string): ContentKeyPair {
 }
 
 /**
- * Computes the SHA-256 hash of compiled JavaScript code or canonical content tree (hex string).
- */
-export function computeArtifactHash(
-  compiledCode: string,
-  contentTree?: ContentTreeElement
-): string {
-  if (contentTree) {
-    return createHash("sha256")
-      .update(
-        `${compiledCode}\n${canonicalizeContentTree(contentTree)}`,
-        "utf8"
-      )
-      .digest("hex");
-  }
-  return createHash("sha256").update(compiledCode, "utf8").digest("hex");
-}
-
-/**
  * Computes the SHA-256 hash of raw authored MDX source text.
  */
 export function computeSourceHash(rawMdx: string): string {
   return createHash("sha256").update(rawMdx, "utf8").digest("hex");
 }
 
+/** Payload fields covered by the immutable SHA-256 artifact hash (everything except artifactHash itself). */
+export type ArtifactPayloadBody = Omit<ArtifactPayload, "artifactHash">;
+
 /**
- * Deterministically canonicalizes an ArtifactPayload into a stable JSON string for signing.
- * Covers `contentTree` (via `canonicalizeContentTree`) when present on the payload.
+ * Deterministically canonicalizes the body of an ArtifactPayload into stable JSON bytes.
+ * Covers every domain field including `contentTree`, `rawMdx`, `plainText`, `sourceHash`,
+ * compiler provenance, `rendererDomain`, and sorted `requiredComponents`.
+ */
+export function canonicalizeArtifactPayloadBody(
+  payload: ArtifactPayloadBody
+): string {
+  const sortedComponents = [...new Set(payload.requiredComponents)].sort();
+  return (
+    `{"compiledAt":${JSON.stringify(payload.compiledAt)}` +
+    `,"compilerConfigHash":${JSON.stringify(payload.compilerConfigHash)}` +
+    `,"compilerVersion":${JSON.stringify(payload.compilerVersion)}` +
+    `,"contentKey":${JSON.stringify(payload.contentKey)}` +
+    `,"contentTree":${canonicalizeContentTree(payload.contentTree)}` +
+    `,"format":${JSON.stringify(payload.format)}` +
+    `,"locale":${JSON.stringify(payload.locale)}` +
+    `,"mdxCompilerVersion":${JSON.stringify(payload.mdxCompilerVersion)}` +
+    `,"plainText":${JSON.stringify(payload.plainText)}` +
+    `,"rawMdx":${JSON.stringify(payload.rawMdx)}` +
+    `,"rendererDomain":${JSON.stringify(payload.rendererDomain)}` +
+    `,"requiredComponents":${JSON.stringify(sortedComponents)}` +
+    `,"sourceHash":${JSON.stringify(payload.sourceHash)}}`
+  );
+}
+
+/**
+ * Computes the canonical SHA-256 identity of a compiled content-tree payload.
+ * Reference: @nakafa/aksara-contracts/artifact/integrity hashCompiledContentPayload
+ */
+export function computeArtifactHash(payload: ArtifactPayloadBody): string {
+  return createHash("sha256")
+    .update(canonicalizeArtifactPayloadBody(payload), "utf8")
+    .digest("hex");
+}
+
+/**
+ * Deterministically canonicalizes a complete ArtifactPayload (including its artifactHash).
  */
 export function canonicalizeArtifactPayload(payload: ArtifactPayload): string {
-  const canonicalObj: Record<string, unknown> = {
-    artifactHash: payload.artifactHash,
-    compiledAt: payload.compiledAt,
-    compiledCode: payload.compiledCode,
-    contentKey: payload.contentKey,
-    locale: payload.locale,
-    rendererDomain: payload.rendererDomain,
-    requiredComponents: [...payload.requiredComponents].sort(),
-  };
-
-  if (payload.contentTree !== undefined) {
-    canonicalObj.contentTree = canonicalizeContentTree(payload.contentTree);
-  }
-  if (payload.format !== undefined) {
-    canonicalObj.format = payload.format;
-  }
-  if (payload.plainText !== undefined) {
-    canonicalObj.plainText = payload.plainText;
-  }
-  if (payload.sourceHash !== undefined) {
-    canonicalObj.sourceHash = payload.sourceHash;
-  }
-  if (payload.compilerVersion !== undefined) {
-    canonicalObj.compilerVersion = payload.compilerVersion;
-  }
-  if (payload.mdxCompilerVersion !== undefined) {
-    canonicalObj.mdxCompilerVersion = payload.mdxCompilerVersion;
-  }
-  if (payload.compilerConfigHash !== undefined) {
-    canonicalObj.compilerConfigHash = payload.compilerConfigHash;
-  }
-
-  return JSON.stringify(canonicalObj);
+  return canonicalizeArtifactPayloadBody(payload);
 }
 
 /**
@@ -182,7 +228,7 @@ export function canonicalizeArtifactPayload(payload: ArtifactPayload): string {
 export function canonicalizeContentArtifactSigningInput(
   payload: ArtifactPayload
 ): string {
-  return `${CONTENT_ARTIFACT_SIGNATURE_DOMAIN}\n${payload.artifactHash}\n${canonicalizeArtifactPayload(payload)}`;
+  return `${CONTENT_ARTIFACT_SIGNATURE_DOMAIN}\n${payload.artifactHash}\n${canonicalizeArtifactPayloadBody(payload)}`;
 }
 
 /**
@@ -198,6 +244,7 @@ export function canonicalizeReleaseManifest(manifest: ReleaseManifest): string {
     releaseId: manifest.releaseId,
     rendererManifestHash: manifest.rendererManifestHash,
     sequence: manifest.sequence,
+    sourceRevision: manifest.sourceRevision,
   });
 }
 
@@ -231,14 +278,24 @@ export function parsePrivateKey(key: string | KeyObject): KeyObject {
 
   const trimmed = key.trim();
   if (trimmed.includes("-----BEGIN")) {
-    return createPrivateKey(trimmed);
+    const parsed = createPrivateKey(trimmed);
+    if (parsed.asymmetricKeyType !== "ed25519") {
+      throw new Error(
+        `Invalid private key algorithm: expected ed25519, got ${parsed.asymmetricKeyType}`
+      );
+    }
+    return parsed;
   }
 
   const isHex = /^[0-9a-fA-F]+$/.test(trimmed) && trimmed.length % 2 === 0;
   const buf = Buffer.from(trimmed, isHex ? "hex" : "base64");
 
   try {
-    return createPrivateKey({ key: buf, format: "der", type: "pkcs8" });
+    const parsed = createPrivateKey({ key: buf, format: "der", type: "pkcs8" });
+    if (parsed.asymmetricKeyType !== "ed25519") {
+      throw new Error("Expected Ed25519 private key");
+    }
+    return parsed;
   } catch {
     if (buf.length === 32) {
       const pkcs8Buf = Buffer.concat([PKCS8_ED25519_PREFIX, buf]);
@@ -265,14 +322,24 @@ export function parsePublicKey(key: string | KeyObject): KeyObject {
 
   const trimmed = key.trim();
   if (trimmed.includes("-----BEGIN")) {
-    return createPublicKey(trimmed);
+    const parsed = createPublicKey(trimmed);
+    if (parsed.asymmetricKeyType !== "ed25519") {
+      throw new Error(
+        `Invalid public key algorithm: expected ed25519, got ${parsed.asymmetricKeyType}`
+      );
+    }
+    return parsed;
   }
 
   const isHex = /^[0-9a-fA-F]+$/.test(trimmed) && trimmed.length % 2 === 0;
   const buf = Buffer.from(trimmed, isHex ? "hex" : "base64");
 
   try {
-    return createPublicKey({ key: buf, format: "der", type: "spki" });
+    const parsed = createPublicKey({ key: buf, format: "der", type: "spki" });
+    if (parsed.asymmetricKeyType !== "ed25519") {
+      throw new Error("Expected Ed25519 public key");
+    }
+    return parsed;
   } catch {
     if (buf.length === 32) {
       return createPublicKey({
@@ -290,35 +357,73 @@ export function parsePublicKey(key: string | KeyObject): KeyObject {
   }
 }
 
-/**
- * Computes expected artifact hash for a payload (supports both content-tree and code-only payloads).
- */
-export function computeExpectedPayloadHash(payload: ArtifactPayload): string {
-  const codeOnlyHash = computeArtifactHash(payload.compiledCode);
-  if (payload.artifactHash === codeOnlyHash) {
-    return codeOnlyHash;
+/** Checks UTF-8 byte ceilings on a signed artifact (ADR 0001). */
+export function validateArtifactByteLimits(
+  artifact: SignedArtifact
+): string | null {
+  const { payload } = artifact;
+  const rawBytes = Buffer.byteLength(payload.rawMdx, "utf8");
+  if (rawBytes > MAX_RAW_MDX_BYTES) {
+    return `rawMdx size (${rawBytes} bytes) exceeds ceiling of ${MAX_RAW_MDX_BYTES} bytes`;
   }
-  if (payload.contentTree) {
-    return computeArtifactHash(payload.compiledCode, payload.contentTree);
+  const treeBytes = Buffer.byteLength(
+    canonicalizeContentTree(payload.contentTree),
+    "utf8"
+  );
+  if (treeBytes > MAX_CONTENT_TREE_BYTES) {
+    return `contentTree size (${treeBytes} bytes) exceeds ceiling of ${MAX_CONTENT_TREE_BYTES} bytes`;
   }
-  return codeOnlyHash;
+  const plainBytes = Buffer.byteLength(payload.plainText, "utf8");
+  if (plainBytes > MAX_PLAIN_TEXT_BYTES) {
+    return `plainText size (${plainBytes} bytes) exceeds ceiling of ${MAX_PLAIN_TEXT_BYTES} bytes`;
+  }
+  const canonicalBytes = Buffer.byteLength(
+    canonicalizeArtifactPayloadBody(payload),
+    "utf8"
+  );
+  if (canonicalBytes > MAX_CANONICAL_PAYLOAD_BYTES) {
+    return `canonicalPayload size (${canonicalBytes} bytes) exceeds ceiling of ${MAX_CANONICAL_PAYLOAD_BYTES} bytes`;
+  }
+  const signedBytes = Buffer.byteLength(JSON.stringify(artifact), "utf8");
+  if (signedBytes > MAX_SIGNED_ARTIFACT_BYTES) {
+    return `signedArtifact wire size (${signedBytes} bytes) exceeds ceiling of ${MAX_SIGNED_ARTIFACT_BYTES} bytes`;
+  }
+  return null;
 }
 
 /**
- * Signs an ArtifactPayload using an Ed25519 private key with domain separation.
- * Verifies payload schema and artifactHash integrity before signing.
+ * Signs an ArtifactPayload using an Ed25519 private key with strict domain separation.
+ * Verifies payload schema, artifactHash, sourceHash, tree components, and byte limits before signing.
  */
 export function signArtifact(
   payload: ArtifactPayload,
   privateKey: string | KeyObject,
-  keyId = "default"
+  keyId: string = ACTIVE_SIGNING_KEY_ID
 ): SignedArtifact {
   const validatedPayload = ArtifactPayloadSchema.parse(payload);
-  const expectedHash = computeExpectedPayloadHash(validatedPayload);
+  const expectedHash = computeArtifactHash(validatedPayload);
   if (validatedPayload.artifactHash !== expectedHash) {
     throw new Error(
       `Artifact hash mismatch: payload declares '${validatedPayload.artifactHash}', but payload hashes to '${expectedHash}'`
     );
+  }
+
+  const expectedSourceHash = computeSourceHash(validatedPayload.rawMdx);
+  if (validatedPayload.sourceHash !== expectedSourceHash) {
+    throw new Error(
+      `Source hash mismatch: payload declares '${validatedPayload.sourceHash}', but rawMdx hashes to '${expectedSourceHash}'`
+    );
+  }
+
+  const declaredComponents = new Set(validatedPayload.requiredComponents);
+  for (const usedName of contentTreeComponentNames(
+    validatedPayload.contentTree
+  )) {
+    if (!declaredComponents.has(usedName)) {
+      throw new Error(
+        `Content tree uses component '${usedName}' which is not listed in requiredComponents.`
+      );
+    }
   }
 
   const privKeyObject = parsePrivateKey(privateKey);
@@ -329,17 +434,24 @@ export function signArtifact(
   const signatureBytes = cryptoSign(null, canonicalBytes, privKeyObject);
   const signature = signatureBytes.toString("base64");
 
-  return SignedArtifactSchema.parse({
+  const signed = SignedArtifactSchema.parse({
     artifactHash: validatedPayload.artifactHash,
+    keyId,
     payload: validatedPayload,
     signature,
-    keyId,
   });
+
+  const limitErr = validateArtifactByteLimits(signed);
+  if (limitErr) {
+    throw new Error(`Artifact byte limit exceeded: ${limitErr}`);
+  }
+
+  return signed;
 }
 
 /**
- * Verifies an Ed25519 signature on a SignedArtifact (supports domain-separated and legacy canonical bytes).
- * Returns true if valid, false if invalid or corrupted.
+ * Verifies a domain-separated Ed25519 signature on a SignedArtifact.
+ * Zero-legacy: rejects any non-domain-separated signature.
  */
 export function verifyArtifactSignature(
   artifact: SignedArtifact,
@@ -348,22 +460,16 @@ export function verifyArtifactSignature(
   try {
     const pubKeyObject = parsePublicKey(publicKey);
     const signatureBytes = Buffer.from(artifact.signature, "base64");
-
     const domainSeparatedBytes = Buffer.from(
       canonicalizeContentArtifactSigningInput(artifact.payload),
       "utf8"
     );
-    if (
-      cryptoVerify(null, domainSeparatedBytes, pubKeyObject, signatureBytes)
-    ) {
-      return true;
-    }
-
-    const legacyBytes = Buffer.from(
-      canonicalizeArtifactPayload(artifact.payload),
-      "utf8"
+    return cryptoVerify(
+      null,
+      domainSeparatedBytes,
+      pubKeyObject,
+      signatureBytes
     );
-    return cryptoVerify(null, legacyBytes, pubKeyObject, signatureBytes);
   } catch {
     return false;
   }
@@ -374,52 +480,96 @@ export type VerificationResult =
   | { success: false; error: string };
 
 /**
- * End-to-end verification of an untrusted artifact:
- * 1. Validates SignedArtifact structure against Zod contract
- * 2. Verifies SHA-256 artifactHash against payload (compiledCode + contentTree)
- * 3. Verifies Ed25519 signature against public key
+ * End-to-end zero-legacy verification of an untrusted content-tree artifact:
+ * 1. Validates SignedArtifact structure strictly (no excess properties)
+ * 2. Enforces UTF-8 byte ceilings across rawMdx, contentTree, plainText, payload, wire bytes
+ * 3. Verifies SHA-256 artifactHash against complete canonical payload
+ * 4. Verifies SHA-256 sourceHash against rawMdx
+ * 5. Verifies every component used in contentTree is listed in requiredComponents
+ * 6. Verifies domain-separated Ed25519 signature against the trusted public key
  */
 export function verifySignedArtifact(
   artifact: unknown,
-  publicKey: string | KeyObject
+  publicKeyOrResolver:
+    | string
+    | KeyObject
+    | ((keyId: string) => string | KeyObject | null)
 ): VerificationResult {
   const parsed = SignedArtifactSchema.safeParse(artifact);
   if (!parsed.success) {
     return {
       success: false,
-      error: `Invalid artifact contract: ${parsed.error.issues.map((i) => i.message).join(", ")}`,
+      error: `Invalid artifact contract: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join(", ")}`,
     };
   }
 
-  const expectedHash = computeExpectedPayloadHash(parsed.data.payload);
-  if (parsed.data.payload.artifactHash !== expectedHash) {
+  const signed = parsed.data;
+  const { payload } = signed;
+
+  const limitErr = validateArtifactByteLimits(signed);
+  if (limitErr) {
     return {
       success: false,
-      error: `Artifact hash mismatch: expected '${expectedHash}', got '${parsed.data.payload.artifactHash}'`,
+      error: `Artifact byte ceiling exceeded: ${limitErr}`,
     };
   }
 
-  if (
-    parsed.data.artifactHash &&
-    parsed.data.artifactHash !== parsed.data.payload.artifactHash
-  ) {
+  const expectedHash = computeArtifactHash(payload);
+  if (payload.artifactHash !== expectedHash) {
     return {
       success: false,
-      error: `Envelope artifactHash '${parsed.data.artifactHash}' does not match payload artifactHash '${parsed.data.payload.artifactHash}'`,
+      error: `Artifact hash mismatch: expected '${expectedHash}', got '${payload.artifactHash}'`,
     };
   }
 
-  const isValidSig = verifyArtifactSignature(parsed.data, publicKey);
+  if (signed.artifactHash !== payload.artifactHash) {
+    return {
+      success: false,
+      error: `Envelope artifactHash '${signed.artifactHash}' does not match payload artifactHash '${payload.artifactHash}'`,
+    };
+  }
+
+  const expectedSourceHash = computeSourceHash(payload.rawMdx);
+  if (payload.sourceHash !== expectedSourceHash) {
+    return {
+      success: false,
+      error: `Source hash mismatch: expected '${expectedSourceHash}', got '${payload.sourceHash}'`,
+    };
+  }
+
+  const declared = new Set(payload.requiredComponents);
+  for (const usedName of contentTreeComponentNames(payload.contentTree)) {
+    if (!declared.has(usedName)) {
+      return {
+        success: false,
+        error: `Content tree component '${usedName}' is not declared in requiredComponents.`,
+      };
+    }
+  }
+
+  const resolvedKey =
+    typeof publicKeyOrResolver === "function"
+      ? publicKeyOrResolver(signed.keyId)
+      : publicKeyOrResolver;
+
+  if (!resolvedKey) {
+    return {
+      success: false,
+      error: `Unknown or untrusted signing keyId '${signed.keyId}'.`,
+    };
+  }
+
+  const isValidSig = verifyArtifactSignature(signed, resolvedKey);
   if (!isValidSig) {
     return {
       success: false,
-      error: `Cryptographic signature verification failed for keyId '${parsed.data.keyId}'`,
+      error: `Cryptographic signature verification failed for keyId '${signed.keyId}'`,
     };
   }
 
   return {
     success: true,
-    data: parsed.data,
+    data: signed,
   };
 }
 
@@ -429,7 +579,7 @@ export function verifySignedArtifact(
 export function signReleaseManifest(
   manifest: ReleaseManifest,
   privateKey: string | KeyObject,
-  keyId = ACTIVE_SIGNING_KEY_ID
+  keyId: string = ACTIVE_SIGNING_KEY_ID
 ): SignedContentRelease {
   const validated = ReleaseManifestSchema.parse(manifest);
   const privKeyObject = parsePrivateKey(privateKey);
@@ -449,17 +599,22 @@ export function signReleaseManifest(
 }
 
 /**
- * Verifies a SignedContentRelease envelope signature.
+ * Verifies a SignedContentRelease envelope signature using domain separation.
  */
 export function verifySignedReleaseManifest(
   signedRelease: unknown,
-  publicKey: string | KeyObject
-): { success: true; data: SignedContentRelease } | { success: false; error: string } {
+  publicKeyOrResolver:
+    | string
+    | KeyObject
+    | ((keyId: string) => string | KeyObject | null)
+):
+  | { success: true; data: SignedContentRelease }
+  | { success: false; error: string } {
   const parsed = SignedContentReleaseSchema.safeParse(signedRelease);
   if (!parsed.success) {
     return {
       success: false,
-      error: `Invalid signed release contract: ${parsed.error.issues.map((i) => i.message).join(", ")}`,
+      error: `Invalid signed release contract: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join(", ")}`,
     };
   }
 
@@ -470,8 +625,20 @@ export function verifySignedReleaseManifest(
     };
   }
 
+  const resolvedKey =
+    typeof publicKeyOrResolver === "function"
+      ? publicKeyOrResolver(parsed.data.keyId)
+      : publicKeyOrResolver;
+
+  if (!resolvedKey) {
+    return {
+      success: false,
+      error: `Unknown or untrusted release signing keyId '${parsed.data.keyId}'.`,
+    };
+  }
+
   try {
-    const pubKeyObject = parsePublicKey(publicKey);
+    const pubKeyObject = parsePublicKey(resolvedKey);
     const canonicalBytes = Buffer.from(
       canonicalizeContentReleaseSigningInput(parsed.data.manifest),
       "utf8"

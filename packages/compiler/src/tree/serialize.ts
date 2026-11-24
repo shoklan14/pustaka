@@ -5,12 +5,8 @@ import {
   ELEMENT_KEY,
   FRAGMENT_NAME,
   isContentTreeIntrinsicTag,
-} from "../../../contracts/src/tree";
-import {
-  componentNameOf,
-  TREE_FRAGMENT,
-  TreeCall,
-} from "./runtime";
+} from "@pustaka/contracts/tree";
+import { componentNameOf, TREE_FRAGMENT, TreeCall } from "./runtime";
 
 export type ContentTreePolicyReason =
   | "non-finite-number"

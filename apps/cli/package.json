@@ -1,0 +1,13 @@
+{
+  "name": "@pustaka/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "pustaka": "./src/main.ts"
+  },
+  "dependencies": {
+    "@pustaka/contracts": "workspace:*",
+    "@pustaka/publisher": "workspace:*"
+  }
+}

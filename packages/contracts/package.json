@@ -1,0 +1,30 @@
+{
+  "name": "@pustaka/contracts",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Signed content-tree, renderer manifest, and release wire contracts shared between Pustaka and SME Clone.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./contracts": "./src/contracts.ts",
+    "./corpus": "./src/corpus.ts",
+    "./crypto": "./src/crypto.ts",
+    "./renderer": "./src/renderer.ts",
+    "./tree": "./src/tree.ts"
+  },
+  "files": [
+    "src/contracts.ts",
+    "src/corpus.ts",
+    "src/crypto.ts",
+    "src/index.ts",
+    "src/renderer.ts",
+    "src/tree.ts",
+    "package.json"
+  ],
+  "dependencies": {
+    "effect": "^3.19.14",
+    "zod": "^4.3.5"
+  }
+}

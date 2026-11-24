@@ -1,11 +1,15 @@
 #!/usr/bin/env bun
 import {
-  executeAksaraAbort,
-  executeAksaraAccept,
-  executeAksaraPublish,
-  executeAksaraRecover,
-  executeAksaraStatus,
-} from "../../../packages/publisher/src";
+  executePustakaAbort,
+  executePustakaAccept,
+  executePustakaCleanup,
+  executePustakaDev,
+  executePustakaKeygen,
+  executePustakaParity,
+  executePustakaPublish,
+  executePustakaRecover,
+  executePustakaStatus,
+} from "@pustaka/publisher";
 
 function parseArgs(argv: readonly string[]) {
   const first = argv[0];
@@ -23,6 +27,7 @@ function parseArgs(argv: readonly string[]) {
       "check",
       "cleanup",
       "parity",
+      "keygen",
       "dev",
     ].includes(first);
 
@@ -53,21 +58,27 @@ function parseArgs(argv: readonly string[]) {
       ? rest[recoveryIdx + 1]
       : undefined;
 
+  const keyIdx = rest.indexOf("--key-id");
+  const keyId =
+    keyIdx !== -1 && rest[keyIdx + 1] ? rest[keyIdx + 1] : undefined;
+
   const targetIdx = rest.indexOf("--target");
-  const targetReleaseId =
-    targetIdx !== -1 && rest[targetIdx + 1]
-      ? rest[targetIdx + 1]
-      : releaseId;
+  const targetArg =
+    targetIdx !== -1 && rest[targetIdx + 1] ? rest[targetIdx + 1] : undefined;
 
   return {
     command,
     dryRun: command === "check" || rest.includes("--dry-run"),
     verifyOnly: rest.includes("--verify-only"),
-    prod: rest.includes("--prod") || targetReleaseId === "production",
+    prod: rest.includes("--prod") || targetArg === "production",
     batchSize,
     releaseId,
     recoveryId,
-    targetReleaseId,
+    keyId,
+    targetReleaseId:
+      targetArg === "production" || targetArg === "development"
+        ? releaseId
+        : (targetArg ?? releaseId),
   };
 }
 
@@ -76,40 +87,47 @@ async function main() {
 
   switch (parsed.command) {
     case "status":
+      await executePustakaStatus(parsed.prod);
+      break;
     case "parity":
-      await executeAksaraStatus(parsed.prod);
+      await executePustakaParity();
       break;
     case "recover":
     case "rollback":
-      await executeAksaraRecover({
+      await executePustakaRecover({
         prod: parsed.prod,
-        targetReleaseId:
-          parsed.targetReleaseId === "production" ||
-          parsed.targetReleaseId === "development"
-            ? undefined
-            : parsed.targetReleaseId,
+        targetReleaseId: parsed.targetReleaseId,
       });
       break;
     case "accept":
-      await executeAksaraAccept({
+      await executePustakaAccept({
         prod: parsed.prod,
         releaseId: parsed.releaseId,
         recoveryId: parsed.recoveryId,
       });
       break;
     case "abort":
-    case "cleanup":
-      await executeAksaraAbort({
+      await executePustakaAbort({
         prod: parsed.prod,
         releaseId: parsed.releaseId,
       });
       break;
+    case "cleanup":
+      await executePustakaCleanup({
+        prod: parsed.prod,
+      });
+      break;
+    case "keygen":
+      executePustakaKeygen(parsed.keyId);
+      break;
+    case "dev":
+      await executePustakaDev();
+      break;
     case "check":
     case "release":
     case "publish":
-    case "dev":
     default:
-      await executeAksaraPublish({
+      await executePustakaPublish({
         dryRun: parsed.dryRun,
         verifyOnly: parsed.verifyOnly,
         prod: parsed.prod,
@@ -122,6 +140,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("\n❌ Aksara CLI error:", err);
+  console.error("\n[error] Pustaka CLI error:", (err as Error).message || err);
   process.exit(1);
 });

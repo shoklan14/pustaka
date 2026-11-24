@@ -1,39 +1,36 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
-import { compileMdxContent } from "../../compiler/src";
+import { compileMdxContent } from "@pustaka/compiler";
 import {
+  ACTIVE_SIGNING_KEY_ID,
   type CatalogItem,
   type SignedArtifact,
   signArtifact,
-} from "../../contracts/src";
+} from "@pustaka/contracts";
+import ts from "typescript";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-/** Canonical corpus root inside Aksara (`aksara/packages/corpus`). */
-export const AKSARA_CORPUS_DIR = path.resolve(__dirname, "..");
+/** Canonical corpus root inside Pustaka (`pustaka/packages/corpus`). */
+export const PUSTAKA_CORPUS_DIR = path.resolve(__dirname, "..");
 
-/** Resolves the qualifications directory (prefers Aksara corpus, falls back if not yet moved). */
+/** Resolves the qualifications directory strictly inside Pustaka (never reads consumer repos). */
 export function resolveQualificationsDir(customDir?: string): string {
   if (customDir && fs.existsSync(customDir)) {
     return customDir;
   }
-  const aksaraQualDir = path.join(AKSARA_CORPUS_DIR, "qualifications");
-  if (fs.existsSync(aksaraQualDir)) {
-    return aksaraQualDir;
-  }
-  const legacyQualDir = path.resolve(
-    AKSARA_CORPUS_DIR,
-    "../../../smeclone/packages/contents/qualifications"
-  );
-  return legacyQualDir;
+  return path.join(PUSTAKA_CORPUS_DIR, "qualifications");
 }
 
 export function resolveImatCorpusDir(customDir?: string): string {
   const qualDir = resolveQualificationsDir(customDir);
-  if (qualDir.endsWith("imat") || qualDir.endsWith("imat/") || qualDir.endsWith("imat\\")) {
+  if (
+    qualDir.endsWith("imat") ||
+    qualDir.endsWith("imat/") ||
+    qualDir.endsWith("imat\\")
+  ) {
     return qualDir;
   }
   return path.join(qualDir, "imat");
@@ -78,8 +75,8 @@ export function extractTsLiteralValue(
       const resolved =
         exprText in constants
           ? constants[exprText]
-          : extractTsLiteralValue(span.expression, constants) ??
-            `\${${exprText}}`;
+          : (extractTsLiteralValue(span.expression, constants) ??
+            `\${${exprText}}`);
       text += String(resolved) + span.literal.text;
     }
     return text;
@@ -219,6 +216,36 @@ export function slugToTitle(slug: string): string {
     .join(" ");
 }
 
+const SUBJECT_ORDER = [
+  "biology",
+  "chemistry",
+  "physics",
+  "mathematics",
+  "general-knowledge-and-logical-reasoning",
+];
+
+/** Discovers all subject folders dynamically under the IMAT corpus root. */
+export function discoverCorpusSubjects(imatDir: string): string[] {
+  if (!fs.existsSync(imatDir)) return [];
+  const entries = fs.readdirSync(imatDir, { withFileTypes: true });
+  return entries
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        !entry.name.startsWith("_") &&
+        !entry.name.startsWith(".")
+    )
+    .map((entry) => entry.name)
+    .sort((a, b) => {
+      const ia = SUBJECT_ORDER.indexOf(a);
+      const ib = SUBJECT_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+}
+
 export interface CompiledCorpusBundle {
   stagedArtifacts: Array<{
     artifactHash: string;
@@ -235,10 +262,10 @@ export interface CompiledCorpusBundle {
 }
 
 /**
- * Compiles and signs the entire authored Aksara corpus into `content-tree` artifacts
+ * Compiles and signs the entire authored Pustaka corpus into `content-tree` artifacts
  * and denormalized catalog projections (including notes topic hierarchy and try-out sets).
  */
-export async function compileAksaraCorpus(options: {
+export async function compilePustakaCorpus(options: {
   imatDir?: string;
   privateKey: string;
   keyId?: string;
@@ -246,11 +273,13 @@ export async function compileAksaraCorpus(options: {
 }): Promise<CompiledCorpusBundle> {
   const imatDir = resolveImatCorpusDir(options.imatDir);
   const qualificationsRoot = path.dirname(imatDir);
-  const keyId = options.keyId ?? "imat_pub_v1";
+  const keyId = options.keyId ?? ACTIVE_SIGNING_KEY_ID;
   const log = options.silent ? () => {} : console.log;
 
-  log("\n🔍 Scanning authored Aksara content corpus...");
-  const allFiles = walkDirSync(imatDir).map((f) => f.replace(/\\/g, "/"));
+  log("\nScanning authored Pustaka content corpus...");
+  const allFiles = walkDirSync(imatDir)
+    .map((f) => f.replace(/\\/g, "/"))
+    .sort();
   log(`Total files discovered: ${allFiles.length}`);
 
   const noteFiles = allFiles.filter(
@@ -288,20 +317,20 @@ export async function compileAksaraCorpus(options: {
     }
   }
 
-  // Pre-read notes material ordering from _data/en-material.ts per subject
   const noteOrderByPublicPath = new Map<string, number>();
   const noteTitleByPublicPath = new Map<string, string>();
   const topicTitleByPublicPath = new Map<string, string>();
 
-  const subjects = ["biology", "chemistry"];
-  for (const subject of subjects) {
+  const subjects = discoverCorpusSubjects(imatDir);
+
+  for (let subjectIndex = 0; subjectIndex < subjects.length; subjectIndex++) {
+    const subject = subjects[subjectIndex]!;
     const notesDir = path.join(imatDir, subject, "standard", "notes");
     if (!fs.existsSync(notesDir)) continue;
     const basePath = `/imat/notes/${subject}/standard`;
     const materialDataPath = path.join(notesDir, "_data", "en-material.ts");
     const materialGroups = readMaterialListData(materialDataPath, basePath);
 
-    // Stage notes mode hub: imat/notes/{subject}/standard
     const hubContentKey = `imat/${subject}/standard/notes`;
     const hubPublicPath = `imat/notes/${subject}/standard`;
     const hubParentPath = `imat/notes`;
@@ -331,11 +360,10 @@ export async function compileAksaraCorpus(options: {
       title: `${slugToTitle(subject)} Revision Notes`,
       headings: [],
       artifactHash: hubCompiled.artifactHash,
-      order: subject === "biology" ? 1 : 2,
+      order: subjectIndex + 1,
       parentPath: hubParentPath,
     });
 
-    // Stage each topic group in order
     let groupOrder = 0;
     for (const group of materialGroups) {
       if (!group || !group.href) continue;
@@ -388,13 +416,11 @@ export async function compileAksaraCorpus(options: {
     }
   }
 
-  // Compile & sign Revision Notes (with publish-time content-tree evaluation)
-  log("\n⚙️  Compiling & signing Revision Notes into content-tree artifacts...");
+  log("\nCompiling & signing Revision Notes into content-tree artifacts...");
   for (const filePath of noteFiles) {
     const rel = path
       .relative(qualificationsRoot, filePath)
       .replace(/\\/g, "/");
-    // rel: imat/{subject}/{board}/notes/{topic}/{section}/en.mdx
     const parts = rel.split("/");
     const curriculum = parts[0] || "imat";
     const subject = parts[1] || "biology";
@@ -422,7 +448,7 @@ export async function compileAksaraCorpus(options: {
     );
     addArtifact(signed);
 
-    const catalogItem: CatalogItem = {
+    stagedCatalogItems.push({
       contentKey,
       publicPath,
       locale: "en",
@@ -444,18 +470,14 @@ export async function compileAksaraCorpus(options: {
       artifactHash: compiled.artifactHash,
       order: noteOrderByPublicPath.get(publicPath) ?? 0,
       parentPath,
-    };
-
-    stagedCatalogItems.push(catalogItem);
+    });
   }
 
-  // Compile & sign Try-Out Questions & Solutions
-  log("⚙️  Compiling & signing Try-Out Questions & Solutions into content-tree artifacts...");
+  log("Compiling & signing Try-Out Questions & Solutions into content-tree artifacts...");
   for (const qPath of questionFiles) {
     const rel = path
       .relative(qualificationsRoot, qPath)
       .replace(/\\/g, "/");
-    // rel: imat/{subject}/{board}/try-out/{set}/{num}/question/en.mdx
     const parts = rel.split("/");
     const curriculum = parts[0] || "imat";
     const subject = parts[1] || "biology";
@@ -553,8 +575,7 @@ export async function compileAksaraCorpus(options: {
     }
   }
 
-  // Build and stage Navigation Hierarchy for try-out
-  log("🗂️  Building navigation hierarchy projections (try-out sets & hub)...");
+  log("Building navigation hierarchy projections (try-out sets & hub)...");
   const modes = ["try-out"] as const;
 
   for (const subject of subjects) {
@@ -614,10 +635,13 @@ export async function compileAksaraCorpus(options: {
         parentPath: hubParentPath,
       });
 
-      const setEntries = fs.readdirSync(modeDir, { withFileTypes: true });
+      const setEntries = fs
+        .readdirSync(modeDir, { withFileTypes: true })
+        .filter((e) => e.isDirectory() && !e.name.startsWith("_"))
+        .sort((a, b) => a.name.localeCompare(b.name));
+
       let setOrder = 0;
       for (const sEntry of setEntries) {
-        if (!sEntry.isDirectory() || sEntry.name.startsWith("_")) continue;
         const setSlug = sEntry.name;
         setOrder++;
 

@@ -1,0 +1,44 @@
+---
+name: pustaka-content
+description: Create and review authored educational content (MDX study notes, try-out questions, worked solutions, and choices) in Pustaka for SME Clone.
+---
+
+# Pustaka Content Authoring Guide
+
+All authored educational content lives exclusively in `pustaka/packages/corpus/qualifications/`. Never place authored MDX files in `smeclone`.
+
+## Corpus Layout
+
+```text
+packages/corpus/qualifications/imat/
+└── {subject}/standard/
+    ├── notes/
+    │   ├── _data/
+    │   │   ├── index.ts
+    │   │   └── en-material.ts
+    │   └── {chapter}/{topic}/en.mdx
+    └── try-out/
+        ├── _data/
+        │   ├── index.ts
+        │   └── en-material.ts
+        └── {set}/{number}/
+            ├── question/en.mdx
+            ├── answer/en.mdx
+            └── choices.ts
+```
+
+## Compiler & MDX Rules (ADR 0001 & ADR 0018)
+
+1. **Zero `import` statements**: Do NOT write `import` statements in `.mdx` files. All approved components (`InlineMath`, `BlockMath`, `MathContainer`, `Callout`, `PaywallCallout`, `Mermaid`, `MermaidMdx`, `ReactFlowDiagram`, `Youtube`, `Table*`) are provided automatically by the renderer manifest.
+2. **Single static `export const metadata`**: Every document may contain at most one standalone `export const metadata = { ... }` object using static JSON-compatible literals only (no computed keys, spreads, or dynamic expressions).
+3. **Zero arbitrary exports or unsafe expressions**: No `export default`, no other named exports, no `eval`, `Function`, `require`, `process`, `globalThis`, `fetch`, prototype escapes, or `dangerouslySetInnerHTML`.
+4. **Choices & Material Lists**: Type `choices.ts` with `import type { ExercisesChoices } from "@pustaka/contracts/corpus";` and `_data/en-material.ts` with `import type { MaterialList } from "@pustaka/contracts/corpus";`.
+5. **Headings**: Start at `##` (`h2`) for notes, avoid raw math/symbols in headings, and keep headings descriptive.
+
+## Verification Before Publication
+
+```bash
+bun run typecheck
+bun run test
+bun run check
+```

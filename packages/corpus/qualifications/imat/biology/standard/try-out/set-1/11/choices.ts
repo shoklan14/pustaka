@@ -1,4 +1,4 @@
-import type { ExercisesChoices } from "@repo/contents/_types/exercises/choices";
+import type { ExercisesChoices } from "@pustaka/contracts/corpus";
 
 const choices: ExercisesChoices = {
   id: [

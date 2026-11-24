@@ -1,6 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import {
+  type RendererDomain,
+  RendererDomainSchema,
+} from "./renderer";
+import {
   type ContentTreeChild,
   type ContentTreeElement,
   type ContentTreeElementName,
@@ -50,15 +54,17 @@ export {
   isContentTreeElement,
   isContentTreeIntrinsicTag,
   isValidContentTreeElementName,
+  type RendererDomain,
+  RendererDomainSchema,
 };
 
 /** Compiler protocol version matching Aksara content-tree generation (ADR 0001 Decision 37). */
 export const AKSARA_COMPILER_VERSION = "0.2.0" as const;
 
-/** Official MDX compiler version used to produce function-body artifacts. */
+/** Official MDX compiler version used to produce function-body artifacts before evaluation. */
 export const MDX_COMPILER_VERSION = "3.1.1" as const;
 
-/** Evidence-led UTF-8 byte ceilings matching @nakafa/aksara-contracts/limits. */
+/** Evidence-led UTF-8 byte ceilings matching @nakafa/aksara-contracts/limits (ADR 0001). */
 export const MAX_RAW_MDX_BYTES = 131_072; // 128 KiB
 export const MAX_CONTENT_TREE_BYTES = 393_216; // 384 KiB
 export const MAX_PLAIN_TEXT_BYTES = 131_072; // 128 KiB
@@ -77,42 +83,51 @@ export type ReleaseId = z.infer<typeof ReleaseIdSchema>;
 export const Sha256HashSchema = z.string().regex(/^[a-f0-9]{64}$/);
 export type Sha256Hash = z.infer<typeof Sha256HashSchema>;
 
-export const RendererDomainSchema = z.enum(["materials", "exercises"]);
-export type RendererDomain = z.infer<typeof RendererDomainSchema>;
+export const GitCommitShaSchema = z
+  .string()
+  .regex(/^([a-f0-9]{40}|working-tree)$/);
+export type GitCommitSha = z.infer<typeof GitCommitShaSchema>;
 
 export const ArtifactFormatSchema = z.literal("content-tree");
 export type ArtifactFormat = z.infer<typeof ArtifactFormatSchema>;
 
 /**
  * Signed artifact payload contract (Aksara content-tree standard, ADR 0001 Decision 37).
- * Holds the publish-time evaluated `contentTree` data fragment that the web renderer
- * draws with its component map without executing code at runtime.
+ * Strictly zero-legacy: holds the publish-time evaluated `contentTree` data fragment,
+ * raw source provenance (`rawMdx`, `sourceHash`), `plainText`, and compiler provenance.
+ * Never ships runtime-executable `compiledCode` to the web application.
  */
-export const ArtifactPayloadSchema = z.object({
-  contentKey: ContentKeySchema,
-  locale: LocaleSchema,
-  compiledCode: z.string(),
-  contentTree: ContentTreeZodSchema.optional(),
-  format: ArtifactFormatSchema.optional(),
-  plainText: z.string().optional(),
-  rawMdx: z.string().optional(),
-  sourceHash: Sha256HashSchema.optional(),
-  compilerVersion: z.string().optional(),
-  mdxCompilerVersion: z.string().optional(),
-  compilerConfigHash: Sha256HashSchema.optional(),
-  artifactHash: Sha256HashSchema,
-  rendererDomain: RendererDomainSchema,
-  requiredComponents: z.array(z.string()),
-  compiledAt: z.number(),
-});
+export const ArtifactPayloadSchema = z
+  .object({
+    contentKey: ContentKeySchema,
+    locale: LocaleSchema,
+    contentTree: ContentTreeZodSchema,
+    format: ArtifactFormatSchema,
+    plainText: z.string(),
+    rawMdx: z.string(),
+    sourceHash: Sha256HashSchema,
+    compilerVersion: z.literal(AKSARA_COMPILER_VERSION),
+    mdxCompilerVersion: z.literal(MDX_COMPILER_VERSION),
+    compilerConfigHash: Sha256HashSchema,
+    artifactHash: Sha256HashSchema,
+    rendererDomain: RendererDomainSchema,
+    requiredComponents: z.array(z.string()),
+    compiledAt: z.number().int().nonnegative(),
+  })
+  .strict();
 export type ArtifactPayload = z.infer<typeof ArtifactPayloadSchema>;
 
-export const SignedArtifactSchema = z.object({
-  payload: ArtifactPayloadSchema,
-  signature: z.string(), // Base64-encoded Ed25519 signature
-  keyId: z.string(), // Identifier for key rotation
-  artifactHash: Sha256HashSchema.optional(),
-});
+/**
+ * Immutable signed artifact envelope authenticated with domain-separated Ed25519.
+ */
+export const SignedArtifactSchema = z
+  .object({
+    artifactHash: Sha256HashSchema,
+    keyId: z.string().min(1).max(128),
+    payload: ArtifactPayloadSchema,
+    signature: z.string().min(1),
+  })
+  .strict();
 export type SignedArtifact = z.infer<typeof SignedArtifactSchema>;
 
 export const ContentHeadingSchema = z.object({
@@ -143,7 +158,7 @@ export type CatalogItemKind = z.infer<typeof CatalogItemKindSchema>;
 export const CatalogItemModeSchema = z.enum(["notes", "try-out"]);
 export type CatalogItemMode = z.infer<typeof CatalogItemModeSchema>;
 
-/** Denormalized catalog row for instant, zero-computation runtime reads */
+/** Denormalized catalog row for instant, zero-computation runtime reads. */
 export const CatalogItemSchema = z.object({
   contentKey: ContentKeySchema,
   publicPath: z.string(),
@@ -177,27 +192,32 @@ export const ReleaseStatusSchema = z.union([
 ]);
 export type ReleaseStatus = z.infer<typeof ReleaseStatusSchema>;
 
-export const ReleaseManifestSchema = z.object({
-  releaseId: ReleaseIdSchema,
-  manifestHash: Sha256HashSchema,
-  baseReleaseId: ReleaseIdSchema.nullable(),
-  status: ReleaseStatusSchema.default("staged"),
-  sequence: z.number().int().nonnegative(),
-  itemCount: z.number().int().nonnegative(),
-  locales: z.array(LocaleSchema).min(1),
-  rendererManifestHash: Sha256HashSchema,
-  createdAt: z.number(),
-  verifiedAt: z.number().optional(),
-  activatedAt: z.number().optional(),
-});
+export const ReleaseManifestSchema = z
+  .object({
+    releaseId: ReleaseIdSchema,
+    manifestHash: Sha256HashSchema,
+    baseReleaseId: ReleaseIdSchema.nullable(),
+    sourceRevision: GitCommitShaSchema,
+    status: ReleaseStatusSchema.default("staged"),
+    sequence: z.number().int().nonnegative(),
+    itemCount: z.number().int().nonnegative(),
+    locales: z.array(LocaleSchema).min(1),
+    rendererManifestHash: Sha256HashSchema,
+    createdAt: z.number().int().nonnegative(),
+    verifiedAt: z.number().int().nonnegative().optional(),
+    activatedAt: z.number().int().nonnegative().optional(),
+  })
+  .strict();
 export type ReleaseManifest = z.infer<typeof ReleaseManifestSchema>;
 
-export const SignedContentReleaseSchema = z.object({
-  keyId: z.string(),
-  manifest: ReleaseManifestSchema,
-  manifestHash: Sha256HashSchema,
-  signature: z.string(),
-});
+export const SignedContentReleaseSchema = z
+  .object({
+    keyId: z.string().min(1).max(128),
+    manifest: ReleaseManifestSchema,
+    manifestHash: Sha256HashSchema,
+    signature: z.string().min(1),
+  })
+  .strict();
 export type SignedContentRelease = z.infer<typeof SignedContentReleaseSchema>;
 
 export const ContentHeadSlotSchema = z.literal("live");
@@ -215,7 +235,7 @@ export const ContentHeadSchema = z.object({
 export type ContentHead = z.infer<typeof ContentHeadSchema>;
 
 /**
- * Generates a valid Release ID adhering to ReleaseIdSchema (`rel_[a-zA-Z0-9_-]{16,32}`)
+ * Generates a valid Release ID adhering to ReleaseIdSchema (`rel_[a-zA-Z0-9_-]{16,32}`).
  */
 export function generateReleaseId(): string {
   const rand = randomBytes(18).toString("base64url");
@@ -230,15 +250,19 @@ export const ContentCacheScopeSchema = z.enum([
 ]);
 export type ContentCacheScope = z.infer<typeof ContentCacheScopeSchema>;
 
-export const ContentCacheRequestSchema = z.object({
-  scope: ContentCacheScopeSchema,
-  releaseId: ReleaseIdSchema,
-});
+export const ContentCacheRequestSchema = z
+  .object({
+    scope: ContentCacheScopeSchema,
+    releaseId: ReleaseIdSchema,
+  })
+  .strict();
 export type ContentCacheRequest = z.infer<typeof ContentCacheRequestSchema>;
 
-export const ContentCacheReceiptSchema = z.object({
-  scope: ContentCacheScopeSchema,
-  releaseId: ReleaseIdSchema,
-  revalidated: z.literal(true),
-});
+export const ContentCacheReceiptSchema = z
+  .object({
+    scope: ContentCacheScopeSchema,
+    releaseId: ReleaseIdSchema,
+    revalidated: z.literal(true),
+  })
+  .strict();
 export type ContentCacheReceipt = z.infer<typeof ContentCacheReceiptSchema>;

@@ -1,23 +1,31 @@
 # Pustaka
 
-**Pustaka** (Sanskrit/Indonesian: *"book, manuscript, corpus"*) is the standalone authored educational corpus, `content-tree` compiler, cryptographic release contract authority, and Convex publisher for **SME Clone** (`smeclone`), modeled on Nakafa's `aksara` architecture.
+**Pustaka** is the standalone authored educational corpus, `content-tree` compiler, cryptographic contract authority, and Convex publisher for **SME Clone**, modeled on Nakafa's `aksara` architecture (ADR 0001, ADR 0002, ADR 0018, Decision 37).
 
-## Architecture
+SME Clone owns product presentation, authentication, billing, try-out state, and React renderer implementations. Pustaka owns the authored IMAT corpus, `@pustaka/contracts`, strict ESTree/MDX compilation into signed `content-tree` payloads, and recoverable publication. Neither repository keeps a second editable copy of what the other repository owns.
 
-- **`packages/contracts`**: Canonical `ContentTreeElement` (`$node: "element"`) schema, byte ceilings, domain-separated Ed25519 signature contracts (`nakafa.aksara.content-artifact`, `nakafa.aksara.content-release`), and 3-slot recoverable release state (`active`, `candidate`, `recovery`).
-- **`packages/compiler`**: Strict AST policy linter, MDX compiler, and publish-time `content-tree` evaluator (`evaluateContentTree` / `serializeContentTree`) producing zero-runtime-`eval` JSON element trees and line-per-block `plainText`.
-- **`packages/corpus`**: All 520+ authored IMAT study notes, try-out questions, worked solutions, and chapter/topic hierarchy definitions (`qualifications/imat/`).
-- **`packages/publisher`**: Convex staged release uploader, cryptographic proof verifier, atomic pointer activator, forward recovery operator, and Next.js cache invalidator.
-- **`apps/cli`**: Operator CLI (`release`, `status`, `recover`, `accept`, `abort`, `check`, `cleanup`, `parity`, `dev`).
+## Workspaces
+
+- `packages/contracts` (`@pustaka/contracts`): Canonical `ContentTreeElement` (`$node: "element"`), UTF-8 byte ceilings, domain-separated Ed25519 signature contracts (`nakafa.aksara.content-artifact`, `nakafa.aksara.content-release`), reviewed SPKI public key registry (`TRUSTED_CONTENT_KEYS`), renderer manifest contract, and corpus authoring types.
+- `packages/compiler` (`@pustaka/compiler`): Strict ADR 0001 ESTree policy linter (zero body imports, zero `new Function`, executable policy enforcement) and publish-time `content-tree` evaluator producing zero-runtime-`eval` JSON trees and line-per-block `plainText`.
+- `packages/corpus` (`@pustaka/corpus`): Authored IMAT study notes, try-out questions, worked solutions, and chapter/topic definitions (`qualifications/imat/`).
+- `packages/publisher` (`@pustaka/publisher`): Authenticated Convex staged release uploader, live renderer compatibility verifier, atomic 3-slot activator, forward recovery operator, parity checker, and retention cleanup.
+- `apps/cli` (`@pustaka/cli`): Operator CLI (`check`, `release`, `status`, `accept`, `recover`, `abort`, `cleanup`, `parity`, `keygen`, `dev`).
 
 ## Commands
 
 ```bash
 bun install
-bun run check          # Offline compile, content-tree evaluation, and Ed25519 verification
-bun run release        # Stage, verify, and activate a new release in Convex
-bun run status         # Inspect active, candidate, and recovery release slots
-bun run accept         # Retire the recovery slot after confirming active release health
-bun run recover        # Instant sub-second forward recovery to the retained inverse release
-bun run abort          # Abort an unactivated candidate release
+bun run typecheck         # Zero-error TypeScript check across workspaces & corpus
+bun run test              # Vitest contract and compiler security suite
+bun run check             # Offline compile, content-tree evaluation, and Ed25519 verification
+bun run verify:consumer   # Pack @pustaka/contracts and verify in an isolated consumer
+bun run keygen            # Generate a fresh Ed25519 key pair for key rotation
+bun run release           # Stage, verify, and activate a new release in Convex
+bun run status            # Read-only inspection of active, candidate, and recovery slots
+bun run accept            # Retire the recovery slot after confirming active release health
+bun run recover           # Forward recovery to the retained recovery release
+bun run abort             # Abort an unactivated candidate release and delete staged rows
+bun run cleanup           # Delete unreachable archived/aborted artifacts
+bun run parity            # Compare active development and production releases
 ```
