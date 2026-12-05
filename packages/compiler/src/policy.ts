@@ -60,6 +60,53 @@ export class InvalidMetadataError extends Error {
   }
 }
 
+/**
+ * Raw HTML elements that can execute script, load active/external documents,
+ * submit data, or alter page-level behaviour. Authored MDX must use approved
+ * components instead.
+ */
+const FORBIDDEN_INTRINSIC_ELEMENTS = new Set([
+  "base",
+  "button",
+  "embed",
+  "foreignobject",
+  "form",
+  "frame",
+  "frameset",
+  "iframe",
+  "input",
+  "link",
+  "meta",
+  "object",
+  "script",
+  "select",
+  "style",
+  "textarea",
+]);
+
+const URL_ATTRIBUTES = new Set([
+  "action",
+  "formaction",
+  "href",
+  "poster",
+  "src",
+  "xlink:href",
+]);
+const DANGEROUS_URL_SCHEME = /^\s*(?:javascript|vbscript|data):/i;
+
+/** Flags inline event handlers, `srcdoc`, and script-capable URL attributes. */
+function isDangerousJsxAttribute(name: string, value: unknown): boolean {
+  const lower = name.toLowerCase();
+  if (lower.startsWith("on") || lower === "srcdoc") {
+    return true;
+  }
+  return (
+    URL_ATTRIBUTES.has(lower) &&
+    typeof value === "string" &&
+    DANGEROUS_URL_SCHEME.test(value)
+  );
+}
+
 export class ExecutablePolicyError extends Error {
   constructor(
     public readonly rule: string,
@@ -429,13 +476,26 @@ export function createPolicyPlugin(
             throw new UnsupportedComponentError(node.name, filePath);
           }
           result.usedComponents.push(node.name);
+        } else if (
+          typeof node.name === "string" &&
+          FORBIDDEN_INTRINSIC_ELEMENTS.has(node.name.toLowerCase())
+        ) {
+          throw new ExecutablePolicyError(
+            "dangerous-jsx-element",
+            node.name,
+            filePath
+          );
         }
         if (Array.isArray(node.attributes)) {
           for (const attr of node.attributes) {
-            if (attr?.name === "dangerouslySetInnerHTML") {
+            if (
+              attr?.name === "dangerouslySetInnerHTML" ||
+              (typeof attr?.name === "string" &&
+                isDangerousJsxAttribute(attr.name, attr.value))
+            ) {
               throw new ExecutablePolicyError(
                 "dangerous-jsx-attribute",
-                "dangerouslySetInnerHTML",
+                String(attr.name),
                 filePath
               );
             }
