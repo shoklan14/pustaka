@@ -198,4 +198,50 @@ describe("@shoklan/pustaka-contracts — Content Tree & Crypto Contracts", () =>
       '"format":"content-tree"'
     );
   });
+
+  it("includes all v0.2.0 pedagogical components in sorted ALLOWED_COMPONENTS", () => {
+    const v2Components = [
+      "Definition",
+      "Figure",
+      "LearningObjectives",
+      "PracticeQuestion",
+      "PracticeQuestionExplanation",
+      "PracticeQuestionPrompt",
+      "WorkedExample",
+      "WorkedExampleAnswer",
+      "WorkedExampleProblem",
+      "WorkedExampleStep",
+      "WorkedExampleSteps",
+    ] as const;
+
+    for (const component of v2Components) {
+      expect(ALLOWED_COMPONENTS).toContain(component);
+    }
+
+    const sorted = [...ALLOWED_COMPONENTS].sort();
+    expect([...ALLOWED_COMPONENTS]).toEqual(sorted);
+
+    const v1Manifest = createRendererManifest([
+      "Anchor",
+      "BlockMath",
+      "Callout",
+      "Heading",
+      "InlineMath",
+      "MathContainer",
+      "Mermaid",
+      "MermaidMdx",
+      "Paragraph",
+      "PaywallCallout",
+      "ReactFlowDiagram",
+      "Table",
+      "TableBody",
+      "TableCell",
+      "TableHead",
+      "TableHeader",
+      "TableRow",
+      "Youtube",
+    ]);
+    const v2Manifest = createRendererManifest(ALLOWED_COMPONENTS);
+    expect(isRendererSuperset(v2Manifest, v1Manifest)).toBe(true);
+  });
 });

@@ -117,4 +117,66 @@ Phospholipids form a bilayer with <InlineMath math="H_2O" /> outside.
     });
     expect(codeBlockRes.requiredComponents).toEqual([]);
   });
+
+  it("compiles v0.2.0 pedagogical components and indexes term, title, and alt into plainText", async () => {
+    const source = `export const metadata = {
+  title: "Enzymes",
+  subject: "Biological Molecules",
+};
+
+<LearningObjectives title="Syllabus Outcomes">
+  <ul><li>Explain enzyme specificity.</li></ul>
+</LearningObjectives>
+
+<Definition term="Activation Energy" symbolOrFormula="E_a">
+  Minimum energy required for a reaction.
+</Definition>
+
+<Figure src="https://example.com/enzyme.png" alt="Lock and key enzyme diagram" width={640} height={420}>
+  Figure 1.1: Enzyme catalysis
+</Figure>
+
+<WorkedExample title="Initial Rate Calculation" marks={4}>
+  <WorkedExampleProblem>Calculate the rate.</WorkedExampleProblem>
+  <WorkedExampleSteps>
+    <WorkedExampleStep title="Step 1: Divide by time">
+      Use the gradient.
+    </WorkedExampleStep>
+  </WorkedExampleSteps>
+  <WorkedExampleAnswer>0.5 mol/s</WorkedExampleAnswer>
+</WorkedExample>
+
+<PracticeQuestion questionType="mcq" marks={1} difficulty="medium">
+  <PracticeQuestionPrompt>Which factor lowers activation energy?</PracticeQuestionPrompt>
+  <PracticeQuestionExplanation>Enzymes provide an alternative pathway.</PracticeQuestionExplanation>
+</PracticeQuestion>
+`;
+
+    const result = await compileMdxContent({
+      content: source,
+      contentKey: "igcse/biology/cie/notes/enzymes/action",
+      locale: "en",
+      rendererDomain: "materials",
+    });
+
+    expect(result.requiredComponents).toEqual([
+      "Definition",
+      "Figure",
+      "LearningObjectives",
+      "PracticeQuestion",
+      "PracticeQuestionExplanation",
+      "PracticeQuestionPrompt",
+      "WorkedExample",
+      "WorkedExampleAnswer",
+      "WorkedExampleProblem",
+      "WorkedExampleStep",
+      "WorkedExampleSteps",
+    ]);
+    expect(result.plainText).toContain("Syllabus Outcomes");
+    expect(result.plainText).toContain("Activation Energy");
+    expect(result.plainText).toContain("Lock and key enzyme diagram");
+    expect(result.plainText).toContain("Initial Rate Calculation");
+    expect(result.plainText).toContain("Step 1: Divide by time");
+    expect(result.plainText).toContain("Minimum energy required for a reaction.");
+  });
 });

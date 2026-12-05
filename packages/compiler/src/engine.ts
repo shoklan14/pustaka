@@ -14,6 +14,7 @@ import {
   computeRendererManifestHash,
   computeSourceHash,
   contentTreeComponentNames,
+  isComponentAllowed,
   type Locale,
   MAX_CANONICAL_PAYLOAD_BYTES,
   MAX_CONTENT_TREE_BYTES,
@@ -68,21 +69,55 @@ function enforceByteLimit(
 }
 
 const TEXT_BLOCKS = new Set(["heading", "paragraph", "tableCell"]);
+const PLAIN_TEXT_JSX_ATTRS = new Set(["term", "title", "alt"]);
 
 function extractPlainTextPlugin(setPlainText: (text: string) => void) {
   return () => (tree: unknown) => {
     const lines: string[] = [];
-    walkAst(tree, (node: { type?: string; children?: unknown[] }) => {
-      if (!node || typeof node !== "object") return;
-      if (node.type && TEXT_BLOCKS.has(node.type)) {
-        const text = nodeToText(node).trim();
-        if (text.length > 0) {
-          lines.push(text);
+    walkAst(
+      tree,
+      (node: {
+        type?: string;
+        name?: unknown;
+        attributes?: Array<{
+          type?: string;
+          name?: unknown;
+          value?: unknown;
+        }>;
+        children?: unknown[];
+      }) => {
+        if (!node || typeof node !== "object") return;
+        if (node.type && TEXT_BLOCKS.has(node.type)) {
+          const text = nodeToText(node).trim();
+          if (text.length > 0) {
+            lines.push(text);
+          }
+          return true;
         }
-        return true;
+        if (
+          (node.type === "mdxJsxFlowElement" ||
+            node.type === "mdxJsxTextElement") &&
+          typeof node.name === "string" &&
+          isComponentAllowed(node.name) &&
+          Array.isArray(node.attributes)
+        ) {
+          for (const attr of node.attributes) {
+            if (
+              attr?.type === "mdxJsxAttribute" &&
+              typeof attr.name === "string" &&
+              PLAIN_TEXT_JSX_ATTRS.has(attr.name) &&
+              typeof attr.value === "string"
+            ) {
+              const trimmed = attr.value.trim();
+              if (trimmed.length > 0) {
+                lines.push(trimmed);
+              }
+            }
+          }
+        }
+        return undefined;
       }
-      return undefined;
-    });
+    );
     setPlainText(lines.join("\n"));
   };
 }
