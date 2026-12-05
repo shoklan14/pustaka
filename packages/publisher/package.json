@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@pustaka/compiler": "workspace:*",
-    "@shoklan14/pustaka-contracts": "workspace:*",
+    "@shoklan/pustaka-contracts": "workspace:*",
     "@pustaka/corpus": "workspace:*"
   }
 }

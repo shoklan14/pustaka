@@ -50,11 +50,11 @@ jobs:
         run: |
           pkg_name=$(jq -er '.name' packages/contracts/package.json)
           pkg_version=$(jq -er '.version' packages/contracts/package.json)
-          if [[ "$pkg_name" != "@shoklan14/pustaka-contracts" ]]; then
+          if [[ "$pkg_name" != "@shoklan/pustaka-contracts" ]]; then
             echo "Unexpected package name: $pkg_name" >&2
             exit 1
           fi
-          asset_name="shoklan14-pustaka-contracts-${pkg_version}.tgz"
+          asset_name="shoklan-pustaka-contracts-${pkg_version}.tgz"
           {
             echo "package_name=$pkg_name"
             echo "package_version=$pkg_version"
@@ -179,7 +179,7 @@ jobs:
           package_json=$(tar -xOf "$TARBALL" package/package.json)
           package_name=$(jq -er '.name' <<< "$package_json")
           package_version=$(jq -er '.version' <<< "$package_json")
-          if [[ "$package_name" != "@shoklan14/pustaka-contracts" ]]; then
+          if [[ "$package_name" != "@shoklan/pustaka-contracts" ]]; then
             echo "Unexpected package identity: $package_name" >&2
             exit 1
           fi

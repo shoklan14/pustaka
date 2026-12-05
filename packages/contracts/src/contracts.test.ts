@@ -27,7 +27,7 @@ import {
   verifySigningKeyAgainstRegistry,
 } from "./index.js";
 
-describe("@shoklan14/pustaka-contracts — Content Tree & Crypto Contracts", () => {
+describe("@shoklan/pustaka-contracts — Content Tree & Crypto Contracts", () => {
   const sampleTree: ContentTreeElement = {
     $node: "element" as const,
     name: "fragment" as const,

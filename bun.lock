@@ -27,7 +27,7 @@
       },
       "dependencies": {
         "@pustaka/publisher": "workspace:*",
-        "@shoklan14/pustaka-contracts": "workspace:*",
+        "@shoklan/pustaka-contracts": "workspace:*",
       },
     },
     "packages/compiler": {
@@ -35,14 +35,14 @@
       "version": "0.1.0",
       "dependencies": {
         "@mdx-js/mdx": "^3.1.1",
-        "@shoklan14/pustaka-contracts": "workspace:*",
+        "@shoklan/pustaka-contracts": "workspace:*",
         "effect": "^3.19.14",
         "remark-gfm": "^4.0.1",
         "remark-math": "^6.0.0",
       },
     },
     "packages/contracts": {
-      "name": "@shoklan14/pustaka-contracts",
+      "name": "@shoklan/pustaka-contracts",
       "version": "0.1.0",
       "dependencies": {
         "effect": "^3.19.14",
@@ -54,7 +54,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@pustaka/compiler": "workspace:*",
-        "@shoklan14/pustaka-contracts": "workspace:*",
+        "@shoklan/pustaka-contracts": "workspace:*",
         "typescript": "5.9.2",
       },
     },
@@ -64,7 +64,7 @@
       "dependencies": {
         "@pustaka/compiler": "workspace:*",
         "@pustaka/corpus": "workspace:*",
-        "@shoklan14/pustaka-contracts": "workspace:*",
+        "@shoklan/pustaka-contracts": "workspace:*",
       },
     },
   },
@@ -129,7 +129,7 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.1", "", {}, "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA=="],
 
-    "@shoklan14/pustaka-contracts": ["@shoklan14/pustaka-contracts@workspace:packages/contracts"],
+    "@shoklan/pustaka-contracts": ["@shoklan/pustaka-contracts@workspace:packages/contracts"],
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 

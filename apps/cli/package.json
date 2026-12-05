@@ -7,7 +7,7 @@
     "pustaka": "./src/main.ts"
   },
   "dependencies": {
-    "@shoklan14/pustaka-contracts": "workspace:*",
+    "@shoklan/pustaka-contracts": "workspace:*",
     "@pustaka/publisher": "workspace:*"
   }
 }
