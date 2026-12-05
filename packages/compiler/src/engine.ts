@@ -21,7 +21,7 @@ import {
   MAX_RAW_MDX_BYTES,
   MDX_COMPILER_VERSION,
   type RendererDomain,
-} from "@pustaka/contracts";
+} from "@shoklan14/pustaka-contracts";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import {

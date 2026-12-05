@@ -32,7 +32,7 @@ packages/corpus/qualifications/imat/
 1. **Zero `import` statements**: Do NOT write `import` statements in `.mdx` files. All approved components (`InlineMath`, `BlockMath`, `MathContainer`, `Callout`, `PaywallCallout`, `Mermaid`, `MermaidMdx`, `ReactFlowDiagram`, `Youtube`, `Table*`) are provided automatically by the renderer manifest.
 2. **Single static `export const metadata`**: Every document may contain at most one standalone `export const metadata = { ... }` object using static JSON-compatible literals only (no computed keys, spreads, or dynamic expressions).
 3. **Zero arbitrary exports or unsafe expressions**: No `export default`, no other named exports, no `eval`, `Function`, `require`, `process`, `globalThis`, `fetch`, prototype escapes, or `dangerouslySetInnerHTML`.
-4. **Choices & Material Lists**: Type `choices.ts` with `import type { ExercisesChoices } from "@pustaka/contracts/corpus";` and `_data/en-material.ts` with `import type { MaterialList } from "@pustaka/contracts/corpus";`.
+4. **Choices & Material Lists**: Type `choices.ts` with `import type { ExercisesChoices } from "@shoklan14/pustaka-contracts/corpus";` and `_data/en-material.ts` with `import type { MaterialList } from "@shoklan14/pustaka-contracts/corpus";`.
 5. **Headings**: Start at `##` (`h2`) for notes, avoid raw math/symbols in headings, and keep headings descriptive.
 
 ## Verification Before Publication

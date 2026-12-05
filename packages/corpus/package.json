@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@pustaka/compiler": "workspace:*",
-    "@pustaka/contracts": "workspace:*",
+    "@shoklan14/pustaka-contracts": "workspace:*",
     "typescript": "5.9.2"
   }
 }

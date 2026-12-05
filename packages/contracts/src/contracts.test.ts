@@ -25,9 +25,9 @@ import {
   verifySignedArtifact,
   verifySignedReleaseManifest,
   verifySigningKeyAgainstRegistry,
-} from "./index";
+} from "./index.js";
 
-describe("@pustaka/contracts — Content Tree & Crypto Contracts", () => {
+describe("@shoklan14/pustaka-contracts — Content Tree & Crypto Contracts", () => {
   const sampleTree: ContentTreeElement = {
     $node: "element" as const,
     name: "fragment" as const,

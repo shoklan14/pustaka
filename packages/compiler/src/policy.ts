@@ -4,7 +4,7 @@ import {
   type ContentHeading,
   computeRendererManifestHash,
   isComponentAllowed,
-} from "@pustaka/contracts";
+} from "@shoklan14/pustaka-contracts";
 import { createHeadingId, createHeadingLabel } from "./heading";
 
 export {

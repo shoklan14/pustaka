@@ -3,7 +3,7 @@ import { z } from "zod";
 import {
   type RendererDomain,
   RendererDomainSchema,
-} from "./renderer";
+} from "./renderer.js";
 import {
   type ContentTreeChild,
   type ContentTreeElement,
@@ -28,7 +28,7 @@ import {
   isContentTreeElement,
   isContentTreeIntrinsicTag,
   isValidContentTreeElementName,
-} from "./tree";
+} from "./tree.js";
 
 export {
   type ContentTreeChild,

@@ -1,28 +1,65 @@
 {
-  "name": "@pustaka/contracts",
+  "name": "@shoklan14/pustaka-contracts",
   "version": "0.1.0",
   "private": false,
   "type": "module",
   "description": "Signed content-tree, renderer manifest, and release wire contracts shared between Pustaka and SME Clone.",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "homepage": "https://github.com/shoklan14/pustaka#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shoklan14/pustaka.git",
+    "directory": "packages/contracts"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./contracts": "./src/contracts.ts",
-    "./corpus": "./src/corpus.ts",
-    "./crypto": "./src/crypto.ts",
-    "./renderer": "./src/renderer.ts",
-    "./tree": "./src/tree.ts"
+    ".": {
+      "pustaka-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./contracts": {
+      "pustaka-source": "./src/contracts.ts",
+      "types": "./dist/contracts.d.ts",
+      "import": "./dist/contracts.js"
+    },
+    "./corpus": {
+      "pustaka-source": "./src/corpus.ts",
+      "types": "./dist/corpus.d.ts",
+      "import": "./dist/corpus.js"
+    },
+    "./crypto": {
+      "pustaka-source": "./src/crypto.ts",
+      "types": "./dist/crypto.d.ts",
+      "import": "./dist/crypto.js"
+    },
+    "./renderer": {
+      "pustaka-source": "./src/renderer.ts",
+      "types": "./dist/renderer.d.ts",
+      "import": "./dist/renderer.js"
+    },
+    "./tree": {
+      "pustaka-source": "./src/tree.ts",
+      "types": "./dist/tree.d.ts",
+      "import": "./dist/tree.js"
+    }
   },
   "files": [
-    "src/contracts.ts",
-    "src/corpus.ts",
-    "src/crypto.ts",
-    "src/index.ts",
-    "src/renderer.ts",
-    "src/tree.ts",
-    "package.json"
+    "dist"
   ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "bun run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
   "dependencies": {
     "effect": "^3.19.14",
     "zod": "^4.3.5"

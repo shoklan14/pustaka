@@ -1,4 +1,4 @@
-import type { MaterialList } from "@pustaka/contracts/corpus";
+import type { MaterialList } from "@shoklan14/pustaka-contracts/corpus";
 import { BASE_PATH } from ".";
 
 const enMaterials: MaterialList = [

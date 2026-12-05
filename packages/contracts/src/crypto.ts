@@ -22,11 +22,11 @@ import {
   SignedArtifactSchema,
   type SignedContentRelease,
   SignedContentReleaseSchema,
-} from "./contracts";
+} from "./contracts.js";
 import {
   canonicalizeContentTree,
   contentTreeComponentNames,
-} from "./tree";
+} from "./tree.js";
 
 /** Domain separation tags matching @nakafa/aksara-contracts (ADR 0001 & ADR 0002). */
 export const CONTENT_ARTIFACT_SIGNATURE_DOMAIN =

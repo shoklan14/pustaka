@@ -7,7 +7,7 @@ import {
   type CatalogItem,
   type SignedArtifact,
   signArtifact,
-} from "@pustaka/contracts";
+} from "@shoklan14/pustaka-contracts";
 import ts from "typescript";
 
 const __filename = fileURLToPath(import.meta.url);

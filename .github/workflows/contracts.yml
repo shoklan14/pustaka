@@ -1,0 +1,270 @@
+name: Release contracts
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-contracts
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      attestations: write
+      contents: read
+      id-token: write
+    outputs:
+      asset_name: ${{ steps.meta.outputs.asset_name }}
+      package_name: ${{ steps.meta.outputs.package_name }}
+      package_version: ${{ steps.meta.outputs.package_version }}
+      release_tag: ${{ steps.meta.outputs.release_tag }}
+      sha256: ${{ steps.archive.outputs.sha256 }}
+      size: ${{ steps.archive.outputs.size }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Read contract package metadata
+        id: meta
+        run: |
+          pkg_name=$(jq -er '.name' packages/contracts/package.json)
+          pkg_version=$(jq -er '.version' packages/contracts/package.json)
+          if [[ "$pkg_name" != "@shoklan14/pustaka-contracts" ]]; then
+            echo "Unexpected package name: $pkg_name" >&2
+            exit 1
+          fi
+          asset_name="shoklan14-pustaka-contracts-${pkg_version}.tgz"
+          {
+            echo "package_name=$pkg_name"
+            echo "package_version=$pkg_version"
+            echo "release_tag=contracts-v${pkg_version}"
+            echo "asset_name=$asset_name"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Verify repository
+        run: |
+          bun run typecheck
+          bun run test
+          bun run check
+
+      - name: Build and verify consumer archive
+        id: archive
+        env:
+          TARBALL: ${{ runner.temp }}/${{ steps.meta.outputs.asset_name }}
+        run: |
+          bun run verify:consumer -- --output "$TARBALL"
+          {
+            echo "sha256=$(sha256sum "$TARBALL" | cut -d ' ' -f 1)"
+            echo "size=$(stat --format='%s' "$TARBALL")"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Attest verified archive
+        uses: actions/attest@v2
+        with:
+          subject-path: ${{ runner.temp }}/${{ steps.meta.outputs.asset_name }}
+
+      - name: Verify archive attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARBALL: ${{ runner.temp }}/${{ steps.meta.outputs.asset_name }}
+        run: >-
+          gh attestation verify "$TARBALL"
+          --repo "$GITHUB_REPOSITORY"
+          --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/contracts.yml"
+          --source-digest "$GITHUB_SHA"
+          --source-ref "refs/heads/main"
+
+      - name: Upload verified package
+        uses: actions/upload-artifact@v4
+        with:
+          compression-level: 0
+          if-no-files-found: error
+          name: contract-package
+          overwrite: true
+          path: ${{ runner.temp }}/${{ steps.meta.outputs.asset_name }}
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch'
+    environment: npm-production
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      attestations: read
+      contents: write
+      id-token: write
+    steps:
+      - name: Download verified package
+        uses: actions/download-artifact@v4
+        with:
+          name: contract-package
+          path: ${{ runner.temp }}/contract-release
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Verify transported archive
+        env:
+          EXPECTED_SHA256: ${{ needs.build.outputs.sha256 }}
+          EXPECTED_SIZE: ${{ needs.build.outputs.size }}
+          GH_TOKEN: ${{ github.token }}
+          TARBALL: ${{ runner.temp }}/contract-release/${{ needs.build.outputs.asset_name }}
+        run: |
+          actual_sha256=$(sha256sum "$TARBALL" | cut -d ' ' -f 1)
+          actual_size=$(stat --format='%s' "$TARBALL")
+          if [[ "$actual_sha256" != "$EXPECTED_SHA256" || "$actual_size" != "$EXPECTED_SIZE" ]]; then
+            echo "The transported package differs from the verified build output." >&2
+            exit 1
+          fi
+          gh attestation verify "$TARBALL" \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/contracts.yml" \
+            --source-digest "$GITHUB_SHA" \
+            --source-ref "refs/heads/main"
+
+      - name: Create draft GitHub Release and attach archive
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.release_tag }}
+          TARBALL: ${{ runner.temp }}/contract-release/${{ needs.build.outputs.asset_name }}
+        run: |
+          if release_json=$(gh release view "$RELEASE_TAG" --json isDraft,targetCommitish --repo "$GITHUB_REPOSITORY" 2>/dev/null); then
+            if jq -e --arg sha "$GITHUB_SHA" '.isDraft == true and .targetCommitish == $sha' <<< "$release_json" >/dev/null; then
+              gh release delete "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --yes
+            else
+              echo "Release $RELEASE_TAG already exists. Bump packages/contracts/package.json version first." >&2
+              exit 1
+            fi
+          fi
+          gh release create "$RELEASE_TAG" "$TARBALL" \
+            --draft \
+            --latest=false \
+            --notes "Contracts built from Pustaka commit $GITHUB_SHA." \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$RELEASE_TAG"
+
+      - name: Publish public package to npm
+        env:
+          NPM_CLI: npm@11.11.0
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TARBALL: ${{ runner.temp }}/contract-release/${{ needs.build.outputs.asset_name }}
+        run: |
+          package_json=$(tar -xOf "$TARBALL" package/package.json)
+          package_name=$(jq -er '.name' <<< "$package_json")
+          package_version=$(jq -er '.version' <<< "$package_json")
+          if [[ "$package_name" != "@shoklan14/pustaka-contracts" ]]; then
+            echo "Unexpected package identity: $package_name" >&2
+            exit 1
+          fi
+          package_specifier="${package_name}@${package_version}"
+          expected_shasum=$(sha1sum "$TARBALL" | cut -d ' ' -f 1)
+          expected_integrity="sha512-$(openssl dgst -sha512 -binary "$TARBALL" | openssl base64 -A)"
+
+          read_metadata() {
+            local err raw
+            err=$(mktemp "$RUNNER_TEMP/npm-view.XXXXXX")
+            if ! raw=$(npx --yes "$NPM_CLI" view "$package_specifier" name version dist.shasum dist.integrity --json 2>"$err"); then
+              if grep -Fq "npm error code E404" "$err"; then
+                rm -f -- "$err"
+                return 2
+              fi
+              cat "$err" >&2
+              rm -f -- "$err"
+              return 1
+            fi
+            rm -f -- "$err"
+            jq -ce 'if type == "array" and length == 1 then .[0] elif type == "object" then . else empty end' <<< "$raw"
+          }
+
+          is_exact_package() {
+            jq -e \
+              --arg integrity "$expected_integrity" \
+              --arg name "$package_name" \
+              --arg shasum "$expected_shasum" \
+              --arg version "$package_version" \
+              '.name == $name and .version == $version and ."dist.shasum" == $shasum and ."dist.integrity" == $integrity'
+          }
+
+          if metadata=$(read_metadata); then
+            if is_exact_package <<< "$metadata" >/dev/null; then
+              echo "$package_specifier already contains this exact archive."
+              exit 0
+            fi
+            echo "$package_specifier already exists with different bytes." >&2
+            exit 1
+          else
+            lookup_code=$?
+            if [[ "$lookup_code" -ne 2 ]]; then
+              echo "Failed to inspect existing npm package state." >&2
+              exit 1
+            fi
+          fi
+
+          publish_args=(publish "$TARBALL" --access public --ignore-scripts --provenance)
+          if [[ -n "${NPM_TOKEN:-}" ]]; then
+            publish_args+=("--//registry.npmjs.org/:_authToken=${NPM_TOKEN}")
+          fi
+
+          npx --yes "$NPM_CLI" "${publish_args[@]}"
+
+          deadline=$((SECONDS + 180))
+          while true; do
+            if metadata=$(read_metadata) && is_exact_package <<< "$metadata" >/dev/null; then
+              echo "Verified $package_specifier on npm with exact archive bytes."
+              exit 0
+            fi
+            if [[ "$SECONDS" -ge "$deadline" ]]; then
+              echo "Timed out waiting for exact $package_specifier metadata on npm." >&2
+              exit 1
+            fi
+            sleep 5
+          done
+
+      - name: Finalize GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.release_tag }}
+        run: >-
+          gh release edit "$RELEASE_TAG" --draft=false --latest=false
+          --repo "$GITHUB_REPOSITORY"
+
+      - name: Remove failed draft release
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.release_tag }}
+        run: |
+          if release_json=$(gh release view "$RELEASE_TAG" --json isDraft,targetCommitish --repo "$GITHUB_REPOSITORY" 2>/dev/null); then
+            if jq -e --arg sha "$GITHUB_SHA" '.isDraft == true and .targetCommitish == $sha' <<< "$release_json" >/dev/null; then
+              gh release delete "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --yes
+            fi
+          fi
