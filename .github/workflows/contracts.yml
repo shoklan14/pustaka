@@ -17,7 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
+      attestations: write
       contents: read
+      id-token: write
     outputs:
       asset_name: ${{ steps.meta.outputs.asset_name }}
       package_name: ${{ steps.meta.outputs.package_name }}
@@ -77,6 +79,22 @@ jobs:
             echo "size=$(stat --format='%s' "$TARBALL")"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Attest verified archive
+        uses: actions/attest@v4
+        with:
+          subject-path: ${{ runner.temp }}/${{ steps.meta.outputs.asset_name }}
+
+      - name: Verify archive attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARBALL: ${{ runner.temp }}/${{ steps.meta.outputs.asset_name }}
+        run: >-
+          gh attestation verify "$TARBALL"
+          --repo "$GITHUB_REPOSITORY"
+          --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/contracts.yml"
+          --source-digest "$GITHUB_SHA"
+          --source-ref "refs/heads/main"
+
       - name: Upload verified package
         uses: actions/upload-artifact@v4
         with:
@@ -90,9 +108,11 @@ jobs:
   publish:
     needs: build
     if: github.event_name == 'workflow_dispatch'
+    environment: npm-production
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
+      attestations: read
       contents: write
       id-token: write
     steps:
@@ -111,6 +131,7 @@ jobs:
         env:
           EXPECTED_SHA256: ${{ needs.build.outputs.sha256 }}
           EXPECTED_SIZE: ${{ needs.build.outputs.size }}
+          GH_TOKEN: ${{ github.token }}
           TARBALL: ${{ runner.temp }}/contract-release/${{ needs.build.outputs.asset_name }}
         run: |
           actual_sha256=$(sha256sum "$TARBALL" | cut -d ' ' -f 1)
@@ -119,6 +140,11 @@ jobs:
             echo "The transported package differs from the verified build output." >&2
             exit 1
           fi
+          gh attestation verify "$TARBALL" \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/contracts.yml" \
+            --source-digest "$GITHUB_SHA" \
+            --source-ref "refs/heads/main"
 
       - name: Create draft GitHub Release and attach archive
         id: release
@@ -145,7 +171,6 @@ jobs:
 
       - name: Publish public package to npm
         env:
-          IS_PRIVATE: ${{ github.event.repository.private }}
           NPM_CLI: npm@11.11.0
           NPM_CONFIG_REGISTRY: https://registry.npmjs.org
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -202,10 +227,7 @@ jobs:
             fi
           fi
 
-          publish_args=(publish "$TARBALL" --access public --ignore-scripts)
-          if [[ "$IS_PRIVATE" != "true" ]]; then
-            publish_args+=(--provenance)
-          fi
+          publish_args=(publish "$TARBALL" --access public --ignore-scripts --provenance)
           if [[ -n "${NPM_TOKEN:-}" ]]; then
             publish_args+=("--//registry.npmjs.org/:_authToken=${NPM_TOKEN}")
           fi

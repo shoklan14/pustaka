@@ -6,7 +6,8 @@
   "description": "Signed content-tree, renderer manifest, and release wire contracts shared between Pustaka and SME Clone.",
   "homepage": "https://github.com/shoklan14/pustaka#readme",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "repository": {
     "type": "git",
