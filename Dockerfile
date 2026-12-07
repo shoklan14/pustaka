@@ -41,9 +41,9 @@ USER bun
 RUN bun install --frozen-lockfile --production \
     && rm -rf /home/bun/.bun/install/cache
 
-# PORT is intentionally NOT set here: Render injects it (its default is 10000)
-# and the service reads it at startup. HOST is set above so the server binds
-# 0.0.0.0 instead of its loopback-only default.
+# PORT is intentionally NOT set here: Render and Railway inject it and the
+# service reads it at startup (Render's default is 10000). HOST is set above so
+# the server binds 0.0.0.0 instead of its loopback-only default.
 EXPOSE 10000
 
 CMD ["bun", "--conditions=pustaka-source", "apps/service/src/server.ts"]

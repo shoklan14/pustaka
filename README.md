@@ -78,6 +78,43 @@ docker run --rm -e PUSTAKA_SERVICE_TOKEN=test -e PORT=10000 -p 10000:10000 pusta
 curl -sS http://127.0.0.1:10000/v1/health
 ```
 
+## Deploying the compiler service to Railway
+
+The same root `Dockerfile` deploys unchanged to Railway, which auto-detects a root `Dockerfile` and uses the monorepo root as the build context. No Railway config file is needed (and none is committed): Railway's `railway.json` / `railway.toml` config-as-code is deprecated and is no longer read for newly created services, so its build/deploy settings are configured in the dashboard instead.
+
+1. Railway Dashboard -> **New Project -> Deploy from GitHub repo** -> `shoklan14/pustaka`, branch `main`, root directory `/`. Keep the builder on **Dockerfile**; the build log shows `Using detected Dockerfile!`.
+2. In the service's **Variables** tab, add:
+   - `HOST=0.0.0.0` (the image already sets this; keep it explicit if you override image env)
+   - `PUSTAKA_SERVICE_TOKEN=<output of openssl rand -hex 32>`
+   - `PORT=10000` (optional but recommended; Railway injects `PORT` for web services, and this makes the listening port deterministic)
+
+   Do not add signing keys, Convex URLs, GitHub tokens or publication tokens to this service.
+3. Under **Settings -> Deploy**, set the health check path to `/v1/health` and the restart policy to **On Failure**, and keep **Serverless / App Sleeping off**. A sleeping container's cold start takes longer than the 10s compile timeout enforced by `smeclone/apps/authoring` (`DEFAULT_COMPILE_TIMEOUT_MS = 10_000`).
+4. Under **Settings -> Source -> Watch Paths** (optional), restrict redeploys to `apps/service/**`, `packages/**`, `bun.lock`, `package.json`, `bunfig.toml`, `tsconfig.json`, `Dockerfile` and `.dockerignore`, so corpus-only commits do not restart the compiler.
+5. Under **Settings -> Networking -> Public Networking -> Generate Domain**, set the target port to the port in the startup log (`[pustaka-service] Listening on http://0.0.0.0:10000` -> `10000`). Railway provides an HTTPS domain of the form `https://<service>.up.railway.app` (the exact host is shown under Networking and can include a suffix).
+6. Verify with the same checks as Render, using the Railway URL:
+   ```bash
+   export PUSTAKA_SERVICE_URL=https://<service>.up.railway.app
+
+   curl -sS "$PUSTAKA_SERVICE_URL/v1/health"
+   # {"status":"ok",...}
+
+   curl -sS -X POST "$PUSTAKA_SERVICE_URL/v1/compile" \
+     -H "Authorization: Bearer $PUSTAKA_SERVICE_TOKEN" \
+     -H "Content-Type: application/json" \
+     -d '{"contentKey":"igcse/biology/cie/notes/cells/membranes","locale":"en","rendererDomain":"materials","rawMdx":"## Phospholipid Bilayer\n\nWater <InlineMath math=\"H_2O\" /> moves."}'
+   # HTTP 200: {"ok":true,...}
+
+   curl -sS -o /dev/null -w '%{http_code}\n' -X POST "$PUSTAKA_SERVICE_URL/v1/compile" \
+     -H "Content-Type: application/json" \
+     -d '{"contentKey":"igcse/biology/cie/notes/cells/membranes","locale":"en","rendererDomain":"materials","rawMdx":"## Hello"}'
+   # 401
+   ```
+
+CLI alternative: after `railway login` and `railway link` (selecting the project/environment), run `railway up` from the repository root and follow progress with `railway logs`.
+
+Then point the consumer at Railway exactly as for Render: in the `smeclone` authoring Vercel project set `PUSTAKA_SERVICE_URL=https://<service>.up.railway.app` (no trailing slash) and `PUSTAKA_SERVICE_TOKEN` to the same secret, and redeploy. Do not keep both the Render and Railway services configured at once.
+
 ## Publishing `@shoklan/pustaka-contracts`
 
 1. Bump `version` in `packages/contracts/package.json` and run `bun run typecheck && bun run test && bun run check && bun run verify:consumer`.
