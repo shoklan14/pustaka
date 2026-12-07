@@ -19,6 +19,7 @@
     "parity": "bun --conditions=pustaka-source apps/cli/src/main.ts parity",
     "recover": "bun --conditions=pustaka-source apps/cli/src/main.ts recover",
     "release": "bun --conditions=pustaka-source apps/cli/src/main.ts release",
+    "service": "bun --conditions=pustaka-source apps/service/src/server.ts",
     "status": "bun --conditions=pustaka-source apps/cli/src/main.ts status",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && bun run --cwd packages/contracts typecheck",

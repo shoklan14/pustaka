@@ -216,6 +216,17 @@ export function slugToTitle(slug: string): string {
     .join(" ");
 }
 
+export const SUPPORTED_CURRICULA = ["imat", "igcse", "a-level"] as const;
+export type SupportedCurriculum = (typeof SUPPORTED_CURRICULA)[number];
+
+export const SUPPORTED_EXAM_BOARDS = [
+  "standard",
+  "cie",
+  "edexcel",
+  "ocr",
+] as const;
+export type SupportedExamBoard = (typeof SUPPORTED_EXAM_BOARDS)[number];
+
 const SUBJECT_ORDER = [
   "biology",
   "chemistry",
@@ -224,10 +235,12 @@ const SUBJECT_ORDER = [
   "general-knowledge-and-logical-reasoning",
 ];
 
-/** Discovers all subject folders dynamically under the IMAT corpus root. */
-export function discoverCorpusSubjects(imatDir: string): string[] {
-  if (!fs.existsSync(imatDir)) return [];
-  const entries = fs.readdirSync(imatDir, { withFileTypes: true });
+function discoverOrderedSubdirs(
+  parentDir: string,
+  priorityOrder: readonly string[]
+): string[] {
+  if (!fs.existsSync(parentDir)) return [];
+  const entries = fs.readdirSync(parentDir, { withFileTypes: true });
   return entries
     .filter(
       (entry) =>
@@ -237,13 +250,28 @@ export function discoverCorpusSubjects(imatDir: string): string[] {
     )
     .map((entry) => entry.name)
     .sort((a, b) => {
-      const ia = SUBJECT_ORDER.indexOf(a);
-      const ib = SUBJECT_ORDER.indexOf(b);
+      const ia = priorityOrder.indexOf(a);
+      const ib = priorityOrder.indexOf(b);
       if (ia !== -1 && ib !== -1) return ia - ib;
       if (ia !== -1) return -1;
       if (ib !== -1) return 1;
       return a.localeCompare(b);
     });
+}
+
+/** Discovers all curriculum folders dynamically under the qualifications root. */
+export function discoverCorpusCurricula(qualificationsRoot: string): string[] {
+  return discoverOrderedSubdirs(qualificationsRoot, SUPPORTED_CURRICULA);
+}
+
+/** Discovers all subject folders dynamically under a curriculum root. */
+export function discoverCorpusSubjects(curriculumDir: string): string[] {
+  return discoverOrderedSubdirs(curriculumDir, SUBJECT_ORDER);
+}
+
+/** Discovers all exam board folders dynamically under a subject root. */
+export function discoverCorpusExamBoards(subjectDir: string): string[] {
+  return discoverOrderedSubdirs(subjectDir, SUPPORTED_EXAM_BOARDS);
 }
 
 export interface CompiledCorpusBundle {
@@ -266,18 +294,27 @@ export interface CompiledCorpusBundle {
  * and denormalized catalog projections (including notes topic hierarchy and try-out sets).
  */
 export async function compilePustakaCorpus(options: {
+  qualificationsDir?: string;
   imatDir?: string;
   privateKey: string;
   keyId?: string;
   silent?: boolean;
+  compiledAt?: number;
 }): Promise<CompiledCorpusBundle> {
-  const imatDir = resolveImatCorpusDir(options.imatDir);
-  const qualificationsRoot = path.dirname(imatDir);
+  const useLegacyImatScan =
+    options.imatDir !== undefined && options.qualificationsDir === undefined;
+  const legacyImatDir = useLegacyImatScan
+    ? resolveImatCorpusDir(options.imatDir)
+    : undefined;
+  const qualificationsRoot = legacyImatDir
+    ? path.dirname(legacyImatDir)
+    : resolveQualificationsDir(options.qualificationsDir);
+  const scanRoot = legacyImatDir ?? qualificationsRoot;
   const keyId = options.keyId ?? ACTIVE_SIGNING_KEY_ID;
   const log = options.silent ? () => {} : console.log;
 
   log("\nScanning authored Pustaka content corpus...");
-  const allFiles = walkDirSync(imatDir)
+  const allFiles = walkDirSync(scanRoot)
     .map((f) => f.replace(/\\/g, "/"))
     .sort();
   log(`Total files discovered: ${allFiles.length}`);
@@ -321,25 +358,59 @@ export async function compilePustakaCorpus(options: {
   const noteTitleByPublicPath = new Map<string, string>();
   const topicTitleByPublicPath = new Map<string, string>();
 
-  const subjects = discoverCorpusSubjects(imatDir);
+  const curricula = legacyImatDir
+    ? fs.existsSync(legacyImatDir)
+      ? [path.basename(legacyImatDir)]
+      : []
+    : discoverCorpusCurricula(qualificationsRoot);
 
-  for (let subjectIndex = 0; subjectIndex < subjects.length; subjectIndex++) {
-    const subject = subjects[subjectIndex]!;
-    const notesDir = path.join(imatDir, subject, "standard", "notes");
+  const discoveredTrees: Array<{
+    curriculum: string;
+    curriculumDir: string;
+    subject: string;
+    examBoard: string;
+  }> = [];
+
+  for (const curriculum of curricula) {
+    const curriculumDir = legacyImatDir ?? path.join(qualificationsRoot, curriculum);
+    const subjects = discoverCorpusSubjects(curriculumDir);
+    for (const subject of subjects) {
+      const subjectDir = path.join(curriculumDir, subject);
+      const examBoards = discoverCorpusExamBoards(subjectDir);
+      for (const examBoard of examBoards) {
+        discoveredTrees.push({
+          curriculum,
+          curriculumDir,
+          subject,
+          examBoard,
+        });
+      }
+    }
+  }
+
+  const notesOrderByCurriculumBoard = new Map<string, number>();
+
+  for (const { curriculum, curriculumDir, subject, examBoard } of discoveredTrees) {
+    const notesDir = path.join(curriculumDir, subject, examBoard, "notes");
     if (!fs.existsSync(notesDir)) continue;
-    const basePath = `/imat/notes/${subject}/standard`;
+    const scopeKey = `${curriculum}/${examBoard}`;
+    const subjectOrder = (notesOrderByCurriculumBoard.get(scopeKey) ?? 0) + 1;
+    notesOrderByCurriculumBoard.set(scopeKey, subjectOrder);
+
+    const basePath = `/${curriculum}/notes/${subject}/${examBoard}`;
     const materialDataPath = path.join(notesDir, "_data", "en-material.ts");
     const materialGroups = readMaterialListData(materialDataPath, basePath);
 
-    const hubContentKey = `imat/${subject}/standard/notes`;
-    const hubPublicPath = `imat/notes/${subject}/standard`;
-    const hubParentPath = `imat/notes`;
+    const hubContentKey = `${curriculum}/${subject}/${examBoard}/notes`;
+    const hubPublicPath = `${curriculum}/notes/${subject}/${examBoard}`;
+    const hubParentPath = `${curriculum}/notes`;
 
     const hubCompiled = await compileMdxContent({
       content: "",
       contentKey: hubContentKey,
       locale: "en",
       rendererDomain: "materials",
+      compiledAt: options.compiledAt,
     });
     const hubSigned = signArtifact(
       hubCompiled.artifactPayload,
@@ -353,14 +424,14 @@ export async function compilePustakaCorpus(options: {
       publicPath: hubPublicPath,
       locale: "en",
       kind: "notes-group",
-      curriculum: "imat",
+      curriculum,
       subject,
-      examBoard: "standard",
+      examBoard,
       mode: "notes",
       title: `${slugToTitle(subject)} Revision Notes`,
       headings: [],
       artifactHash: hubCompiled.artifactHash,
-      order: subjectIndex + 1,
+      order: subjectOrder,
       parentPath: hubParentPath,
     });
 
@@ -370,7 +441,7 @@ export async function compilePustakaCorpus(options: {
       groupOrder++;
       const cleanGroupPath = group.href.replace(/^\/+|\/+$/g, "");
       const topicSlug = path.posix.basename(cleanGroupPath);
-      const topicContentKey = `imat/${subject}/standard/notes/${topicSlug}`;
+      const topicContentKey = `${curriculum}/${subject}/${examBoard}/notes/${topicSlug}`;
       topicTitleByPublicPath.set(cleanGroupPath, group.title);
 
       const topicCompiled = await compileMdxContent({
@@ -378,6 +449,7 @@ export async function compilePustakaCorpus(options: {
         contentKey: topicContentKey,
         locale: "en",
         rendererDomain: "materials",
+        compiledAt: options.compiledAt,
       });
       const topicSigned = signArtifact(
         topicCompiled.artifactPayload,
@@ -391,9 +463,9 @@ export async function compilePustakaCorpus(options: {
         publicPath: cleanGroupPath,
         locale: "en",
         kind: "topic-group",
-        curriculum: "imat",
+        curriculum,
         subject,
-        examBoard: "standard",
+        examBoard,
         mode: "notes",
         title: group.title || slugToTitle(topicSlug),
         description: group.description || undefined,
@@ -439,6 +511,7 @@ export async function compilePustakaCorpus(options: {
       locale: "en",
       rendererDomain: "materials",
       filePath,
+      compiledAt: options.compiledAt,
     });
 
     const signed = signArtifact(
@@ -508,6 +581,7 @@ export async function compilePustakaCorpus(options: {
       locale: "en",
       rendererDomain: "exercises",
       filePath: qPath,
+      compiledAt: options.compiledAt,
     });
 
     const qSigned = signArtifact(
@@ -546,6 +620,7 @@ export async function compilePustakaCorpus(options: {
         locale: "en",
         rendererDomain: "exercises",
         filePath: ansPath,
+        compiledAt: options.compiledAt,
       });
 
       const aSigned = signArtifact(
@@ -578,12 +653,12 @@ export async function compilePustakaCorpus(options: {
   log("Building navigation hierarchy projections (try-out sets & hub)...");
   const modes = ["try-out"] as const;
 
-  for (const subject of subjects) {
+  for (const { curriculum, curriculumDir, subject, examBoard } of discoveredTrees) {
     for (const mode of modes) {
-      const modeDir = path.join(imatDir, subject, "standard", mode);
+      const modeDir = path.join(curriculumDir, subject, examBoard, mode);
       if (!fs.existsSync(modeDir)) continue;
 
-      const basePath = `/imat/${mode}/${subject}/standard`;
+      const basePath = `/${curriculum}/${mode}/${subject}/${examBoard}`;
       const materialDataPath = path.join(modeDir, "_data", "en-material.ts");
       const materialList = readMaterialListData(materialDataPath, basePath);
       const setTitleMap = new Map<string, string>();
@@ -601,15 +676,16 @@ export async function compilePustakaCorpus(options: {
         }
       }
 
-      const hubContentKey = `imat/${subject}/standard/${mode}`;
-      const hubPublicPath = `imat/${mode}/${subject}/standard`;
-      const hubParentPath = `imat/${mode}`;
+      const hubContentKey = `${curriculum}/${subject}/${examBoard}/${mode}`;
+      const hubPublicPath = `${curriculum}/${mode}/${subject}/${examBoard}`;
+      const hubParentPath = `${curriculum}/${mode}`;
 
       const hubCompiled = await compileMdxContent({
         content: "",
         contentKey: hubContentKey,
         locale: "en",
         rendererDomain: "exercises",
+        compiledAt: options.compiledAt,
       });
       const hubSigned = signArtifact(
         hubCompiled.artifactPayload,
@@ -623,9 +699,9 @@ export async function compilePustakaCorpus(options: {
         publicPath: hubPublicPath,
         locale: "en",
         kind: "exercise-group",
-        curriculum: "imat",
+        curriculum,
         subject,
-        examBoard: "standard",
+        examBoard,
         mode,
         title: "Try Out",
         description: hubDescription,
@@ -645,8 +721,8 @@ export async function compilePustakaCorpus(options: {
         const setSlug = sEntry.name;
         setOrder++;
 
-        const setContentKey = `imat/${subject}/standard/${mode}/${setSlug}`;
-        const setPublicPath = `imat/${mode}/${subject}/standard/${setSlug}`;
+        const setContentKey = `${curriculum}/${subject}/${examBoard}/${mode}/${setSlug}`;
+        const setPublicPath = `${curriculum}/${mode}/${subject}/${examBoard}/${setSlug}`;
         const setParentPath = hubPublicPath;
 
         const setCompiled = await compileMdxContent({
@@ -654,6 +730,7 @@ export async function compilePustakaCorpus(options: {
           contentKey: setContentKey,
           locale: "en",
           rendererDomain: "exercises",
+          compiledAt: options.compiledAt,
         });
         const setSigned = signArtifact(
           setCompiled.artifactPayload,
@@ -668,7 +745,9 @@ export async function compilePustakaCorpus(options: {
             .replace(/\\/g, "/");
           const parts = rel.split("/");
           return (
+            parts[0] === curriculum &&
             parts[1] === subject &&
+            parts[2] === examBoard &&
             parts[3] === mode &&
             parts[4] === setSlug
           );
@@ -679,9 +758,9 @@ export async function compilePustakaCorpus(options: {
           publicPath: setPublicPath,
           locale: "en",
           kind: "exercise-list",
-          curriculum: "imat",
+          curriculum,
           subject,
-          examBoard: "standard",
+          examBoard,
           mode,
           title: setTitleMap.get(setSlug) || slugToTitle(setSlug),
           headings: [],

@@ -30,6 +30,15 @@
         "@shoklan/pustaka-contracts": "workspace:*",
       },
     },
+    "apps/service": {
+      "name": "@pustaka/service",
+      "version": "0.2.0",
+      "dependencies": {
+        "@pustaka/compiler": "workspace:*",
+        "@shoklan/pustaka-contracts": "workspace:*",
+        "zod": "^4.3.5",
+      },
+    },
     "packages/compiler": {
       "name": "@pustaka/compiler",
       "version": "0.1.0",
@@ -43,7 +52,7 @@
     },
     "packages/contracts": {
       "name": "@shoklan/pustaka-contracts",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "effect": "^3.19.14",
         "zod": "^4.3.5",
@@ -94,6 +103,8 @@
     "@pustaka/corpus": ["@pustaka/corpus@workspace:packages/corpus"],
 
     "@pustaka/publisher": ["@pustaka/publisher@workspace:packages/publisher"],
+
+    "@pustaka/service": ["@pustaka/service@workspace:apps/service"],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.2.19", "", { "os": "android", "cpu": "arm" }, "sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A=="],
 

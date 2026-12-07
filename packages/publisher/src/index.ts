@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 import {
   ACTIVE_SIGNING_KEY_ID,
   ALLOWED_COMPONENTS,
-  computeRendererManifestHash,
   createRendererManifest,
   generateContentKeyPair,
   generateReleaseId,
@@ -18,7 +17,10 @@ import {
   verifySignedReleaseManifest,
   verifySigningKeyAgainstRegistry,
 } from "@shoklan/pustaka-contracts";
-import { compilePustakaCorpus, resolveImatCorpusDir } from "@pustaka/corpus";
+import {
+  compilePustakaCorpus,
+  resolveQualificationsDir,
+} from "@pustaka/corpus";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -287,13 +289,13 @@ export async function executePustakaPublish(
 ): Promise<void> {
   const startTime = Date.now();
   loadWorkspaceEnv();
-  const imatDir = resolveImatCorpusDir();
+  const qualificationsDir = resolveQualificationsDir();
 
   console.log("===============================================================");
   console.log("      Pustaka - Content Publication Pipeline                   ");
   console.log("      Signed content-tree & Recoverable Release Standard       ");
   console.log("===============================================================");
-  console.log(`Corpus Directory: ${imatDir}`);
+  console.log(`Corpus Directory: ${qualificationsDir}`);
   console.log(`Dry Run: ${options.dryRun ? "YES" : "NO"}`);
   console.log(`Environment: ${options.prod ? "PRODUCTION" : "DEVELOPMENT"}`);
   console.log(`Batch Size: ${options.batchSize}`);
@@ -343,7 +345,7 @@ export async function executePustakaPublish(
   }
 
   const { stagedArtifacts, stagedCatalogItems } = await compilePustakaCorpus({
-    imatDir,
+    qualificationsDir,
     privateKey,
     keyId,
   });
@@ -883,8 +885,8 @@ export function executePustakaKeygen(keyId?: string): void {
  * Development watch loop: recompiles and verifies the corpus offline whenever an authored file changes.
  */
 export async function executePustakaDev(): Promise<void> {
-  const imatDir = resolveImatCorpusDir();
-  console.log(`[dev] Running initial offline check for ${imatDir}...`);
+  const qualificationsDir = resolveQualificationsDir();
+  console.log(`[dev] Running initial offline check for ${qualificationsDir}...`);
   await executePustakaPublish({
     dryRun: true,
     verifyOnly: false,
@@ -892,9 +894,9 @@ export async function executePustakaDev(): Promise<void> {
     batchSize: 30,
   });
 
-  console.log(`[dev] Watching ${imatDir} for authored changes (Ctrl+C to stop)...`);
+  console.log(`[dev] Watching ${qualificationsDir} for authored changes (Ctrl+C to stop)...`);
   let timer: ReturnType<typeof setTimeout> | null = null;
-  fs.watch(imatDir, { recursive: true }, (_event, filename) => {
+  fs.watch(qualificationsDir, { recursive: true }, (_event, filename) => {
     if (!filename) return;
     if (timer) clearTimeout(timer);
     timer = setTimeout(() => {

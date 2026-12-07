@@ -1,0 +1,16 @@
+{
+  "name": "@pustaka/service",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --conditions=pustaka-source --watch src/server.ts",
+    "start": "bun --conditions=pustaka-source src/server.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@pustaka/compiler": "workspace:*",
+    "@shoklan/pustaka-contracts": "workspace:*",
+    "zod": "^4.3.5"
+  }
+}
