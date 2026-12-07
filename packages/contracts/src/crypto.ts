@@ -55,7 +55,7 @@ export const TRUSTED_CONTENT_KEYS: readonly TrustedKey[] = Object.freeze([
   Object.freeze({
     keyId: ACTIVE_SIGNING_KEY_ID,
     publicKeyPem:
-      "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAXfS5r3kE+R2b8f5N4N8Y9V2L3j0w9p6R1c0M7k2X8E4=\n-----END PUBLIC KEY-----\n",
+      "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAC5l/ybNsBE2EVDL1tIj3LzWxYhk0fq09jjaHxiWCuxc=\n-----END PUBLIC KEY-----\n",
   }),
 ]);
 
