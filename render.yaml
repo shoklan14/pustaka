@@ -1,0 +1,44 @@
+# Render Blueprint for the stateless Pustaka compiler service
+# (`@pustaka/service`: GET /v1/health, POST /v1/compile).
+#
+# Deploy with: Render Dashboard -> New -> Blueprint -> select this repository.
+# The service holds zero signing keys, Convex URLs and publication tokens:
+# only PUSTAKA_SERVICE_TOKEN (entered as a secret in the dashboard) is needed.
+services:
+  - type: web
+    name: pustaka-service
+    runtime: docker
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Always-on. Plan `free` spins the service down after inactivity; the
+    # subsequent cold start exceeds the 10s compile timeout enforced by
+    # smeclone/apps/authoring (DEFAULT_COMPILE_TIMEOUT_MS = 10_000), so every
+    # first "Validate with Pustaka" click would fail after a sleep. `starter`
+    # (or higher) keeps one instance warm.
+    plan: starter
+    healthCheckPath: /v1/health
+    autoDeploy: true
+    # Only rebuild/redeploy for changes that can affect the image, so unrelated
+    # authored-corpus commits do not restart the compiler service.
+    buildFilter:
+      paths:
+        - apps/service/**
+        - packages/**
+        - bun.lock
+        - package.json
+        - bunfig.toml
+        - tsconfig.json
+        - Dockerfile
+        - .dockerignore
+    envVars:
+      # Bind all interfaces; the service defaults to 127.0.0.1, which is not
+      # reachable from Render's proxy.
+      - key: HOST
+        value: 0.0.0.0
+      # Server-to-server Bearer token shared with smeclone/apps/authoring.
+      # `sync: false` means "set in the dashboard, never commit the value".
+      # Generate with: openssl rand -hex 32
+      - key: PUSTAKA_SERVICE_TOKEN
+        sync: false
+    # PORT is not declared: Render injects it automatically (default 10000).

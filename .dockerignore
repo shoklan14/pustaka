@@ -1,0 +1,35 @@
+# Keep the build context and image small. The service only needs the workspace
+# sources of apps/service, packages/compiler and packages/contracts, plus the
+# root manifests/lockfile that `bun install --frozen-lockfile` resolves against.
+.git
+.gitignore
+.github
+node_modules
+**/node_modules
+
+# Secrets never belong in the build context or the image.
+.env
+.env.*
+
+# Authored corpus data is published by the operator CLI, not served by the
+# compiler. Keep packages/corpus/package.json + src so the workspace still
+# resolves, but drop the multi-megabyte MDX/choices corpus.
+packages/corpus/qualifications
+data/
+
+# Build, test and runtime artifacts.
+dist
+**/dist
+coverage
+**/coverage
+*.log
+**/*.log
+**/*.test.ts
+**/__tests__
+.turbo
+.DS_Store
+
+# Editor/agent metadata is irrelevant to the image.
+.claude
+.agents
+.vscode
